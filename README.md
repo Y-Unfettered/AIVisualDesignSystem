@@ -13,6 +13,7 @@
 - `05-Templates/`：项目模板
 - `06-Workflows/`：设计工作流，目前含参考图提取流程
 - `07-Demos/`：演示索引；Finder 预览位于设计系统目录
+- `08-Assets/`：经过授权核实并本地保存的可调用静态资源及索引模板
 
 ## 运行
 Windows 双击 `start.bat`，或直接打开 `01-Design-Systems/macOS-Style/preview.html`。

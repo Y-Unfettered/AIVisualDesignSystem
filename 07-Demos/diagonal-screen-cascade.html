@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>六列斜向交错手机样机动效</title>
+<style>
+:root{color-scheme:light;--ink:#171719;--muted:#73747a;--paper:#f6f5f2;--track-gap:clamp(18px,2.2vw,36px);--screen-w:clamp(138px,14vw,220px);--screen-h:calc(var(--screen-w)*1.92);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#101114;color:#fff;overflow:hidden}.scene{position:relative;min-height:100vh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 58% 48%,#29262b 0,#17171b 47%,#101114 78%)}.scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#111216 0%,#111216ee 17%,#11121666 46%,transparent 76%),radial-gradient(ellipse at 82% 88%,#ce6b5b26,transparent 38%)}.copy{position:absolute;z-index:4;left:clamp(28px,7vw,120px);top:50%;width:min(420px,34vw);transform:translateY(-50%)}.eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:24px;color:#cbc6c0;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.eyebrow::before{content:"";width:22px;height:1px;background:#f39a70}.copy h1{margin:0;font-size:clamp(38px,5.3vw,76px);line-height:.99;letter-spacing:-.065em;font-weight:630}.copy p{max-width:350px;margin:22px 0 0;color:#aaa9ad;font-size:15px;line-height:1.7}.stage-window{position:absolute;inset:-24vh -14vw -24vh 33vw;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 90%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 90%,transparent 100%)}.stage{position:absolute;left:50%;top:50%;display:grid;grid-template-columns:repeat(6,var(--screen-w));gap:var(--track-gap);width:max-content;height:190vh;transform:translate(-50%,-50%) rotate(45deg);transform-origin:center}.track{height:100%;overflow:hidden;position:relative}.belt{position:relative;will-change:transform}.loop-set{display:flex;flex-direction:column;align-items:center;gap:var(--track-gap);padding-bottom:var(--track-gap)}.screen{position:relative;width:var(--screen-w);height:var(--screen-h);flex:none;overflow:hidden;border:5px solid #f2f0eb;border-radius:calc(var(--screen-w)*.105);background:#fff;color:#171719;box-shadow:0 12px 32px #0005;padding:14px;display:flex;flex-direction:column}.screen-content{display:flex;flex:1;min-height:0;flex-direction:column}.screen::before{content:"";height:8px;width:38%;margin:0 auto 14px;border-radius:8px;background:#171719}.screen.dark{background:#18191d;color:#f5f4f1;border-color:#28292d}.screen.lilac{background:#e8dcff}.screen.sun{background:#f5d75f}.screen.coral{background:#ee8a61;color:#241b19}.status{display:flex;justify-content:space-between;font-size:8px;font-weight:700;letter-spacing:.05em}.mini-title{margin:17px 0 8px;font-size:17px;line-height:1.02;letter-spacing:-.055em;font-weight:750}.mini-copy{margin:0;color:inherit;opacity:.64;font-size:8px;line-height:1.5}.hero-block{position:relative;display:grid;place-items:center;flex:1;min-height:78px;margin:12px 0;border-radius:12px;background:linear-gradient(145deg,#d8c0ac,#b67b5b 58%,#463b37);overflow:hidden}.hero-block::before,.hero-block::after{content:"";position:absolute;width:58px;height:94px;border:1px solid #fff9;border-radius:32px;transform:rotate(31deg)}.hero-block::after{width:42px;height:70px;transform:translate(28px,13px) rotate(31deg);background:#f7eee633}.dark .hero-block{background:linear-gradient(145deg,#5c5e67,#26272b 66%,#101114)}.lilac .hero-block{background:linear-gradient(145deg,#bd9dff,#f8b7d1)}.sun .hero-block{background:linear-gradient(145deg,#f49c45,#f2d96d)}.coral .hero-block{background:linear-gradient(145deg,#facb8d,#ce5552)}.pill{height:27px;margin-top:8px;border-radius:15px;background:#171719;color:white;display:grid;place-items:center;font-size:8px;font-weight:700}.dark .pill{background:#f2f0eb;color:#171719}.lilac .pill{background:#6947a8}.sun .pill{background:#342b20}.line{height:5px;margin-top:8px;border-radius:5px;background:currentColor;opacity:.12}.line.short{width:61%}.line.mid{width:82%}.tile-row{display:flex;gap:7px;margin-top:9px}.tile{height:36px;flex:1;border-radius:8px;background:currentColor;opacity:.1}.art-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;margin:12px 0}.art-grid i{border-radius:8px;background:linear-gradient(145deg,#efa47e,#5b5562)}.art-grid i:nth-child(2){background:linear-gradient(145deg,#c6dfcf,#648479)}.art-grid i:nth-child(3){background:linear-gradient(145deg,#f0d18d,#ba7759)}.art-grid i:nth-child(4){background:linear-gradient(145deg,#b8b0dc,#645b8a)}.chart{position:relative;flex:1;margin:12px 0;border-bottom:1px solid currentColor;opacity:.82}.chart::before{content:"";position:absolute;inset:25% 0 16%;background:linear-gradient(145deg,transparent 0 14%,#a878ff 15% 16%,transparent 17% 31%,#a878ff 32% 33%,transparent 34% 44%,#a878ff 45% 46%,transparent 47% 58%,#a878ff 59% 60%,transparent 61% 72%,#a878ff 73% 74%,transparent 75%)}.list-row{display:flex;gap:8px;align-items:center;margin-top:10px}.avatar{width:25px;height:25px;border-radius:50%;background:linear-gradient(135deg,#edaa81,#665d85)}.list-line{height:5px;flex:1;border-radius:5px;background:currentColor;opacity:.16}.footer{position:absolute;z-index:4;left:clamp(28px,7vw,120px);bottom:34px;display:flex;align-items:center;gap:10px;color:#77777d;font-size:10px;letter-spacing:.08em}.dot{width:6px;height:6px;border-radius:50%;background:#f39a70}.load-error{position:fixed;z-index:8;right:16px;bottom:16px;padding:10px 14px;border:1px solid #f4a17a;border-radius:8px;background:#251a16;color:#ffe2d2;font-size:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){:root{--screen-w:clamp(112px,27vw,172px);--track-gap:16px}.copy{left:24px;top:30px;width:auto;max-width:340px;transform:none}.copy h1{font-size:clamp(34px,10vw,54px)}.copy p{max-width:300px;margin-top:12px;font-size:13px}.eyebrow{margin-bottom:12px}.stage-window{inset:18vh -40vw -50vh 6vw;mask-image:linear-gradient(180deg,transparent,#000 13%,#000 87%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 13%,#000 87%,transparent)}.stage{height:190vh;left:68%;top:61%}.footer{left:24px;bottom:18px}}
+@media(max-width:420px){.copy{top:22px}.copy p{max-width:255px}.stage-window{inset:24vh -72vw -56vh -8vw}.stage{left:74%;top:60%}.footer{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.belt{will-change:auto}}
+</style>
+</head>
+<body>
+<main class="scene" aria-labelledby="page-title">
+  <section class="copy">
+    <div class="eyebrow">Interface in motion</div>
+    <h1 id="page-title">Screens<br>in a softer<br>orbit.</h1>
+    <p>Six quiet streams of product moments, crossing in opposite directions along one diagonal path.</p>
+  </section>
+  <div class="stage-window" role="img" aria-label="Six columns of abstract mobile interface screens drift diagonally in alternating directions">
+    <div class="stage" id="stage" aria-hidden="true"></div>
+  </div>
+  <div class="footer"><span class="dot"></span> SIX COLUMNS · 45° MOTION · LOCAL ASSET</div>
+</main>
+<template id="screen-template">
+  <article class="screen"><div class="status"><span>9:41</span><span>●●●</span></div><div class="screen-content"></div></article>
+</template>
+<script src="../08-Assets/libraries/gsap/gsap.min.js"></script>
+<script>
+(()=>{
+  const stage=document.querySelector('#stage');
+  const template=document.querySelector('#screen-template');
+  const palettes=['','dark','lilac','sun','coral','dark'];
+  const layouts=['store','gallery','finance','focus'];
+  const renderLayout=(kind)=>{
+    if(kind==='gallery')return '<div class="mini-title">Find your<br>next favorite</div><div class="art-grid"><i></i><i></i><i></i><i></i></div><div class="line mid"></div><div class="line short"></div>';
+    if(kind==='finance')return '<div class="mini-title">A little more<br>in balance</div><p class="mini-copy">Your activity this week</p><div class="chart"></div><div class="line mid"></div>';
+    if(kind==='focus')return '<div class="mini-title">Make room<br>to reset</div><p class="mini-copy">A few minutes, just for you.</p><div class="hero-block"></div><div class="pill">Begin session</div>';
+    return '<div class="mini-title">Made for<br>every day</div><p class="mini-copy">A considered edit for the things you love.</p><div class="hero-block"></div><div class="tile-row"><i class="tile"></i><i class="tile"></i><i class="tile"></i></div><div class="pill">Explore collection</div>';
+  };
+  for(let i=0;i<6;i++){
+    const track=document.createElement('div');track.className='track';track.dataset.column=String(i+1);
+    const belt=document.createElement('div');belt.className='belt';
+    for(let copy=0;copy<2;copy++){
+      const set=document.createElement('div');set.className='loop-set';
+      for(let card=0;card<4;card++){
+        const fragment=template.content.cloneNode(true);const screen=fragment.querySelector('.screen');
+        const palette=palettes[(i+card)%palettes.length];if(palette)screen.classList.add(palette);
+        fragment.querySelector('.screen-content').innerHTML=renderLayout(layouts[(i+card)%layouts.length]);
+        set.append(fragment);
+      }
+      belt.append(set);
+    }
+    track.append(belt);stage.append(track);
+  }
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const timelines=[];
+  let initialized=false;
+  const start=()=>{
+    if(!window.gsap){document.body.insertAdjacentHTML('beforeend','<div class="load-error" role="status">本地 GSAP 未加载，请检查 08-Assets/libraries/gsap/gsap.min.js</div>');return;}
+    if(reduceMotion.matches)return;
+    if(initialized){timelines.forEach(timeline=>timeline.resume());return;}
+    initialized=true;
+    gsap.utils.toArray('.track').forEach((track,index)=>{
+      const direction=index%2===0?1:-1;
+      timelines.push(gsap.to(track.querySelector('.belt'),{yPercent:direction*50,duration:84+(index%3)*7,ease:'none',repeat:-1,delay:index*0.9}));
+    });
+  };
+  start();
+  reduceMotion.addEventListener?.('change',event=>event.matches?timelines.forEach(timeline=>timeline.pause()):start());
+})();
+</script>
+</body>
+</html>
