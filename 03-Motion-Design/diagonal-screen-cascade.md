@@ -9,7 +9,7 @@
 - 日期：2026-12-01
 - 参考：用户提供的 Mobbin 注册页截图与 [Mobbin 注册页](https://mobbin.com/signup)
 - 授权边界：只参考布局与运动观感；卡片内容为本项目原创抽象界面，不复用 Mobbin 截图、品牌或产品素材。
-- 演示：`07-Demos/diagonal-screen-cascade.html`
+- 演示：`07-Demos/diagonal-screen-cascade/index.html`
 
 ## 观察与推断
 

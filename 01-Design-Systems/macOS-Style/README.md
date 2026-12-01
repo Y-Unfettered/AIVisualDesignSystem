@@ -1,11 +1,13 @@
-# macOS 风格示例
+# macOS Finder 启发式风格系统
 
-> AI署名: Codex | 2026-12-01 | 增加交互式 AI 对话演示入口
+> AI署名: Codex | 2026-12-01 | 将风格规范与演示目录分离
 
-本目录包含 Finder 静态示范和可交互的 AI 对话窗口原型。两者均为本项目自拟的风格练习，不代表 Apple 官方规范或与 Apple/Codex 的关联。
+本目录只定义视觉风格、设计令牌和使用边界。这是本项目自拟的 Finder 启发式练习，不是 Apple 官方规范，也不代表与 Apple/Codex 存在关联。
 
-## 预览
-- Finder 页面：打开 `preview.html`。
-- AI 对话动效：打开 `chat-demo.html`。输入消息后点击发送或按 Enter；Shift+Enter 换行；右上角加号清空并开始新对话。
+## 规范
 
-对话回复为本地预设内容，仅展示消息、思考状态与回复出现的交互节奏，不连接 AI 服务。系统当前仍为 Draft，视觉验收状态需按 QA 清单记录。
+- `STYLE.md`：视觉方向和系统状态。
+- `TOKENS.css` / `TOKENS.json`：配色、间距、圆角等令牌。
+- `USAGE.md`：采用边界和使用顺序。
+
+Finder 页面和 AI 对话窗口均为演示，集中放在 `07-Demos/`。组件和动效参考分别见 `02-Components/macos-finder-components.md` 与 `03-Motion-Design/macos-finder-motion.md`。系统当前仍为 Draft，视觉验收状态按 QA 清单记录。

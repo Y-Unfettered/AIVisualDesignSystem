@@ -1,2 +1,2 @@
 @echo off
-start "" "%~dp0\01-Design-Systems\macOS-Style\preview.html"
+start "" "%~dp0\07-Demos\finder\preview.html"
