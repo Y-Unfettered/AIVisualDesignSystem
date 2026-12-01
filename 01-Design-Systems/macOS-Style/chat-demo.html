@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- AI署名: Codex | 2026-12-01 | 新增苹果风格 AI 对话交互动效原型 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="苹果风格 AI 对话交互动效演示，回复由本地预设内容模拟。">
+  <title>对话 · AI 工作台演示</title>
+  <link rel="stylesheet" href="TOKENS.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--canvas);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center;padding:28px}
+    button,textarea{font:inherit}
+    .window{width:min(1040px,100%);height:min(800px,calc(100vh - 56px));min-height:540px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+    .titlebar{height:58px;flex:none;border-bottom:1px solid #e8e8ec;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 18px;background:#ffffffed}
+    .traffic{display:flex;gap:8px}.traffic i{height:12px;width:12px;border-radius:50%;background:#ff6259}.traffic i:nth-child(2){background:#ffbf3e}.traffic i:nth-child(3){background:#30c94b}
+    .window-title{font-size:13px;font-weight:650;color:#4a4b50}.title-action{justify-self:end;border:0;background:transparent;color:var(--muted);font-size:18px;width:34px;height:34px;border-radius:9px;cursor:pointer}.title-action:hover{background:var(--canvas)}
+    .conversation{width:min(760px,calc(100% - 40px));margin:0 auto;flex:1;overflow:auto;padding:30px 0 22px;scroll-behavior:smooth}
+    .welcome{text-align:center;padding:58px 16px 30px;animation:fade-up .38s ease-out both}.mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f5f8ff,#e5efff);display:grid;place-items:center;color:var(--blue);font-size:23px;margin:0 auto 17px;box-shadow:inset 0 0 0 1px #dbe8fb}.welcome h1{font-size:24px;letter-spacing:-.03em;margin:0 0 7px}.welcome p{color:var(--muted);margin:0}
+    .message{display:flex;flex-direction:column;gap:6px;margin:20px 0;animation:fade-up .24s ease-out both}.message.user{align-items:flex-end}.message.assistant{align-items:flex-start}.bubble{max-width:min(88%,620px);padding:12px 16px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:var(--blue-soft);border:1px solid #d5e8ff;border-bottom-right-radius:6px}.assistant .bubble{background:#f5f5f7;border:1px solid #ededf0;border-bottom-left-radius:6px}.message-label{font-size:11px;color:var(--muted);padding:0 5px}
+    .thinking{display:inline-flex;align-items:center;gap:9px;color:#686a72}.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:#8a8d96;animation:pulse 1s ease-in-out infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+    .composer-wrap{padding:12px max(20px,calc((100% - 800px)/2)) 18px;border-top:1px solid #f0f0f2;background:linear-gradient(#ffffff00,#fff 18%)}.composer{border:1px solid #dedee4;border-radius:18px;padding:13px 14px 10px;background:#fff;box-shadow:0 4px 16px #2021240c;transition:border-color .16s,box-shadow .16s}.composer:focus-within{border-color:#b7d6ff;box-shadow:0 0 0 3px #087cff14,0 4px 16px #2021240c}.composer textarea{display:block;width:100%;min-height:62px;max-height:180px;resize:none;border:0;outline:0;color:var(--text);line-height:1.55;background:transparent}.composer textarea::placeholder{color:#999ba3}.composer-footer{display:flex;align-items:center;justify-content:space-between;padding-top:7px}.hint{font-size:11px;color:#999ba3}.send{width:34px;height:34px;border:0;border-radius:50%;background:var(--blue);color:white;font-size:17px;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s,opacity .15s}.send:hover{transform:translateY(-1px);background:#006be0}.send:disabled{opacity:.35;cursor:default;transform:none}.send:focus-visible,.title-action:focus-visible{outline:3px solid #087cff55;outline-offset:2px}.disclaimer{text-align:center;color:#a1a2a9;font-size:11px;margin:8px 0 0}
+    @keyframes fade-up{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+    @media(max-width:600px){body{padding:0}.window{height:100dvh;min-height:0;border-radius:0;border:0}.titlebar{height:52px;padding:0 14px}.conversation{width:calc(100% - 28px);padding-top:12px}.welcome{padding:42px 10px 24px}.welcome h1{font-size:21px}.composer-wrap{padding:10px 12px max(12px,env(safe-area-inset-bottom))}.bubble{max-width:94%}.hint{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="window" aria-label="AI 对话演示">
+    <header class="titlebar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="window-title">新对话</div><button class="title-action" id="clear" type="button" aria-label="开始新对话" title="开始新对话">＋</button></header>
+    <section class="conversation" id="conversation" aria-live="polite" aria-label="对话内容">
+      <div class="welcome" id="welcome"><div class="mark" aria-hidden="true">✳</div><h1>有什么可以帮你？</h1><p>输入一条消息，看看对话如何开始。</p></div>
+    </section>
+    <div class="composer-wrap">
+      <form class="composer" id="composer">
+        <textarea id="prompt" rows="2" placeholder="给 AI 助手发送消息" aria-label="输入消息"></textarea>
+        <div class="composer-footer"><span class="hint">Enter 发送 · Shift + Enter 换行</span><button class="send" id="send" type="submit" aria-label="发送消息" title="发送">↑</button></div>
+      </form>
+      <p class="disclaimer">演示原型 · 回复由预设内容模拟，并未连接 AI 服务</p>
+    </div>
+  </main>
+<script>
+// AI署名: Codex | 2026-12-01 | 实现本地对话状态与预设回复
+(() => {
+  const form=document.querySelector('#composer');
+  const input=document.querySelector('#prompt');
+  const send=document.querySelector('#send');
+  const log=document.querySelector('#conversation');
+  const clear=document.querySelector('#clear');
+  let busy=false;
+  let replyTimer=null;
+  const replies=[
+    '收到。我会先把目标拆成几个清晰步骤，再逐一处理。这个原型里的回复是预设内容，用来演示交互节奏。',
+    '可以。我们可以先确认想达到的效果，再用一个小例子验证方案。你也可以继续补充细节。',
+    '明白了，我会按你描述的方向继续。这里展示的是本地模拟回复，实际接入模型后可以替换为真实生成结果。'
+  ];
+  let replyIndex=0;
+  const scrollToBottom=()=>{log.scrollTop=log.scrollHeight};
+  function addMessage(role,text,label){
+    const item=document.createElement('article');item.className=`message ${role}`;
+    const caption=document.createElement('span');caption.className='message-label';caption.textContent=label;
+    const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;
+    item.append(caption,bubble);log.append(item);scrollToBottom();return item;
+  }
+  function updateSend(){send.disabled=busy||!input.value.trim()}
+  input.addEventListener('input',()=>{input.style.height='auto';input.style.height=`${Math.min(input.scrollHeight,180)}px`;updateSend()});
+  input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();form.requestSubmit()}});
+  form.addEventListener('submit',event=>{
+    event.preventDefault();const text=input.value.trim();if(!text||busy)return;
+    document.querySelector('#welcome')?.remove();
+    addMessage('user',text,'你');input.value='';input.style.height='auto';busy=true;updateSend();input.disabled=true;
+    const thinking=addMessage('assistant','', '助手');
+    const bubble=thinking.querySelector('.bubble');bubble.innerHTML='<span class="thinking">正在思考 <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span>';
+    replyTimer=window.setTimeout(()=>{
+      thinking.remove();addMessage('assistant',replies[replyIndex++%replies.length],'助手');busy=false;input.disabled=false;updateSend();input.focus();
+    },1050);
+  });
+  clear.addEventListener('click',()=>{if(replyTimer){window.clearTimeout(replyTimer);replyTimer=null}busy=false;input.disabled=false;updateSend();log.replaceChildren();const welcome=document.createElement('div');welcome.className='welcome';welcome.id='welcome';welcome.innerHTML='<div class="mark" aria-hidden="true">✳</div><h1>有什么可以帮你？</h1><p>输入一条消息，看看对话如何开始。</p>';log.append(welcome);input.focus()});
+})();
+</script>
+</body>
+</html>
+
+
