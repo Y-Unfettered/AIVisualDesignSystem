@@ -24,13 +24,13 @@
       #caption {
         position: absolute;
         left: 50%;
-        bottom: 46px;
+        bottom: 26px;
         transform-origin: center center;
         max-width: 1500px;
         padding: 16px 44px 20px;
         font-family: "STSong", "SimSun", "Songti SC", serif;
         font-weight: 700;
-        font-size: 48px;
+        font-size: 46px;
         line-height: 66px;
         letter-spacing: 0.04em;
         color: #1e1a16;
@@ -230,7 +230,7 @@
             bctx.textBaseline = "middle";
             var tw = bctx.measureText(text).width;
             var w = tw + 96, h = 96, cx = 960, cy = 1080 - 46 - h / 2;
-            var rot = [-0.7, -0.2, 0.4, -0.5, 0.1, 0.6, -0.4, 0.2, 0.7, -0.3, 0.3, -0.6, -0.1, 0.5, -0.5, 0.1][idx % 16];
+            var rot = 0;
             bctx.translate(cx, cy);
             bctx.rotate(rot * Math.PI / 180);
             bctx.shadowColor = "rgba(12,8,4,0.5)";
@@ -274,3 +274,4 @@
     </script>
   </body>
 </html>
+

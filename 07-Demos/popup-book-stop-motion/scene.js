@@ -39,9 +39,9 @@
     { t: 3.45, tgt: [-7.9, 0.7, 2.2], dist: 6.8, elev: 22, azim: 10 },
     { t: 4.3, tgt: [0, 0.85, 1.5], dist: 11.6, elev: 26, azim: 0 },
     { t: 8.2, tgt: [0, 0.85, 1.5], dist: 11.6, elev: 26, azim: 0 },
-    { t: 9.4, tgt: [0, 1.0, 1.7], dist: 11.4, elev: 24, azim: -12 },
-    { t: 11.2, tgt: [0, 1.0, 1.7], dist: 11.0, elev: 24.5, azim: 3 },
-    { t: 16.15, tgt: [0, 1.0, 1.7], dist: 11.0, elev: 24.5, azim: 3 },
+    { t: 9.4, tgt: [0, 1.05, 1.75], dist: 12.6, elev: 25, azim: -10 },
+    { t: 11.2, tgt: [0, 1.05, 1.75], dist: 12.3, elev: 25, azim: 3 },
+    { t: 16.15, tgt: [0, 1.05, 1.75], dist: 12.3, elev: 25, azim: 3 },
     { t: 17.1, tgt: [0, 0.75, 2.0], dist: 9.6, elev: 21, azim: 2 },
     { t: 22.2, tgt: [0, 0.75, 2.0], dist: 9.6, elev: 21, azim: 2 },
     { t: 23.0, tgt: [0, 0.9, 1.9], dist: 10.2, elev: 23, azim: 2 },
@@ -460,7 +460,8 @@
       const strip = mk(new THREE.PlaneGeometry(0.34, TAB_LEN).rotateX(-HP).translate(0, 0, TAB_LEN / 2), paperMat(tex(A.drawTab(i))));
       slide.add(strip);
       const tagPivot = group(slide);
-      tagPivot.position.z = TAB_LEN - 0.02;
+      // 标签立在书页内侧（书里），彩色拉条只把尾巴露在书外，两者互不遮挡
+      tagPivot.position.z = 0.16;
       const tag = mk(geoPlane(1.08, 0.42, "bottom"), paperMat(tex(A.drawTag(i)), { alpha: true }));
       tagPivot.add(tag);
       const check = mk(geoPlane(0.26, 0.26), paperMat(checkTex, { alpha: true }), { cast: false });
@@ -542,8 +543,8 @@
       return m;
     });
     O.tallyTex = [0, 1, 2, 3, 4, 5].map((n) => tex(A.drawTally(n)));
-    O.tally = mk(flatGeo(0.8, 0.8), paperMat(O.tallyTex[0], { alpha: true }), { cast: false });
-    O.tally.position.set(0, 0.0032, 3.6);
+    O.tally = mk(flatGeo(1.05, 1.05), paperMat(O.tallyTex[0], { alpha: true }), { cast: false });
+    O.tally.position.set(-2.25, 0.0032, 3.95);
     scene.add(O.tally);
 
     // 平均水平吊牌与不等号
@@ -640,7 +641,7 @@
       return {
         slide: tr([[0, -1.05], [o, -1.05], [o + 0.28, 0, E.out], [T.pull[i], 0], [T.pull[i] + 0.22, PULL, E.out], [T.tabsIn, PULL], [T.tabsIn + 0.26, -1.05, E.in], [p, -1.05], [p + 0.26, 0.1, E.back]]),
         yaw: tr([[T.fan + i * 0.04, 0], [T.fan + i * 0.04 + 0.4, (i - 2) * FAN, E.back], [T.tabsIn, (i - 2) * FAN], [T.tabsIn + 0.2, 0], [p, 0], [p + 0.3, (i - 2) * FAN * 0.8, E.out]]),
-        y: tr([[0, 0.18], [T.bookOpen, 0.18], [T.bookOpen + 0.15, 0.066], [T.tabsIn + 0.26, 0.066], [T.tabsIn + 0.3, 0.18]]),
+        y: function () { return 0.057; },
         tilt: tr([[0, -HP], [T.tagsUp + i * T.tagStep, -HP], [T.tagsUp + i * T.tagStep + 0.26, TAG_TILT, E.back], [T.labelsDown, TAG_TILT], [T.labelsDown + 0.14, -HP, E.in], [p + 0.1, -HP], [p + 0.36, TAG_TILT, E.back]]),
         check: tr([[T.checks + i * T.checkStep, 0], [T.checks + i * T.checkStep + 0.2, 1, E.back]]),
       };
@@ -935,7 +936,7 @@
     if (el.dataset.idx !== String(idx)) {
       el.dataset.idx = String(idx);
       el.textContent = CUES_TEXT[idx];
-      el.style.transform = "rotate(" + CUES_ROT[idx % CUES_ROT.length] + "deg)";
+      el.style.transform = "translateX(-50%) rotate(" + CUES_ROT[idx % CUES_ROT.length] + "deg)";
     }
     const c = CUES[idx];
     const inU = (t - c[0]) / 0.22;
@@ -969,7 +970,7 @@
     "足够多的约束，就是独特性",
     "也是它被记住的理由",
   ];
-  const CUES_ROT = [-0.7, -0.2, 0.4, -0.5, 0.1, 0.6, -0.4, 0.2, 0.7, -0.3, 0.3, -0.6, -0.1, 0.5, -0.5, 0.1];
+  const CUES_ROT = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 
   function loop() {
     if (!playing || frozen) return;
@@ -1040,6 +1041,9 @@
     requestAnimationFrame(loop);
   }
 })();
+
+
+
 
 
 

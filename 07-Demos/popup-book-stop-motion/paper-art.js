@@ -823,8 +823,15 @@ function cardboard(g, w, h, seed, base = "#9c9a94") {
 function drawMachineFront(w = 1024, h = 800) {
   const [c, g] = cv(w, h);
   cardboard(g, w, h, 31);
-  label(g, "一句话", w / 2, h * 0.26, { size: w * 0.24, color: PAL.ink, spacing: w * 0.03, weight: "bold" });
-  label(g, "ONE LINE IN", w / 2, h * 0.42, { font: SANS, size: w * 0.058, color: "#3d3833", spacing: w * 0.012 });
+  // 中文在上、英文在下，中间留至少 0.6 倍英文行高的空隙，避免任何重叠
+  label(g, "一句话", w / 2, h * 0.27, { size: w * 0.17, color: PAL.ink, spacing: w * 0.022, weight: "bold" });
+  g.strokeStyle = "rgba(30,26,22,0.45)";
+  g.lineWidth = w * 0.006;
+  g.beginPath();
+  g.moveTo(w * 0.5 - w * 0.14, h * 0.375);
+  g.lineTo(w * 0.5 + w * 0.14, h * 0.375);
+  g.stroke();
+  label(g, "ONE LINE IN", w / 2, h * 0.445, { font: SANS, size: w * 0.048, color: "#3d3833", spacing: w * 0.01 });
   g.fillStyle = "#191512";
   g.beginPath();
   rr(g, w * 0.16, h * 0.68, w * 0.68, h * 0.08, 10);
@@ -848,7 +855,7 @@ function drawMachineTop(w = 1024, h = 740) {
   g.beginPath();
   rr(g, w * 0.1, h / 2 - h * 0.05, w * 0.8, h * 0.1, 10);
   g.fill();
-  label(g, "提示词入口", w / 2, h * 0.8, { font: SANS, size: w * 0.07, color: "#3d3833", spacing: w * 0.01 });
+  label(g, "提示词入口", w / 2, h * 0.74, { font: SANS, size: w * 0.062, color: "#3d3833", spacing: w * 0.008 });
   return c;
 }
 
@@ -1024,23 +1031,45 @@ function drawBubble(k, w = 700, h = 520) {
   return c;
 }
 
+// 一笔一笔写出来的「正」：五轮对话，五笔写完一个字。画在一张小纸片上，避免像浮在桌上的划痕
 function drawTally(n, w = 512, h = 512) {
   const [c, g] = cv(w, h);
-  const bones = ['M 40 60 L 40 300', 'M 100 60 L 100 300', 'M 160 60 L 160 300', 'M 220 60 L 220 300'];
+  const r = stream(9091);
+  g.save();
+  g.translate(w * 0.5, h * 0.5);
+  g.rotate(-0.03);
+  g.fillStyle = "#efe6d6";
+  g.beginPath();
+  g.moveTo(-w * 0.30, -h * 0.28);
+  g.lineTo(w * 0.30, -h * 0.29);
+  g.lineTo(w * 0.295, h * 0.29);
+  g.lineTo(-w * 0.30, h * 0.28);
+  g.closePath();
+  g.fill();
+  g.strokeStyle = "rgba(30,26,22,0.28)";
+  g.lineWidth = 2;
+  g.stroke();
+  g.restore();
+
+  const strokes = Math.max(0, Math.min(5, n));
+  // 全部笔画必须落在纸片范围内（纸片占 0.22–0.79 高度），否则笔划会飘在纸外
+  const bx = 0.265, by = 0.30, bw = 0.465, bh = 0.40;
   g.lineCap = "round";
-  g.strokeStyle = PAL.ink;
-  g.lineWidth = 12;
-  const drawN = Math.max(0, Math.min(5, n));
-  for (let i = 0; i < Math.min(4, drawN); i++) {
+  g.strokeStyle = "#241f1a";
+  g.lineWidth = w * 0.036;
+  // 正：一（上横）、丨（中竖）、一（左短横）、丨（左短竖）、一（下横）
+  const segs = [
+    [[bx, by], [bx + bw, by]],
+    [[bx + bw * 0.5, by - 0.01], [bx + bw * 0.5, by + bh]],
+    [[bx, by + bh * 0.52], [bx + bw * 0.5, by + bh * 0.52]],
+    [[bx + bw * 0.06, by + bh * 0.52], [bx + bw * 0.06, by + bh]],
+    [[bx - 0.02, by + bh], [bx + bw + 0.02, by + bh]],
+  ];
+  for (let i = 0; i < strokes; i++) {
+    const [a, b] = segs[i];
     g.beginPath();
-    g.moveTo(40 + i * 60, 70);
-    g.lineTo(40 + i * 60, 290);
-    g.stroke();
-  }
-  if (drawN >= 5) {
-    g.beginPath();
-    g.moveTo(20, 260);
-    g.lineTo(300, 100);
+    g.moveTo(w * a[0] + (r() - 0.5) * 5, h * a[1] + (r() - 0.5) * 5);
+    g.lineTo(w * b[0] + (r() - 0.5) * 5, h * b[1] + (r() - 0.5) * 5);
     g.stroke();
   }
   return c;
