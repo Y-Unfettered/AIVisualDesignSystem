@@ -16,27 +16,36 @@ interface Props {
 
 function useInView<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
-  const [inView, setInView] = useState(false);
+  const [active, setActive] = useState(false);
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setInView(true);
-          observer.disconnect();
-        }
+        const entry = entries[0];
+        setActive(Boolean(entry?.isIntersecting && entry.intersectionRatio >= 0.4));
       },
-      { rootMargin: "160px" },
+      { threshold: [0, 0.4] },
     );
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  return { ref, inView };
+  return { ref, active };
+}
+
+function usePageVisible() {
+  const [visible, setVisible] = useState(() => document.visibilityState !== "hidden");
+  useEffect(() => {
+    const onChange = () => setVisible(document.visibilityState !== "hidden");
+    document.addEventListener("visibilitychange", onChange);
+    return () => document.removeEventListener("visibilitychange", onChange);
+  }, []);
+  return visible;
 }
 
 function Preview({ asset }: { asset: AssetManifest }) {
-  const { ref, inView } = useInView<HTMLDivElement>();
+  const { ref, active } = useInView<HTMLDivElement>();
+  const pageVisible = usePageVisible();
 
   if (asset.type === "image" || asset.type === "video" || asset.type === "audio") {
     const rel = asset.relPath || "";
@@ -83,7 +92,7 @@ function Preview({ asset }: { asset: AssetManifest }) {
 
   return (
     <div className="aw-preview-motion" ref={ref}>
-      {inView ? (
+      {active && pageVisible ? (
         <MotionStage
           legacyId={(asset as AssetManifest & { legacyId?: string }).legacyId || ""}
           params={{}}
@@ -92,7 +101,7 @@ function Preview({ asset }: { asset: AssetManifest }) {
           fit="contain"
         />
       ) : (
-        <div className="aw-preview-empty">滚动到此处后加载预览</div>
+        <div className="aw-preview-empty">进入视口后播放 · 离开即卸载</div>
       )}
     </div>
   );

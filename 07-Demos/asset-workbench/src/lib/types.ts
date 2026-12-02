@@ -106,6 +106,8 @@ export interface AssetManifest {
   restrictions?: string[];
   knownIssues?: string[];
   variantsDir?: string;
+  /** 第三方动效 registry 的 legacy id；进入 MotionStage 时使用 */
+  legacyId?: string;
   /** 是否使用了 data/asset-overrides.json 的自定义许可标记 */
   licenseOverridden?: boolean;
   /** 素材库专用 */
@@ -140,7 +142,10 @@ export interface SceneRecord {
   description?: string;
   componentId?: string;
   componentVariant?: string;
+  componentVariantName?: string;
   motionId?: string;
+  motionAssetId?: string;
+  motionParams?: Record<string, unknown>;
   imageIds?: string[];
   createdAt: string;
   updatedAt: string;

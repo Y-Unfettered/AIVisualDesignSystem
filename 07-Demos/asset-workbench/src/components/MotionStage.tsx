@@ -5,6 +5,10 @@ import { getEffect } from "../lib/motion";
 const STAGE_W = 1920;
 const STAGE_H = 1080;
 
+// 第三方动效通过 window.__fxExportMs 读导出时钟。全页只允许一个受控实例持有它，
+// 避免多个 MotionStage 同时挂载时每帧互相覆盖，也避免卸载时误删后来实例的时钟。
+let activeClockOwner: symbol | null = null;
+
 interface Props {
   legacyId: string;
   params: Record<string, unknown>;
@@ -26,6 +30,7 @@ interface Props {
 export function MotionStage({ legacyId, params, playToken = 0, playing = true, speed = 1, controlled = false, fit = "contain" }: Props) {
   const effect = getEffect(legacyId);
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const clockOwnerRef = useRef<symbol>(Symbol("motion-clock"));
   const [scale, setScale] = useState(0.25);
   const [clock, setClock] = useState(0);
   const clockRef = useRef(0);
@@ -67,14 +72,22 @@ export function MotionStage({ legacyId, params, playToken = 0, playing = true, s
     return () => cancelAnimationFrame(raf);
   }, [controlled, playing, speed, playToken, legacyId]);
 
-  // 渲染期先写时钟，子组件首次渲染就能读到同一基准
+  // 渲染期先写时钟，子组件首次渲染就能读到同一基准。
+  // 只有当前唯一受控实例可以写；缩略图保持非受控，读不到全局时钟时走各自的实时动画。
   if (controlled) {
-    (window as unknown as { __fxExportMs?: number }).__fxExportMs = clock;
+    if (!activeClockOwner) activeClockOwner = clockOwnerRef.current;
+    if (activeClockOwner === clockOwnerRef.current) {
+      (window as unknown as { __fxExportMs?: number }).__fxExportMs = clock;
+    }
   }
 
   useEffect(() => {
     return () => {
-      if (controlled) delete (window as unknown as { __fxExportMs?: number }).__fxExportMs;
+      if (!controlled) return;
+      if (activeClockOwner === clockOwnerRef.current) {
+        delete (window as unknown as { __fxExportMs?: number }).__fxExportMs;
+        activeClockOwner = null;
+      }
     };
   }, [controlled]);
 

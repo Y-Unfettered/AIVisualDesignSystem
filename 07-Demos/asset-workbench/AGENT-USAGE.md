@@ -1,6 +1,6 @@
 # 面向 Agent 的使用说明
 
-> AI署名: 豆包 | 2026-12-02 | 说明工作台 manifest、变体与素材的 AI 读取方式
+> AI署名: 豆包 | 2026-12-02 | 说明工作台 manifest、变体、素材与场景的 AI 读取方式
 
 本文件是给下游 Agent 的契约说明：如何找到资产、读懂参数、生成可恢复的变体、登记素材，以及哪些事不能做。人读的启动与限制见 [README.md](README.md)。
 
@@ -70,17 +70,27 @@
 - 导入库外文件必须提供绝对路径并复制进库，或通过素材库「选择文件 / 选择文件夹」让浏览器读取后 `POST /__wb/library/upload`（base64，单文件上限 40 MB）；文件夹导入会给每张图带上 `relativeDir` 以保留子目录，分类默认取文件夹名。不要用 `..` 越出素材根，服务端会拒绝越界目标。
 - 素材卡片右下角的「编辑元数据」是修改名称、标签、来源、授权、生成工具与备注的入口；技术字段不要手改。
 
-## 六、不能做的事
+## 六、场景记录（V1）
+
+- 场景保存到 `data/scenes.json`。`componentId` 与可选的 `componentVariant` 决定组件和变体；`motionAssetId` 保存动效卡 ID，`motionId` 保留旧字段兼容，`motionParams` 只保存与默认值不同的覆盖项。
+- 场景卡按 `componentVariant` 恢复组件参数、按 `motionParams` 恢复动效参数，并以暂停态静态预览，不自动播放整套流程。
+- V1 不保存动作时间线。界面固定提示「当前场景只保存组件/动效组合与参数，暂不包含动作时间线」，不要写成完整流程预览。
+- 组件或动效可以留空，场景卡会显示「未选择组件 / 未选择动效」占位；不要为了预览强行补默认资产。
+- 变体被删除时场景回退默认参数并提示；动效参数键失效时只回退该字段，不要删除整条场景。
+
+## 七、不能做的事
 
 - 不修改 `08-Third-Party/OverlayStudioFree/` 的源码、LICENSE、README。
 - 不把第三方卡描述成项目自有资产、不标 Approved、不用于出售或收费交付。
 - 不凭 `description` 猜参数；参数只认 manifest。
 - 不直接改 `data/library/images.json` 里的技术字段来“修好”缺失文件。
 - 不把 `.qa/`、`node_modules/`、`dist/` 当资产引用。
+- 不把动效缩略图改回“进入过视口就永久挂载”，也不要在缩略图里创建第二个受控时钟；开发画廊保持唯一受控播放实例。
 
-## 七、自检
+## 八、自检
 
 - 起服务：`npm run dev`。健康检查 `GET /__wb/health` 返回 `ok: true` 才说明本地文件模式可用。
 - 校验 manifest：`npm run manifests` 会按第三方 registry 重生成 25 份，并打印生成数量。
 - 校验类型：`npm run typecheck`。
 - 交互回归：`node scripts/qa-flows.mjs`（变体）与 `node scripts/qa-library.mjs`（素材），需要本机 Edge 以 `--remote-debugging-port=9222` 启动。
+- 动效与场景回归：`node scripts/qa-round4.mjs`，检查缩略图挂载数、25 张画廊、场景边界和窄屏溢出；脚本只读，不改素材与场景数据。
