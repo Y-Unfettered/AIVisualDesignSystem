@@ -4,8 +4,8 @@
   "name": "CardWallDrift",
   "type": "motion",
   "group": "背景特效",
-  "description": "三排印刷卡片贴在透视平面上向左漂移，整墙缓慢推近；卡面本身另有极慢推镜。",
-  "tags": ["背景特效", "横向漂移", "透视", "卡片墙", "视差"],
+  "description": "四排印刷卡片贴在透视平面上向左漂移，整墙缓慢推近；卡面文案、大字与提案内容全部可替换。",
+  "tags": ["背景特效", "横向漂移", "透视", "卡片墙", "视差", "可换文案"],
   "status": "internal",
   "preview": {
     "kind": "motion",
@@ -23,14 +23,14 @@
     "thirdParty": false
   },
   "parameters": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "params": [
       {
         "key": "drift",
         "label": "首排单轮时长",
         "type": "range",
         "default": 72,
-        "description": "第一排走完一份卡片序列所需时间；第二、三排分别按 0.78、0.64 倍时长错开，形成视差。",
+        "description": "第一排走完一份卡片序列所需时间；其余三排按 0.82、0.68、0.56 倍时长错开，形成视差。",
         "group": "运动",
         "unit": "s",
         "min": 24,
@@ -45,7 +45,7 @@
         "label": "卡片间距",
         "type": "range",
         "default": 64,
-        "description": "同一排相邻卡片的水平间距，其余两排按比例缩放。",
+        "description": "首排相邻卡片的水平间距，其余三排按比例缩放。",
         "group": "运动",
         "unit": "px",
         "min": 16,
@@ -105,7 +105,7 @@
         "label": "强调色",
         "type": "color",
         "default": "#ff6a12",
-        "description": "大字卡的字色与提案卡按钮底色。",
+        "description": "大字卡字色与提案卡按钮、眉标、强调线的基色。",
         "group": "外观",
         "editable": true,
         "required": false,
@@ -127,7 +127,85 @@
         "label": "显示卡片小字",
         "type": "boolean",
         "default": true,
-        "description": "画面卡上的极小说明字，关掉后只剩画面本身。",
+        "description": "画面卡左下或右下的极小说明字开关。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "noteSize",
+        "label": "小字字号",
+        "type": "range",
+        "default": 10,
+        "description": "卡片小字的字号，10px 接近印刷说明字，超过 16px 会开始抢画面。",
+        "group": "外观",
+        "unit": "px",
+        "min": 7,
+        "max": 20,
+        "step": 1,
+        "editable": true,
+        "required": false,
+        "constraints": "取值 7–20 px"
+      },
+      {
+        "key": "notes",
+        "label": "卡片小字文案",
+        "type": "textarea",
+        "default": "hours after the light fades\nzero followers\ncity light, late shift\neverything fits in one hand\ngrain, glow, quiet\none desk, one window\nafter the last train",
+        "description": "每行一句，按画面卡出现顺序依次分配，用完循环；换行即换卡。默认是英文短句，可直接换成中文。",
+        "group": "内容",
+        "editable": true,
+        "required": false,
+        "constraints": "每行一句；空行忽略；全部为空时回退默认"
+      },
+      {
+        "key": "typeWords",
+        "label": "大字卡文字",
+        "type": "textarea",
+        "default": "STILL\nMOTION\nU.G.C",
+        "description": "三行分别对应画面里的三张黑底橙字卡；字号会按字数自动收敛，长句会自动换行不撑破卡片。",
+        "group": "内容",
+        "editable": true,
+        "required": false,
+        "constraints": "建议每行 1–8 个字符；不足三行时循环取用"
+      },
+      {
+        "key": "proposalKicker",
+        "label": "提案卡眉标",
+        "type": "text",
+        "default": "合作提案",
+        "description": "米白提案卡顶部带短线的小标签。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "proposalTitle",
+        "label": "提案卡标题",
+        "type": "textarea",
+        "default": "编辑内容\n共创计划",
+        "description": "提案卡主标题，每行一行，建议两行以内。",
+        "group": "内容",
+        "editable": true,
+        "required": false,
+        "constraints": "建议不超过两行"
+      },
+      {
+        "key": "proposalBody",
+        "label": "提案卡正文",
+        "type": "textarea",
+        "default": "我们和认同同一套审美的人一起，把真实生活拍成能长期复用的视觉资产。\n\n稳定更新、清晰沟通、按时交付。",
+        "description": "提案卡正文；用空行分段，第一段为主文案、之后为次要文案。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "ctaLabel",
+        "label": "提案卡按钮文案",
+        "type": "text",
+        "default": "APPLY",
+        "description": "提案卡底部橙色按钮上的文字，建议 3–8 个大写字符。",
         "group": "内容",
         "editable": true,
         "required": false
@@ -141,14 +219,21 @@
       "tiltZ": -1.3,
       "accent": "#ff6a12",
       "paper": "#f2ece2",
-      "showNotes": true
+      "showNotes": true,
+      "noteSize": 10,
+      "notes": "hours after the light fades\nzero followers\ncity light, late shift\neverything fits in one hand\ngrain, glow, quiet\none desk, one window\nafter the last train",
+      "typeWords": "STILL\nMOTION\nU.G.C",
+      "proposalKicker": "合作提案",
+      "proposalTitle": "编辑内容\n共创计划",
+      "proposalBody": "我们和认同同一套审美的人一起，把真实生活拍成能长期复用的视觉资产。\n\n稳定更新、清晰沟通、按时交付。",
+      "ctaLabel": "APPLY"
     }
   },
   "states": [
     {
       "key": "playing",
       "label": "播放中",
-      "description": "三排轨道与推近呼吸持续循环"
+      "description": "四条轨道与推近呼吸持续循环"
     },
     {
       "key": "paused",
@@ -180,7 +265,7 @@
   },
   "source": {
     "project": "AIVisualDesignSystem",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "path": "07-Demos/asset-workbench/src/assets/card-wall-drift/"
   },
   "restrictions": [
@@ -188,8 +273,10 @@
     "复用画面素材时保留生成来源说明，不标注为实拍。"
   ],
   "variantsDir": "data/variants/motion.card-wall-drift",
-  "recommendedUse": "适合作品集、发布页、提案封面的背景动效；不要在其上承载需要逐条阅读或点击的内容。",
+  "recommendedUse": "适合作品集、发布页、提案封面的背景动效；文案可整套替换成项目自身内容。不要在其上承载需要逐条阅读或点击的内容。",
   "knownIssues": [
+    "卡面画面（7 张 AI 生成图片）不能通过参数替换，换图需替换 07-Demos/card-wall-drift/assets/ 下的文件或改组件里的卡片配置。",
+    "卡片数量、尺寸与排版是固定版式，增删卡片需要改组件，不属于参数范围。",
     "倍速按钮通过 CSS 变量改变动画时长生效，不改动卡片的循环比例。",
     "工作台窄屏下卡片墙会产生横向裁切，这是该动效在竖屏下的固有形态。"
   ]
