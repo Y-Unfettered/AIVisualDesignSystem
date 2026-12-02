@@ -1,0 +1,30 @@
+{
+  "id": "dark-support",
+  "assetId": "component.ai-chat-dialog",
+  "name": "深色客服版",
+  "schemaVersion": "0.1.0",
+  "createdAt": "2026-12-02T09:00:00.000Z",
+  "updatedAt": "2026-12-02T09:00:00.000Z",
+  "overrides": {
+    "theme": "dark",
+    "width": 420,
+    "height": 560,
+    "radius": 16,
+    "padding": 18,
+    "userName": "访客",
+    "assistantName": "客服小助理",
+    "welcomeTitle": "需要我帮你查订单吗？",
+    "userPrompt": "我上周买的台灯还没收到，能查一下物流吗？",
+    "replyText": "已查到订单 #A2481，包裹昨天从成都转运中心发出。\n\n预计明天 18 点前送达。超时可以直接选择升级工单，我会同步给仓库。",
+    "placeholder": "输入你的问题",
+    "accentColor": "#ff8a3d",
+    "userBubbleColor": "#3a2c1c",
+    "assistantBubbleColor": "#23262d",
+    "shadow": "soft",
+    "showStatusLabel": true,
+    "showTimestamps": true,
+    "insertDirection": "slide-left",
+    "typingSpeed": 55,
+    "fontSize": 13
+  }
+}

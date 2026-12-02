@@ -1,0 +1,340 @@
+{
+  "schemaVersion": "0.1.0",
+  "generatedAt": "2026-12-02T10:04:26.926Z",
+  "description": "资产总索引：动效与组件由脚本生成；图片素材索引在 data/library/images.json",
+  "assets": [
+    {
+      "id": "motion.chapter-bar",
+      "type": "motion",
+      "name": "ChapterBar",
+      "group": "常驻层",
+      "status": "third-party",
+      "tags": [
+        "常驻层",
+        "生长描画"
+      ],
+      "manifest": "data/manifests/motion/chapter-bar.json"
+    },
+    {
+      "id": "motion.pin-board",
+      "type": "motion",
+      "name": "PinBoard",
+      "group": "常驻层",
+      "status": "third-party",
+      "tags": [
+        "常驻层",
+        "逐条落位",
+        "堆叠累积"
+      ],
+      "manifest": "data/manifests/motion/pin-board.json"
+    },
+    {
+      "id": "motion.caption-track",
+      "type": "motion",
+      "name": "CaptionTrack",
+      "group": "常驻层",
+      "status": "third-party",
+      "tags": [
+        "常驻层",
+        "扫过点亮"
+      ],
+      "manifest": "data/manifests/motion/caption-track.json"
+    },
+    {
+      "id": "motion.stat-proof",
+      "type": "motion",
+      "name": "StatProof",
+      "group": "证据实证",
+      "status": "third-party",
+      "tags": [
+        "证据实证",
+        "滚动计数"
+      ],
+      "manifest": "data/manifests/motion/stat-proof.json"
+    },
+    {
+      "id": "motion.ring-metric",
+      "type": "motion",
+      "name": "RingMetric",
+      "group": "数据指标",
+      "status": "third-party",
+      "tags": [
+        "数据指标",
+        "滚动计数",
+        "生长描画"
+      ],
+      "manifest": "data/manifests/motion/ring-metric.json"
+    },
+    {
+      "id": "motion.odometer",
+      "type": "motion",
+      "name": "Odometer",
+      "group": "数据指标",
+      "status": "third-party",
+      "tags": [
+        "数据指标",
+        "滚动计数",
+        "翻转轮换"
+      ],
+      "manifest": "data/manifests/motion/odometer.json"
+    },
+    {
+      "id": "motion.rank-bars",
+      "type": "motion",
+      "name": "RankBars",
+      "group": "数据指标",
+      "status": "third-party",
+      "tags": [
+        "数据指标",
+        "生长描画",
+        "滚动计数"
+      ],
+      "manifest": "data/manifests/motion/rank-bars.json"
+    },
+    {
+      "id": "motion.growth-curve",
+      "type": "motion",
+      "name": "GrowthCurve",
+      "group": "数据指标",
+      "status": "third-party",
+      "tags": [
+        "数据指标",
+        "生长描画",
+        "滚动计数"
+      ],
+      "manifest": "data/manifests/motion/growth-curve.json"
+    },
+    {
+      "id": "motion.growth-bars",
+      "type": "motion",
+      "name": "GrowthBars",
+      "group": "数据指标",
+      "status": "third-party",
+      "tags": [
+        "数据指标",
+        "生长描画",
+        "滚动计数"
+      ],
+      "manifest": "data/manifests/motion/growth-bars.json"
+    },
+    {
+      "id": "motion.donut-split",
+      "type": "motion",
+      "name": "DonutSplit",
+      "group": "数据指标",
+      "status": "third-party",
+      "tags": [
+        "数据指标",
+        "生长描画",
+        "扫过点亮",
+        "滚动计数"
+      ],
+      "manifest": "data/manifests/motion/donut-split.json"
+    },
+    {
+      "id": "motion.waterfall-bridge",
+      "type": "motion",
+      "name": "WaterfallBridge",
+      "group": "数据指标",
+      "status": "third-party",
+      "tags": [
+        "数据指标",
+        "堆叠累积",
+        "生长描画",
+        "滚动计数"
+      ],
+      "manifest": "data/manifests/motion/waterfall-bridge.json"
+    },
+    {
+      "id": "motion.radar-profile",
+      "type": "motion",
+      "name": "RadarProfile",
+      "group": "数据指标",
+      "status": "third-party",
+      "tags": [
+        "数据指标",
+        "生长描画",
+        "对撞并置"
+      ],
+      "manifest": "data/manifests/motion/radar-profile.json"
+    },
+    {
+      "id": "motion.waffle-fill",
+      "type": "motion",
+      "name": "WaffleFill",
+      "group": "数据指标",
+      "status": "third-party",
+      "tags": [
+        "数据指标",
+        "堆叠累积",
+        "逐条落位",
+        "滚动计数"
+      ],
+      "manifest": "data/manifests/motion/waffle-fill.json"
+    },
+    {
+      "id": "motion.versus-card",
+      "type": "motion",
+      "name": "VersusCard",
+      "group": "对比取舍",
+      "status": "third-party",
+      "tags": [
+        "对比取舍",
+        "对撞并置"
+      ],
+      "manifest": "data/manifests/motion/versus-card.json"
+    },
+    {
+      "id": "motion.quote-lockup",
+      "type": "motion",
+      "name": "QuoteLockup",
+      "group": "金句观点",
+      "status": "third-party",
+      "tags": [
+        "金句观点",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/motion/quote-lockup.json"
+    },
+    {
+      "id": "motion.punch-pill",
+      "type": "motion",
+      "name": "PunchPill",
+      "group": "金句观点",
+      "status": "third-party",
+      "tags": [
+        "金句观点",
+        "玻璃虚化"
+      ],
+      "manifest": "data/manifests/motion/punch-pill.json"
+    },
+    {
+      "id": "motion.step-timeline",
+      "type": "motion",
+      "name": "StepTimeline",
+      "group": "步骤流程",
+      "status": "third-party",
+      "tags": [
+        "步骤流程",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/motion/step-timeline.json"
+    },
+    {
+      "id": "motion.checklist",
+      "type": "motion",
+      "name": "Checklist",
+      "group": "步骤流程",
+      "status": "third-party",
+      "tags": [
+        "步骤流程",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/motion/checklist.json"
+    },
+    {
+      "id": "motion.term-card",
+      "type": "motion",
+      "name": "TermCard",
+      "group": "教程标注",
+      "status": "third-party",
+      "tags": [
+        "教程标注",
+        "玻璃虚化"
+      ],
+      "manifest": "data/manifests/motion/term-card.json"
+    },
+    {
+      "id": "motion.ui-callout",
+      "type": "motion",
+      "name": "UICallout",
+      "group": "教程标注",
+      "status": "third-party",
+      "tags": [
+        "教程标注",
+        "生长描画"
+      ],
+      "manifest": "data/manifests/motion/ui-callout.json"
+    },
+    {
+      "id": "motion.blur-text",
+      "type": "motion",
+      "name": "BlurText",
+      "group": "文字进场",
+      "status": "third-party",
+      "tags": [
+        "文字进场",
+        "玻璃虚化",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/motion/blur-text.json"
+    },
+    {
+      "id": "motion.type-shift",
+      "type": "motion",
+      "name": "TypeShift",
+      "group": "文字进场",
+      "status": "third-party",
+      "tags": [
+        "文字进场",
+        "聚散飞行"
+      ],
+      "manifest": "data/manifests/motion/type-shift.json"
+    },
+    {
+      "id": "motion.entity-chips",
+      "type": "motion",
+      "name": "EntityChips",
+      "group": "人物锚定",
+      "status": "third-party",
+      "tags": [
+        "人物锚定",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/motion/entity-chips.json"
+    },
+    {
+      "id": "motion.focus-card",
+      "type": "motion",
+      "name": "FocusCard",
+      "group": "场景 · 运镜",
+      "status": "third-party",
+      "tags": [
+        "场景 · 运镜",
+        "取景重构",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/motion/focus-card.json"
+    },
+    {
+      "id": "motion.terminal-3d",
+      "type": "motion",
+      "name": "Terminal3D",
+      "group": "场景 · B-roll",
+      "status": "third-party",
+      "tags": [
+        "场景 · B-roll",
+        "3D 浮屏",
+        "生长描画"
+      ],
+      "manifest": "data/manifests/motion/terminal-3d.json"
+    },
+    {
+      "id": "component.ai-chat-dialog",
+      "type": "component",
+      "name": "AI 对话对话框",
+      "group": "对话与消息",
+      "status": "internal",
+      "tags": [
+        "AI 对话",
+        "对话框",
+        "打字机",
+        "消息气泡",
+        "组件样例"
+      ],
+      "manifest": "data/manifests/component/ai-chat-dialog.json"
+    }
+  ],
+  "imageLibrary": "data/library/images.json",
+  "variantRoot": "data/variants"
+}

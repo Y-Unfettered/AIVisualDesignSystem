@@ -1,0 +1,239 @@
+{
+  "id": "motion.type-shift",
+  "legacyId": "type-shift",
+  "name": "TypeShift",
+  "type": "motion",
+  "group": "文字进场",
+  "description": "排版流 · 草稿错落 → 啪地重排成版式",
+  "tags": [
+    "文字进场",
+    "聚散飞行"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react",
+    "path": "08-Third-Party/OverlayStudioFree/effects/hud/TypeShift.tsx",
+    "entry": "08-Third-Party/OverlayStudioFree/effects/registry.ts"
+  },
+  "documentation": {
+    "path": "08-Third-Party/OverlayStudioFree/README.md",
+    "thirdParty": true
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "theme",
+        "label": "底色(此卡独立生效)",
+        "type": "select",
+        "default": "dark",
+        "description": "底色(此卡独立生效)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "dark",
+        "options": [
+          {
+            "label": "🌞 亮底",
+            "value": "light"
+          },
+          {
+            "label": "🌙 暗底",
+            "value": "dark"
+          }
+        ],
+        "constraints": "可选：light / dark"
+      },
+      {
+        "key": "position",
+        "label": "落位",
+        "type": "select",
+        "default": "center",
+        "description": "落位：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "center",
+        "options": [
+          {
+            "label": "居中",
+            "value": "center"
+          },
+          {
+            "label": "左侧",
+            "value": "left"
+          },
+          {
+            "label": "右侧",
+            "value": "right"
+          }
+        ],
+        "constraints": "可选：center / left / right"
+      },
+      {
+        "key": "lines",
+        "label": "行(| 分隔;*开头=大标,—开头=小字)",
+        "type": "text",
+        "default": "把结尾的升华放在这里|它会一行一行铺开|*停在最重的那一句|— 小字署名收尾",
+        "description": "行(| 分隔;*开头=大标,—开头=小字)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "把结尾的升华放在这里|它会一行一行铺开|*停在最重的那一句|— 小字署名收尾"
+      },
+      {
+        "key": "shiftAtMs",
+        "label": "何时重排",
+        "type": "range",
+        "default": 1600,
+        "description": "何时重排：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 1600,
+        "unit": "ms",
+        "min": 800,
+        "max": 4000,
+        "step": 100,
+        "constraints": "取值 800–4000 ms，步长 100"
+      },
+      {
+        "key": "draftTag",
+        "label": "草稿角标(精修版,留空不显示)",
+        "type": "text",
+        "default": "DRAFT · v0.3",
+        "description": "草稿角标(精修版,留空不显示)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "DRAFT · v0.3"
+      },
+      {
+        "key": "accent",
+        "label": "大标颜色",
+        "type": "select",
+        "default": "blue",
+        "description": "大标颜色：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "blue",
+        "options": [
+          {
+            "label": "数据蓝",
+            "value": "blue"
+          },
+          {
+            "label": "否定红",
+            "value": "alert"
+          },
+          {
+            "label": "转变橙",
+            "value": "orange"
+          }
+        ],
+        "constraints": "可选：blue / alert / orange"
+      },
+      {
+        "key": "offsetX",
+        "label": "水平微调",
+        "type": "range",
+        "default": 0,
+        "description": "水平微调：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -700,
+        "max": 700,
+        "step": 10,
+        "constraints": "取值 -700–700 px，步长 10"
+      },
+      {
+        "key": "offsetY",
+        "label": "垂直微调",
+        "type": "range",
+        "default": 0,
+        "description": "垂直微调：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -450,
+        "max": 450,
+        "step": 10,
+        "constraints": "取值 -450–450 px，步长 10"
+      }
+    ],
+    "defaults": {
+      "theme": "dark",
+      "position": "center",
+      "lines": "把结尾的升华放在这里|它会一行一行铺开|*停在最重的那一句|— 小字署名收尾",
+      "shiftAtMs": 1600,
+      "draftTag": "DRAFT · v0.3",
+      "accent": "blue",
+      "glass": "none",
+      "glassAlpha": 0.6,
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "播放令牌触发卡片内建动画"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "保留当前帧，不推进动画"
+    }
+  ],
+  "timeline": {
+    "kind": "card-loop",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "第三方卡片自行驱动的入场/循环动画"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，从首帧重启"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "Overlay Studio Free 时间轴与 HUD 样式（随第三方源码隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "Overlay Studio Free · source available（非 OSI 开源）",
+    "path": "08-Third-Party/OverlayStudioFree/LICENSE",
+    "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+  },
+  "source": {
+    "project": "jeszhou/overlay-studio",
+    "version": "Overlay Studio Free 本地副本（未获取 commit/tag）",
+    "path": "08-Third-Party/OverlayStudioFree/effects/"
+  },
+  "restrictions": [
+    "不得移除或改写原作者版权与许可声明。",
+    "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+    "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+    "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+  ],
+  "variantsDir": "data/variants/motion.type-shift",
+  "recommendedUse": "适合「文字进场」场景；参数与默认值以第三方组件声明为准。",
+  "knownIssues": []
+}

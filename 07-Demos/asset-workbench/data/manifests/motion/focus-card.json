@@ -1,0 +1,389 @@
+{
+  "id": "motion.focus-card",
+  "legacyId": "focus-card",
+  "name": "FocusCard",
+  "type": "motion",
+  "group": "场景 · 运镜",
+  "description": "人物聚焦运镜 · 口播缩进左框 + 要点逐条弹入",
+  "tags": [
+    "场景 · 运镜",
+    "取景重构",
+    "逐条落位"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react",
+    "path": "08-Third-Party/OverlayStudioFree/effects/hud/FocusCard.tsx",
+    "entry": "08-Third-Party/OverlayStudioFree/effects/registry.ts"
+  },
+  "documentation": {
+    "path": "08-Third-Party/OverlayStudioFree/README.md",
+    "thirdParty": true
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "theme",
+        "label": "底色(此卡独立生效)",
+        "type": "select",
+        "default": "light",
+        "description": "底色(此卡独立生效)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "light",
+        "options": [
+          {
+            "label": "🌞 亮底",
+            "value": "light"
+          },
+          {
+            "label": "🌙 暗底",
+            "value": "dark"
+          }
+        ],
+        "constraints": "可选：light / dark"
+      },
+      {
+        "key": "bg",
+        "label": "底色",
+        "type": "select",
+        "default": "cream",
+        "description": "底色：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "cream",
+        "options": [
+          {
+            "label": "跟随主题色(随统一强调色切换)",
+            "value": "theme"
+          },
+          {
+            "label": "米色",
+            "value": "cream"
+          },
+          {
+            "label": "雾白",
+            "value": "mist"
+          },
+          {
+            "label": "暗色",
+            "value": "dark"
+          }
+        ],
+        "constraints": "可选：theme / cream / mist / dark"
+      },
+      {
+        "key": "bgLightness",
+        "label": "主题背景深浅(0 深 / 100 浅;浅底请配深字)",
+        "type": "range",
+        "default": "",
+        "description": "主题背景深浅(0 深 / 100 浅;浅底请配深字)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "constraints": "取值 0–100，步长 1"
+      },
+      {
+        "key": "side",
+        "label": "口播缩到哪侧",
+        "type": "select",
+        "default": "left",
+        "description": "口播缩到哪侧：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "left",
+        "options": [
+          {
+            "label": "左侧(要点在右)",
+            "value": "left"
+          },
+          {
+            "label": "右侧(左侧留白,自己叠动效)",
+            "value": "right"
+          }
+        ],
+        "constraints": "可选：left / right"
+      },
+      {
+        "key": "items",
+        "label": "要点(| 分隔,空 = 留白)",
+        "type": "text",
+        "default": "本段要点一|本段要点二",
+        "description": "要点(| 分隔,空 = 留白)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "本段要点一|本段要点二"
+      },
+      {
+        "key": "camSrc",
+        "label": "口播视频(烤进导出)",
+        "type": "text",
+        "default": "",
+        "description": "口播视频(烤进导出)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": ""
+      },
+      {
+        "key": "stepMs",
+        "label": "每条间隔(卡点用)",
+        "type": "range",
+        "default": 600,
+        "description": "每条间隔(卡点用)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 600,
+        "unit": "ms",
+        "min": 200,
+        "max": 8000,
+        "step": 100,
+        "constraints": "取值 200–8000 ms，步长 100"
+      },
+      {
+        "key": "accent",
+        "label": "强调色",
+        "type": "select",
+        "default": "blue",
+        "description": "强调色：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "blue",
+        "options": [
+          {
+            "label": "数据蓝",
+            "value": "blue"
+          },
+          {
+            "label": "否定红",
+            "value": "alert"
+          },
+          {
+            "label": "转变橙",
+            "value": "orange"
+          }
+        ],
+        "constraints": "可选：blue / alert / orange"
+      },
+      {
+        "key": "showRing",
+        "label": "显示口播落位框",
+        "type": "boolean",
+        "default": true,
+        "description": "显示口播落位框：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": true
+      },
+      {
+        "key": "camDX",
+        "label": "口播框水平移动",
+        "type": "range",
+        "default": 0,
+        "description": "口播框水平移动：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -1100,
+        "max": 1100,
+        "step": 10,
+        "constraints": "取值 -1100–1100 px，步长 10"
+      },
+      {
+        "key": "camDY",
+        "label": "口播框垂直移动",
+        "type": "range",
+        "default": 0,
+        "description": "口播框垂直移动：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -400,
+        "max": 600,
+        "step": 10,
+        "constraints": "取值 -400–600 px，步长 10"
+      },
+      {
+        "key": "camW",
+        "label": "口播框宽",
+        "type": "range",
+        "default": 700,
+        "description": "口播框宽：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 700,
+        "unit": "px",
+        "min": 300,
+        "max": 1200,
+        "step": 10,
+        "constraints": "取值 300–1200 px，步长 10"
+      },
+      {
+        "key": "camH",
+        "label": "口播框高",
+        "type": "range",
+        "default": 700,
+        "description": "口播框高：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 700,
+        "unit": "px",
+        "min": 300,
+        "max": 1000,
+        "step": 10,
+        "constraints": "取值 300–1000 px，步长 10"
+      },
+      {
+        "key": "camSize",
+        "label": "口播框大小(精修版生效)",
+        "type": "range",
+        "default": 100,
+        "description": "口播框大小(精修版生效)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 100,
+        "unit": "%",
+        "min": 60,
+        "max": 160,
+        "step": 1,
+        "constraints": "取值 60–160 %，步长 1"
+      },
+      {
+        "key": "eyebrow",
+        "label": "眉题(精修版,留空不显示)",
+        "type": "text",
+        "default": "这一段 · 重点",
+        "description": "眉题(精修版,留空不显示)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "这一段 · 重点"
+      },
+      {
+        "key": "offsetX",
+        "label": "水平微调",
+        "type": "range",
+        "default": 0,
+        "description": "水平微调：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -700,
+        "max": 700,
+        "step": 10,
+        "constraints": "取值 -700–700 px，步长 10"
+      },
+      {
+        "key": "offsetY",
+        "label": "垂直微调",
+        "type": "range",
+        "default": 0,
+        "description": "垂直微调：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -450,
+        "max": 450,
+        "step": 10,
+        "constraints": "取值 -450–450 px，步长 10"
+      }
+    ],
+    "defaults": {
+      "theme": "light",
+      "bg": "cream",
+      "side": "left",
+      "items": "本段要点一|本段要点二",
+      "stepMs": 600,
+      "camSrc": "",
+      "accent": "blue",
+      "showRing": true,
+      "camDX": 0,
+      "camDY": 0,
+      "camW": 700,
+      "camH": 700,
+      "eyebrow": "这一段 · 重点",
+      "camSize": 100,
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "播放令牌触发卡片内建动画"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "保留当前帧，不推进动画"
+    }
+  ],
+  "timeline": {
+    "kind": "card-loop",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "第三方卡片自行驱动的入场/循环动画"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，从首帧重启"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "Overlay Studio Free 时间轴与 HUD 样式（随第三方源码隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "Overlay Studio Free · source available（非 OSI 开源）",
+    "path": "08-Third-Party/OverlayStudioFree/LICENSE",
+    "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+  },
+  "source": {
+    "project": "jeszhou/overlay-studio",
+    "version": "Overlay Studio Free 本地副本（未获取 commit/tag）",
+    "path": "08-Third-Party/OverlayStudioFree/effects/"
+  },
+  "restrictions": [
+    "不得移除或改写原作者版权与许可声明。",
+    "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+    "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+    "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+  ],
+  "variantsDir": "data/variants/motion.focus-card",
+  "recommendedUse": "适合「场景 · 运镜」场景；参数与默认值以第三方组件声明为准。",
+  "knownIssues": []
+}

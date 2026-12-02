@@ -1,0 +1,99 @@
+# 统一视觉资产工作台
+
+> AI署名: 豆包 | 2026-12-02 | 建立工作台说明、依赖、启动与验收记录
+
+本地优先的视觉资产工作台：把组件、第三方动效卡和本地图片素材放在同一个检索入口里，能看详情、进参数化画廊、拖拽调参、保存可恢复的命名变体，并按 manifest 约定把每个资产交给 AI 使用。
+
+旧入口 `07-Demos/overlay-studio-preview/` 保留不动，本工作台是新的独立应用，读取同一份第三方动效源码。
+
+## 目录
+
+| 路径 | 作用 |
+|---|---|
+| `src/App.tsx` | 路由（`#/all`、`#/component`、`#/motion`、`#/library`、`#/scenes`、`#/gallery/<id>`）、检索与筛选 |
+| `src/components/` | 资产卡、详情抽屉、开发画廊、参数检查器、素材库、场景、动效宿主 |
+| `src/assets/ai-chat-dialog/AiChatDialog.tsx` | 首个参数化组件：40 个参数 + 七步时间线引擎 |
+| `data/assets.json` | 资产总索引（动效 25 + 组件 1 + 素材运行时合并） |
+| `data/manifests/motion/*.json` | 由脚本从第三方 registry 生成的动效 manifest（25 份） |
+| `data/manifests/component/ai-chat-dialog.json` | 组件 manifest（参数 schema、状态、时间线、许可） |
+| `data/variants/<assetId>/<variantId>.json` | 命名变体，按资产分目录 |
+| `data/library/images.json` | 图片素材索引（二进制仍在 `08-Assets/personal/`） |
+| `data/asset-overrides.json` | 第三方许可标记的人工覆盖记录，不改第三方 LICENSE |
+| `server/localFiles.ts` | Vite 中间件 `/__wb/*`，只在 `npm run dev` 下提供本地文件读写 |
+| `scripts/gen-manifests.mjs` | 用 esbuild 读取 `08-Third-Party/OverlayStudioFree/effects/registry.ts`，不复制源码 |
+| `scripts/qa-screenshots.mjs` / `qa-flows.mjs` / `qa-library.mjs` | 浏览器视觉与交互验收脚本 |
+
+## 环境与依赖
+
+- Node.js 22 及以上，npm 10 及以上。
+- 运行时依赖：React 19.2.7、React DOM 19.2.7、Vite 8.1.1、`@vitejs/plugin-react` 6.0.3、TypeScript ~6.0.2、esbuild ^0.28.0。
+- 仅验收用：`puppeteer-core` ^25.19.0（连接本机 Edge 调试端口，不随应用运行）。
+
+## 启动与构建
+
+```bash
+cd 07-Demos/asset-workbench
+npm install
+npm run dev        # http://127.0.0.1:5199，本地文件 API 生效
+npm run typecheck  # tsc --noEmit
+npm run build      # 先重生成 manifest，再 vite build
+npm run preview    # 预览构建产物（此时本地文件 API 不可用）
+```
+
+`npm run manifests` 可单独重跑。第三方 `effects/registry.ts` 更新后必须重跑，否则 manifest 的 id 集合会与实际渲染的卡片不一致。
+
+## 两种存储模式
+
+- **本地文件模式**（`npm run dev`）：`/__wb/health` 探测成功后，变体写 `data/variants/`，素材索引写 `data/library/images.json`，支持目录扫描、文件检查与导入。
+- **浏览器回退模式**（`build`/`preview` 或 API 不可用）：变体、素材索引、场景存 `localStorage`（键 `aw.variants.v1`、`aw.library.v1`、`aw.scenes.v1`）。目录扫描与导入会明确提示需要 `npm run dev`。
+
+界面右上角的存储标签会显示当前模式，不会静默降级。
+
+## 资产与参数
+
+- 资产类型：`component`、`motion`、`image`（素材卡片使用 `image` 并带技术字段）。
+- 参数类型：`number`、`range`、`text`、`textarea`、`select`、`boolean`、`color`、`duration`、`point`、`size`。范围、枚举、颜色格式都在 schema 里声明。
+- 非法规格（超范围、颜色格式错、枚举不存在）只在字段级提示，不写回参数，不重置画布。
+- 变体只保存与默认值不同的字段，并记录 `schemaVersion`。schema 版本变化时提示被丢弃的字段，原 JSON 文件保留原值。
+
+面向 Agent 的字段说明、检索路径与示例见 [AGENT-USAGE.md](AGENT-USAGE.md)。
+
+## AI 对话框组件
+
+- 40 个参数，分六组：布局、内容、样式、动效、行为、无障碍。
+- 时间线：进入画布 → 聚焦输入框 → 逐字打字 → 输入停顿 → 点击发送 → AI 思考 → AI 回复 → 完成停留。每段可点进度条定位；支持暂停、重播、单步、0.5/1/2 倍速。
+- 内容参数（提示词、回复、角色名、欢迎语）替换后时间线按文本长度重算，不需要改代码。
+- 预设变体：`data/variants/component.ai-chat-dialog/dark-support.json`（深色客服版）与 `minimal-quiet.json`（极简静默版）。
+
+## 素材库
+
+- 素材根目录 `08-Assets/personal/`，按分类子目录存放；索引记录相对路径、格式、像素宽高、比例、大小、mtime、sha1。
+- 扫描只登记，不改文件；导入优先用「选择文件」打开系统文件选择器，选中后复制进库内分类目录；「选择文件夹」会递归读取其中支持的图片（PNG / JPG / WebP / GIF / SVG / AVIF / BMP），复制到 `08-Assets/personal/<分类>/` 并保留子目录结构，分类默认取文件夹名。也可填绝对路径（会去掉首尾引号）做单文件高级导入。同名默认拒绝，勾选覆盖才替换。
+- 移出索引不会删除磁盘文件；文件缺失时卡片显示「文件缺失」并给出路径，同时缩略图加载失败会即时转为缺失态。
+- 同一 hash 的重复图片只提示，不自动删除或合并。
+
+## 已知限制
+
+- 本地文件 API 是开发期中间件，`npm run build` 产物没有它；构建后素材缩略、目录扫描、文件导入不可用。
+- 第三方动效卡的暂停依赖虚拟时钟（`window.__fxExportMs`）与 CSS 动画暂停，纯 CSS 时间轴的卡可能有少量残留动画。
+- 卡片缩略图按 16:9 原比例缩小展示，密集信息需要进开发画廊看。窄屏（390）画廊的工具栏与时间线是横向滚动的。
+- 25 张第三方卡首帧可能与旧画廊一样出现一次 `NaN` opacity 警告，来源在第三方源码，未修改。
+- 画布拖动只改 `offsetX/offsetY`，尺寸仍以数值字段为准；场景页只是组合记录 V1，不含时间线编排。
+- 许可覆盖存在 `data/asset-overrides.json`，只影响工作台展示；清除该文件中的对应条目即恢复 manifest 原始许可。
+
+## 第三方授权
+
+动效卡源码在 `08-Third-Party/OverlayStudioFree/`，许可为 source available：禁止出售、收费交付与同类对外服务，未授予再授权。工作台只读取、不复制、不改写源码与 LICENSE；manifest 中 `license.status` 记录第三方原始许可，界面默认标「第三方受限」，不得标为项目自有或 Approved。
+
+如果已与作者确认新的授权（例如作者声明已开源、允许再分发），可在资产详情里点「调整许可标记」，把状态、展示标签、说明、使用限制和依据写入 `data/asset-overrides.json`。覆盖只作用于工作台展示与检索，不改第三方 `LICENSE` 原文，也不代替书面授权；`source.project`、来源链接始终保留为第三方。
+
+## 验收记录
+
+- 日期：2026-12-02。
+- 视觉：桌面 1440×900（全部资产、动效库、组件画廊、动效画廊、素材库、场景）与窄屏 390×844（全部资产、组件画廊）实机截图检查，无页面级横向溢出，无控制台错误。
+- 交互：变体加载 → 应用 → 非法宽度提示 → 另存副本 → 刷新恢复 → 删除落盘文件；素材扫描 → 登记 → 缩略图加载 → 元数据编辑 → 搜索命中 → 文件缺失提示 → 移出索引保留原文件。
+- 回归（2026-12-02 第二轮）：画廊整页高度锁定视口，滚动不再出现空白区；文件选择器导入、导入后编辑名称/标签并搜索命中；桌面 1440×900 复验。
+- 回归（2026-12-02 第三轮）：画廊改为桌面固定视口（`position:fixed` + html/body 锁滚），`window.scrollTo` 也无法带动整页；1440×900 与 1280×720 下时间线与检查器最后字段均在视口内；许可标记可改并写入覆盖文件，回归后恢复为空。
+- 构建：`npm run build` 通过（JS 约 666 KB、CSS 约 66 KB，单块超过 500 KB 仅有体积警告）。
+- 截图与报告在 `.qa/`，属于临时产物，不提交。
+

@@ -1,0 +1,216 @@
+{
+  "id": "motion.quote-lockup",
+  "legacyId": "quote-lockup",
+  "name": "QuoteLockup",
+  "type": "motion",
+  "group": "金句观点",
+  "description": "金句定格卡 · 逐行揭示后定格",
+  "tags": [
+    "金句观点",
+    "逐条落位"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react",
+    "path": "08-Third-Party/OverlayStudioFree/effects/QuoteLockup.tsx",
+    "entry": "08-Third-Party/OverlayStudioFree/effects/registry.ts"
+  },
+  "documentation": {
+    "path": "08-Third-Party/OverlayStudioFree/README.md",
+    "thirdParty": true
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "theme",
+        "label": "底色(此卡独立生效)",
+        "type": "select",
+        "default": "dark",
+        "description": "底色(此卡独立生效)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "dark",
+        "options": [
+          {
+            "label": "🌞 亮底",
+            "value": "light"
+          },
+          {
+            "label": "🌙 暗底",
+            "value": "dark"
+          }
+        ],
+        "constraints": "可选：light / dark"
+      },
+      {
+        "key": "side",
+        "label": "落位",
+        "type": "select",
+        "default": "right",
+        "description": "落位：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "right",
+        "options": [
+          {
+            "label": "左侧",
+            "value": "left"
+          },
+          {
+            "label": "右侧",
+            "value": "right"
+          }
+        ],
+        "constraints": "可选：left / right"
+      },
+      {
+        "key": "quote",
+        "label": "金句(用 | 分行)",
+        "type": "text",
+        "default": "多行金句|逐行揭示,|停在画面上。",
+        "description": "金句(用 | 分行)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "多行金句|逐行揭示,|停在画面上。"
+      },
+      {
+        "key": "author",
+        "label": "署名",
+        "type": "text",
+        "default": "— 署名放这里",
+        "description": "署名：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "— 署名放这里"
+      },
+      {
+        "key": "accent",
+        "label": "强调色",
+        "type": "select",
+        "default": "blue",
+        "description": "强调色：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "blue",
+        "options": [
+          {
+            "label": "数据蓝",
+            "value": "blue"
+          },
+          {
+            "label": "否定红",
+            "value": "alert"
+          },
+          {
+            "label": "转变橙",
+            "value": "orange"
+          }
+        ],
+        "constraints": "可选：blue / alert / orange"
+      },
+      {
+        "key": "offsetX",
+        "label": "水平微调",
+        "type": "range",
+        "default": 0,
+        "description": "水平微调：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -700,
+        "max": 700,
+        "step": 10,
+        "constraints": "取值 -700–700 px，步长 10"
+      },
+      {
+        "key": "offsetY",
+        "label": "垂直微调",
+        "type": "range",
+        "default": 0,
+        "description": "垂直微调：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -450,
+        "max": 450,
+        "step": 10,
+        "constraints": "取值 -450–450 px，步长 10"
+      }
+    ],
+    "defaults": {
+      "theme": "dark",
+      "side": "right",
+      "quote": "多行金句|逐行揭示,|停在画面上。",
+      "author": "— 署名放这里",
+      "accent": "blue",
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "播放令牌触发卡片内建动画"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "保留当前帧，不推进动画"
+    }
+  ],
+  "timeline": {
+    "kind": "card-loop",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "第三方卡片自行驱动的入场/循环动画"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，从首帧重启"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "Overlay Studio Free 时间轴与 HUD 样式（随第三方源码隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "Overlay Studio Free · source available（非 OSI 开源）",
+    "path": "08-Third-Party/OverlayStudioFree/LICENSE",
+    "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+  },
+  "source": {
+    "project": "jeszhou/overlay-studio",
+    "version": "Overlay Studio Free 本地副本（未获取 commit/tag）",
+    "path": "08-Third-Party/OverlayStudioFree/effects/"
+  },
+  "restrictions": [
+    "不得移除或改写原作者版权与许可声明。",
+    "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+    "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+    "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+  ],
+  "variantsDir": "data/variants/motion.quote-lockup",
+  "recommendedUse": "适合「金句观点」场景；参数与默认值以第三方组件声明为准。",
+  "knownIssues": []
+}

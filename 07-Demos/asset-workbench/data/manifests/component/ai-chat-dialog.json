@@ -1,0 +1,514 @@
+{
+  "id": "component.ai-chat-dialog",
+  "name": "AI 对话对话框",
+  "type": "component",
+  "group": "对话与消息",
+  "description": "苹果工作台风格的 AI 对话组件：输入框聚焦、逐字打字、点击发送、思考占位、逐字回复与自动滚动，全部由参数驱动，时间线可暂停与重播。",
+  "tags": ["AI 对话", "对话框", "打字机", "消息气泡", "组件样例"],
+  "status": "internal",
+  "preview": { "kind": "component", "aspect": "9:13" },
+  "implementation": {
+    "kind": "react",
+    "path": "07-Demos/asset-workbench/src/assets/ai-chat-dialog/AiChatDialog.tsx",
+    "entry": "AiChatDialog"
+  },
+  "documentation": { "path": "07-Demos/asset-workbench/README.md", "title": "工作台与组件说明" },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "width",
+        "label": "对话框宽度",
+        "type": "number",
+        "default": 380,
+        "unit": "px",
+        "group": "布局",
+        "min": 280,
+        "max": 720,
+        "step": 1,
+        "editable": true,
+        "description": "对话框在画布中的宽度，窄屏预览建议不超过 360px。",
+        "constraints": "280–720 px"
+      },
+      {
+        "key": "height",
+        "label": "对话框高度",
+        "type": "number",
+        "default": 520,
+        "unit": "px",
+        "group": "布局",
+        "min": 340,
+        "max": 820,
+        "step": 1,
+        "editable": true,
+        "description": "对话框总高度，包含标题栏、消息区和输入区。",
+        "constraints": "340–820 px"
+      },
+      {
+        "key": "radius",
+        "label": "圆角",
+        "type": "number",
+        "default": 18,
+        "unit": "px",
+        "group": "布局",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "editable": true,
+        "description": "窗口外圆角。"
+      },
+      {
+        "key": "padding",
+        "label": "内边距",
+        "type": "number",
+        "default": 16,
+        "unit": "px",
+        "group": "布局",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "editable": true,
+        "description": "消息区左右留白。"
+      },
+      {
+        "key": "messageGap",
+        "label": "消息间距",
+        "type": "number",
+        "default": 14,
+        "unit": "px",
+        "group": "布局",
+        "min": 4,
+        "max": 40,
+        "step": 1,
+        "editable": true,
+        "description": "用户与 AI 消息之间的垂直间距。"
+      },
+      {
+        "key": "composerHeight",
+        "label": "输入区高度",
+        "type": "number",
+        "default": 96,
+        "unit": "px",
+        "group": "布局",
+        "min": 64,
+        "max": 200,
+        "step": 1,
+        "editable": true,
+        "description": "输入区最小高度，内容超出时内部滚动。"
+      },
+      {
+        "key": "bubbleMaxWidth",
+        "label": "气泡最大宽度",
+        "type": "range",
+        "default": 78,
+        "unit": "%",
+        "group": "布局",
+        "min": 50,
+        "max": 100,
+        "step": 1,
+        "editable": true,
+        "description": "气泡占消息区宽度的上限，避免长文本铺满。"
+      },
+      {
+        "key": "offsetX",
+        "label": "画布位移 X",
+        "type": "number",
+        "default": 0,
+        "unit": "px",
+        "group": "布局",
+        "min": -400,
+        "max": 400,
+        "step": 1,
+        "editable": true,
+        "description": "对话框相对画布中心的水平位移；可直接在画布上拖动。"
+      },
+      {
+        "key": "offsetY",
+        "label": "画布位移 Y",
+        "type": "number",
+        "default": 0,
+        "unit": "px",
+        "group": "布局",
+        "min": -400,
+        "max": 400,
+        "step": 1,
+        "editable": true,
+        "description": "对话框相对画布中心的垂直位移；可直接在画布上拖动。"
+      },
+      {
+        "key": "userName",
+        "label": "用户角色名",
+        "type": "text",
+        "default": "你",
+        "group": "内容",
+        "editable": true,
+        "description": "用户消息上的角色标签。",
+        "example": "小林"
+      },
+      {
+        "key": "assistantName",
+        "label": "AI 角色名",
+        "type": "text",
+        "default": "助手",
+        "group": "内容",
+        "editable": true,
+        "description": "AI 消息上的角色标签。",
+        "example": "设计助手"
+      },
+      {
+        "key": "welcomeTitle",
+        "label": "欢迎语标题",
+        "type": "text",
+        "default": "有什么可以帮你？",
+        "group": "内容",
+        "editable": true,
+        "description": "对话为空的欢迎区标题。"
+      },
+      {
+        "key": "userPrompt",
+        "label": "用户提示词",
+        "type": "textarea",
+        "default": "帮我把这周的设计评审整理成三条可执行结论。",
+        "group": "内容",
+        "editable": true,
+        "required": true,
+        "description": "将被逐字输入到输入框、随后进入用户气泡的文本。",
+        "constraints": "建议 200 字以内，支持多行"
+      },
+      {
+        "key": "replyText",
+        "label": "AI 回复文本",
+        "type": "textarea",
+        "default": "可以。我先把评审里的分歧归到三件事：布局密度、动效节奏、发布范围。\n\n结论一，密度按 token 统一，不再逐页微调。结论二，动效只用已登记资产。结论三，本周只发桌面版。",
+        "group": "内容",
+        "editable": true,
+        "required": true,
+        "description": "AI 回复正文；用空行分隔会拆成多条回复，依次出现。",
+        "constraints": "空行分隔多条，单条建议 120 字以内"
+      },
+      {
+        "key": "thinkingText",
+        "label": "思考文案",
+        "type": "text",
+        "default": "正在思考",
+        "group": "内容",
+        "editable": true,
+        "description": "思考占位的提示文字。"
+      },
+      {
+        "key": "placeholder",
+        "label": "输入框占位文字",
+        "type": "text",
+        "default": "给 AI 助手发送消息",
+        "group": "内容",
+        "editable": true,
+        "description": "输入框为空时的提示。"
+      },
+      {
+        "key": "theme",
+        "label": "主题",
+        "type": "select",
+        "default": "light",
+        "group": "样式",
+        "editable": true,
+        "options": [
+          { "label": "浅色", "value": "light" },
+          { "label": "深色", "value": "dark" }
+        ],
+        "description": "窗口底色与文字配色的明暗主题。"
+      },
+      {
+        "key": "accentColor",
+        "label": "强调色",
+        "type": "color",
+        "default": "#087cff",
+        "group": "样式",
+        "editable": true,
+        "description": "发送按钮、聚焦描边与品牌标记的强调色。"
+      },
+      {
+        "key": "userBubbleColor",
+        "label": "用户气泡底色",
+        "type": "color",
+        "default": "#e5f1ff",
+        "group": "样式",
+        "editable": true,
+        "description": "用户消息气泡背景。"
+      },
+      {
+        "key": "assistantBubbleColor",
+        "label": "AI 气泡底色",
+        "type": "color",
+        "default": "#f5f5f7",
+        "group": "样式",
+        "editable": true,
+        "description": "AI 消息气泡背景。"
+      },
+      {
+        "key": "fontSize",
+        "label": "正文字号",
+        "type": "number",
+        "default": 14,
+        "unit": "px",
+        "group": "样式",
+        "min": 11,
+        "max": 20,
+        "step": 1,
+        "editable": true,
+        "description": "气泡与输入框正文的基准字号。"
+      },
+      {
+        "key": "shadow",
+        "label": "窗口投影",
+        "type": "select",
+        "default": "soft",
+        "group": "样式",
+        "editable": true,
+        "options": [
+          { "label": "柔和", "value": "soft" },
+          { "label": "无", "value": "none" }
+        ],
+        "description": "窗口外投影强度；投影用中性灰，不跟随强调色。"
+      },
+      {
+        "key": "showStatusLabel",
+        "label": "显示状态标签",
+        "type": "boolean",
+        "default": true,
+        "group": "样式",
+        "editable": true,
+        "description": "是否在消息气泡上方显示角色名。"
+      },
+      {
+        "key": "enterDuration",
+        "label": "进入时长",
+        "type": "duration",
+        "default": 420,
+        "unit": "ms",
+        "group": "动效",
+        "min": 0,
+        "max": 1200,
+        "step": 10,
+        "editable": true,
+        "description": "对话框进入画布并稳定的时长。"
+      },
+      {
+        "key": "focusDelay",
+        "label": "聚焦延迟",
+        "type": "duration",
+        "default": 600,
+        "unit": "ms",
+        "group": "动效",
+        "min": 0,
+        "max": 2000,
+        "step": 10,
+        "editable": true,
+        "description": "进入完成后到输入框获得焦点的等待时间。"
+      },
+      {
+        "key": "typingSpeed",
+        "label": "打字速度",
+        "type": "range",
+        "default": 45,
+        "unit": "ms/字",
+        "group": "动效",
+        "min": 0,
+        "max": 300,
+        "step": 5,
+        "editable": true,
+        "description": "每个字输入的间隔；0 表示整段直接出现。"
+      },
+      {
+        "key": "typingPause",
+        "label": "输入结束停顿",
+        "type": "duration",
+        "default": 400,
+        "unit": "ms",
+        "group": "动效",
+        "min": 0,
+        "max": 2000,
+        "step": 10,
+        "editable": true,
+        "description": "打完全部字符后、点击发送前的停留时间。"
+      },
+      {
+        "key": "sendFlashMs",
+        "label": "发送动画时长",
+        "type": "duration",
+        "default": 260,
+        "unit": "ms",
+        "group": "动效",
+        "min": 0,
+        "max": 1000,
+        "step": 10,
+        "editable": true,
+        "description": "按下发送按钮到用户气泡落位的动画时长。"
+      },
+      {
+        "key": "thinkingDelay",
+        "label": "思考出现延迟",
+        "type": "duration",
+        "default": 200,
+        "unit": "ms",
+        "group": "动效",
+        "min": 0,
+        "max": 2000,
+        "step": 10,
+        "editable": true,
+        "description": "发送完成后到思考占位出现的间隔。"
+      },
+      {
+        "key": "thinkingDuration",
+        "label": "思考持续时长",
+        "type": "duration",
+        "default": 900,
+        "unit": "ms",
+        "group": "动效",
+        "min": 200,
+        "max": 4000,
+        "step": 10,
+        "editable": true,
+        "description": "思考占位显示多久后替换为回复。"
+      },
+      {
+        "key": "replySpeed",
+        "label": "回复逐字速度",
+        "type": "range",
+        "default": 30,
+        "unit": "ms/字",
+        "group": "动效",
+        "min": 0,
+        "max": 200,
+        "step": 5,
+        "editable": true,
+        "description": "AI 回复逐字出现的间隔；0 表示整段出现。"
+      },
+      {
+        "key": "holdDuration",
+        "label": "完成后停留",
+        "type": "duration",
+        "default": 1200,
+        "unit": "ms",
+        "group": "动效",
+        "min": 0,
+        "max": 4000,
+        "step": 10,
+        "editable": true,
+        "description": "回复完成后停在结束状态的时间，随后可循环或停在完成态。"
+      },
+      {
+        "key": "autoScroll",
+        "label": "自动滚动",
+        "type": "boolean",
+        "default": true,
+        "group": "动效",
+        "editable": true,
+        "description": "新消息出现时是否自动滚动到最新一条。"
+      },
+      {
+        "key": "scrollDuration",
+        "label": "滚动时长",
+        "type": "duration",
+        "default": 300,
+        "unit": "ms",
+        "group": "动效",
+        "min": 0,
+        "max": 1000,
+        "step": 10,
+        "editable": true,
+        "description": "自动滚动到最新消息的过渡时间。"
+      },
+      {
+        "key": "insertDirection",
+        "label": "消息插入方向",
+        "type": "select",
+        "default": "fade-up",
+        "group": "行为",
+        "editable": true,
+        "options": [
+          { "label": "上浮淡入", "value": "fade-up" },
+          { "label": "左侧滑入", "value": "slide-left" },
+          { "label": "无动画", "value": "none" }
+        ],
+        "description": "新消息进入时的位移方向。"
+      },
+      {
+        "key": "cursorBlink",
+        "label": "光标闪烁",
+        "type": "boolean",
+        "default": true,
+        "group": "行为",
+        "editable": true,
+        "description": "输入框聚焦时是否显示闪烁光标。"
+      },
+      {
+        "key": "showTimestamps",
+        "label": "显示时间戳",
+        "type": "boolean",
+        "default": false,
+        "group": "行为",
+        "editable": true,
+        "description": "在角色名旁显示相对时间标记。"
+      },
+      {
+        "key": "reduceMotion",
+        "label": "减少动态",
+        "type": "select",
+        "default": "auto",
+        "group": "无障碍",
+        "editable": true,
+        "options": [
+          { "label": "跟随系统", "value": "auto" },
+          { "label": "强制减少", "value": "on" },
+          { "label": "不减少", "value": "off" }
+        ],
+        "description": "跟随系统 prefers-reduced-motion；减少时直接呈现完成态并显示提示。"
+      },
+      {
+        "key": "ariaLabel",
+        "label": "无障碍标签",
+        "type": "text",
+        "default": "AI 对话演示",
+        "group": "无障碍",
+        "editable": true,
+        "description": "对话框整体 aria-label；消息区使用 aria-live。"
+      },
+      {
+        "key": "focusRing",
+        "label": "聚焦描边",
+        "type": "boolean",
+        "default": true,
+        "group": "无障碍",
+        "editable": true,
+        "description": "输入框聚焦时是否显示可见描边。"
+      }
+    ]
+  },
+  "states": [
+    { "key": "idle", "label": "初始", "description": "欢迎区与空输入框" },
+    { "key": "focus", "label": "聚焦", "description": "输入框获得焦点，出现光标" },
+    { "key": "typing", "label": "输入中", "description": "提示词逐字进入输入框" },
+    { "key": "thinking", "label": "思考中", "description": "用户气泡已落位，AI 思考占位" },
+    { "key": "reply", "label": "回复中", "description": "AI 回复逐字出现" },
+    { "key": "done", "label": "完成", "description": "回复完成并停留" }
+  ],
+  "timeline": {
+    "kind": "state-machine",
+    "description": "七步：进入 → 聚焦 → 打字 → 发送 → 思考 → 回复 → 停留；每一步的时间点与时长都由参数推导。",
+    "steps": [
+      { "key": "enter", "label": "进入画布", "description": "对话框出现并稳定" },
+      { "key": "focus", "label": "聚焦输入框", "description": "光标出现，等待输入" },
+      { "key": "typing", "label": "逐字打字", "description": "按打字速度输入提示词" },
+      { "key": "send", "label": "点击发送", "description": "提示词进入用户气泡，输入框清空" },
+      { "key": "thinking", "label": "AI 思考", "description": "思考占位出现并持续" },
+      { "key": "reply", "label": "AI 回复", "description": "回复按配置速度逐字出现" },
+      { "key": "hold", "label": "完成后停留", "description": "停在完成状态" }
+    ]
+  },
+  "dependencies": ["react", "无第三方运行时依赖"],
+  "license": { "status": "self", "label": "项目自有组件", "note": "基于 07-Demos/ai-chat-dialog 的交互原型参数化重写。" },
+  "source": { "project": "AIVisualDesignSystem", "path": "07-Demos/asset-workbench/src/assets/ai-chat-dialog/" },
+  "restrictions": ["自有资产，仍需按项目视觉 QA 清单验收后再标记 Approved。"],
+  "variantsDir": "data/variants/component.ai-chat-dialog",
+  "knownIssues": []
+}

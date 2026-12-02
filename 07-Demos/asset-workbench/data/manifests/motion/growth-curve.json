@@ -1,0 +1,309 @@
+{
+  "id": "motion.growth-curve",
+  "legacyId": "growth-curve",
+  "name": "GrowthCurve",
+  "type": "motion",
+  "group": "数据指标",
+  "description": "增长曲线 · 平滑曲线动画画出+渐变面积,峰值滚动计数",
+  "tags": [
+    "数据指标",
+    "生长描画",
+    "滚动计数"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react",
+    "path": "08-Third-Party/OverlayStudioFree/effects/hud/GrowthCurve.tsx",
+    "entry": "08-Third-Party/OverlayStudioFree/effects/registry.ts"
+  },
+  "documentation": {
+    "path": "08-Third-Party/OverlayStudioFree/README.md",
+    "thirdParty": true
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "theme",
+        "label": "底色(此卡独立生效)",
+        "type": "select",
+        "default": "dark",
+        "description": "底色(此卡独立生效)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "dark",
+        "options": [
+          {
+            "label": "🌞 亮底",
+            "value": "light"
+          },
+          {
+            "label": "🌙 暗底",
+            "value": "dark"
+          }
+        ],
+        "constraints": "可选：light / dark"
+      },
+      {
+        "key": "position",
+        "label": "落位",
+        "type": "select",
+        "default": "left",
+        "description": "落位：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "left",
+        "options": [
+          {
+            "label": "左侧",
+            "value": "left"
+          },
+          {
+            "label": "居中",
+            "value": "center"
+          },
+          {
+            "label": "右侧",
+            "value": "right"
+          }
+        ],
+        "constraints": "可选：left / center / right"
+      },
+      {
+        "key": "kicker",
+        "label": "顶部 kicker(英文等宽)",
+        "type": "text",
+        "default": "GROWTH · EN KICKER",
+        "description": "顶部 kicker(英文等宽)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "GROWTH · EN KICKER"
+      },
+      {
+        "key": "kickerZh",
+        "label": "kicker 中文小注",
+        "type": "text",
+        "default": "什么在增长写在这",
+        "description": "kicker 中文小注：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "什么在增长写在这"
+      },
+      {
+        "key": "points",
+        "label": "数据点(标签 数值,| 分隔)",
+        "type": "text",
+        "default": "标签一 12|标签二 26|标签三 45|标签四 66",
+        "description": "数据点(标签 数值,| 分隔)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "标签一 12|标签二 26|标签三 45|标签四 66"
+      },
+      {
+        "key": "unit",
+        "label": "峰值单位(张/条/万)",
+        "type": "text",
+        "default": "张",
+        "description": "峰值单位(张/条/万)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "张"
+      },
+      {
+        "key": "drawMs",
+        "label": "曲线画完时长(卡点用)",
+        "type": "range",
+        "default": 1600,
+        "description": "曲线画完时长(卡点用)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 1600,
+        "unit": "ms",
+        "min": 600,
+        "max": 5000,
+        "step": 100,
+        "constraints": "取值 600–5000 ms，步长 100"
+      },
+      {
+        "key": "caption",
+        "label": "右下小注(数据口径/出处)",
+        "type": "text",
+        "default": "小注写数据口径/出处",
+        "description": "右下小注(数据口径/出处)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "小注写数据口径/出处"
+      },
+      {
+        "key": "accent",
+        "label": "强调色(曲线/面积)",
+        "type": "select",
+        "default": "blue",
+        "description": "强调色(曲线/面积)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "blue",
+        "options": [
+          {
+            "label": "数据蓝",
+            "value": "blue"
+          },
+          {
+            "label": "否定红",
+            "value": "alert"
+          },
+          {
+            "label": "转变橙",
+            "value": "orange"
+          }
+        ],
+        "constraints": "可选：blue / alert / orange"
+      },
+      {
+        "key": "focus",
+        "label": "大字标哪个点(精修版)",
+        "type": "select",
+        "default": "last",
+        "description": "大字标哪个点(精修版)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "last",
+        "options": [
+          {
+            "label": "最后一个点",
+            "value": "last"
+          },
+          {
+            "label": "最高的点",
+            "value": "max"
+          }
+        ],
+        "constraints": "可选：last / max"
+      },
+      {
+        "key": "delta",
+        "label": "大字旁显示首尾倍数(精修版)",
+        "type": "boolean",
+        "default": true,
+        "description": "大字旁显示首尾倍数(精修版)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": true
+      },
+      {
+        "key": "offsetX",
+        "label": "水平微调",
+        "type": "range",
+        "default": 0,
+        "description": "水平微调：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -700,
+        "max": 700,
+        "step": 10,
+        "constraints": "取值 -700–700 px，步长 10"
+      },
+      {
+        "key": "offsetY",
+        "label": "垂直微调",
+        "type": "range",
+        "default": 0,
+        "description": "垂直微调：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -450,
+        "max": 450,
+        "step": 10,
+        "constraints": "取值 -450–450 px，步长 10"
+      }
+    ],
+    "defaults": {
+      "theme": "dark",
+      "position": "left",
+      "kicker": "GROWTH · EN KICKER",
+      "kickerZh": "什么在增长写在这",
+      "points": "标签一 12|标签二 26|标签三 45|标签四 66",
+      "unit": "张",
+      "drawMs": 1600,
+      "caption": "小注写数据口径/出处",
+      "accent": "blue",
+      "focus": "last",
+      "delta": true,
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "播放令牌触发卡片内建动画"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "保留当前帧，不推进动画"
+    }
+  ],
+  "timeline": {
+    "kind": "card-loop",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "第三方卡片自行驱动的入场/循环动画"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，从首帧重启"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "Overlay Studio Free 时间轴与 HUD 样式（随第三方源码隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "Overlay Studio Free · source available（非 OSI 开源）",
+    "path": "08-Third-Party/OverlayStudioFree/LICENSE",
+    "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+  },
+  "source": {
+    "project": "jeszhou/overlay-studio",
+    "version": "Overlay Studio Free 本地副本（未获取 commit/tag）",
+    "path": "08-Third-Party/OverlayStudioFree/effects/"
+  },
+  "restrictions": [
+    "不得移除或改写原作者版权与许可声明。",
+    "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+    "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+    "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+  ],
+  "variantsDir": "data/variants/motion.growth-curve",
+  "recommendedUse": "适合「数据指标」场景；参数与默认值以第三方组件声明为准。",
+  "knownIssues": []
+}

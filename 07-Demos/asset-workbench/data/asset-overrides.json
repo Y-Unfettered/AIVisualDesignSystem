@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "0.1.0",
+  "updatedAt": "2026-12-02T10:04:19.912Z",
+  "assets": {
+    "motion.step-timeline": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T09:57:03.404Z"
+    },
+    "motion.checklist": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T09:57:13.511Z"
+    },
+    "motion.caption-track": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T09:57:21.392Z"
+    },
+    "motion.focus-card": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:01:20.535Z"
+    },
+    "motion.chapter-bar": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:01:03.369Z"
+    },
+    "motion.pin-board": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:01:10.699Z"
+    },
+    "motion.terminal-3d": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:01:29.226Z"
+    },
+    "motion.versus-card": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:01:36.466Z"
+    },
+    "motion.term-card": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:02:02.178Z"
+    },
+    "motion.entity-chips": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:02:12.248Z"
+    },
+    "motion.quote-lockup": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:02:22.973Z"
+    },
+    "motion.donut-split": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:02:28.950Z"
+    },
+    "motion.growth-bars": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:02:35.872Z"
+    },
+    "motion.growth-curve": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:02:43.006Z"
+    },
+    "motion.odometer": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:03:34.655Z"
+    },
+    "motion.radar-profile": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:02:56.343Z"
+    },
+    "motion.rank-bars": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:03:01.303Z"
+    },
+    "motion.ring-metric": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:03:07.717Z"
+    },
+    "motion.ui-callout": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:03:28.459Z"
+    },
+    "motion.waffle-fill": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:03:44.648Z"
+    },
+    "motion.waterfall-bridge": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:03:52.657Z"
+    },
+    "motion.blur-text": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:04:04.568Z"
+    },
+    "motion.type-shift": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:04:11.967Z"
+    },
+    "motion.stat-proof": {
+      "license": {
+        "status": "verified",
+        "label": "Overlay Studio Free · source available（非 OSI 开源）",
+        "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+      },
+      "restrictions": [
+        "不得移除或改写原作者版权与许可声明。",
+        "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+        "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+        "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-02T10:04:19.912Z"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+# 面向 Agent 的使用说明
+
+> AI署名: 豆包 | 2026-12-02 | 说明工作台 manifest、变体与素材的 AI 读取方式
+
+本文件是给下游 Agent 的契约说明：如何找到资产、读懂参数、生成可恢复的变体、登记素材，以及哪些事不能做。人读的启动与限制见 [README.md](README.md)。
+
+## 一、入口与索引
+
+| 位置 | 内容 | 用途 |
+|---|---|---|
+| `data/assets.json` | 资产总索引 | 先读这里拿 `id / type / manifest 路径 / 名称 / 标签 / 许可` |
+| `data/manifests/motion/<id>.json` | 25 张第三方动效 | 参数来自第三方 `controls`，实现指向 `08-Third-Party/OverlayStudioFree/effects/` |
+| `data/manifests/component/ai-chat-dialog.json` | AI 对话框组件 | 40 个参数、6 个状态、7 步时间线 |
+| `data/library/images.json` | 本地图文素材索引 | `relPath` 指向 `08-Assets/personal/` 下的真实文件 |
+| `data/variants/<assetId>/*.json` | 命名变体 | 只存与默认值不同的字段 |
+| `data/asset-overrides.json` | 人工许可覆盖 | 覆盖 manifest 的 `license / restrictions` 展示，不改第三方 LICENSE |
+
+检索顺序：`data/assets.json` → 对应 manifest →（如是素材）确认 `relPath` 文件存在 → 需要落地样式就读 `src/` 里的实现。读到 `data/asset-overrides.json` 中的条目时，以覆盖值为准，同时保留 `source.project` 与来源链接的第三方归属。
+
+## 二、manifest 关键字段
+
+- `id`：全局唯一，动效为 `motion.<registry id>` 形式，组件为 `component.ai-chat-dialog`，素材为 `image.<slug>`。
+- `type`：`component | motion | image | video | audio | scene`。
+- `status`：`third-party | internal | draft | approved`。第三方卡固定 `third-party`，不得改成 `approved`。
+- `parameters`：`{ version, params[], defaults? }`。`params` 每项含 `key / label / type / default / group / editable`，数值型还有 `min / max / step / unit`，枚举型有 `options`。
+- `license`：`status` 取 `self | verified | restricted | unclear`；第三方动效默认 `restricted`，`note` 写明禁止出售与收费交付。作者另行确认授权后，工作台可在 `data/asset-overrides.json` 里覆盖为 `verified` 并写明 `reason`，但不得覆盖成 `self`，也不得删掉第三方来源。
+- `restrictions`：直接可读的限制清单，生成对外物料前必须读。
+- `knownIssues`：已知缺陷，不要当成实现规范。
+- `technical`（仅素材）：`ext / mime / width / height / ratio / bytes / hash / modifiedAt`。
+
+## 三、参数如何改
+
+1. 只能使用 manifest 里声明的 `key`；`editable: false` 的字段不要改。
+2. 值的类型必须匹配：`number/range/duration` 用数字并落在 `min–max`；`select` 只能取 `options[].value`；`color` 用 `#rgb` 或 `#rrggbb`；`point` 用 `{ x, y }`；`size` 用 `{ width, height }`；`boolean` 用 `true/false`。
+3. 越界或非法值在工作台里只报字段错误、不写回；Agent 生成 JSON 时应先自行校验，避免产生脏变体。
+4. 改 `parameters.version` 视为 schema 变更，需要同时说明旧变体里哪些字段已失效；工作台会提示，但不会静默删除原值。
+
+## 四、生成变体
+
+变体是“覆盖层”，不是完整参数快照。只写与默认值不同的字段，便于默认值升级后继续生效。
+
+```json
+{
+  "id": "dark-support",
+  "assetId": "component.ai-chat-dialog",
+  "name": "深色客服版",
+  "schemaVersion": "0.1.0",
+  "createdAt": "2026-12-02T09:00:00.000Z",
+  "updatedAt": "2026-12-02T09:00:00.000Z",
+  "overrides": {
+    "theme": "dark",
+    "width": 420,
+    "accentColor": "#ff8a3d",
+    "replyText": "已查到订单 #A2481。\n\n预计明天 18 点前送达。"
+  }
+}
+```
+
+- 路径必须是 `data/variants/<assetId>/<id>.json`，`id` 只用字母、数字、`-`、`_`。
+- `assetId` 必须与 manifest `id` 完全一致。
+- 新变体请给新的 `id`；覆盖已有变体时保留原 `createdAt`，更新 `updatedAt`。
+- 回复文本用空行分段，工作台会拆成多条回复依次出现。
+
+## 五、素材登记
+
+- 二进制文件必须真实存在于 `08-Assets/personal/` 下，`relPath` 相对该目录，例如 `generated/cover-01.png`。
+- 索引条目用 `saveImage` 的同一结构（本质是 `AssetManifest`），`technical` 由扫描或导入自动补齐，不要手填宽高。
+- 缺文件时保留条目并标记，界面会显示「文件缺失」；不要自动删除条目或覆盖原文件。
+- 同 `hash` 的重复图片只提示，不合并。
+- 导入库外文件必须提供绝对路径并复制进库，或通过素材库「选择文件 / 选择文件夹」让浏览器读取后 `POST /__wb/library/upload`（base64，单文件上限 40 MB）；文件夹导入会给每张图带上 `relativeDir` 以保留子目录，分类默认取文件夹名。不要用 `..` 越出素材根，服务端会拒绝越界目标。
+- 素材卡片右下角的「编辑元数据」是修改名称、标签、来源、授权、生成工具与备注的入口；技术字段不要手改。
+
+## 六、不能做的事
+
+- 不修改 `08-Third-Party/OverlayStudioFree/` 的源码、LICENSE、README。
+- 不把第三方卡描述成项目自有资产、不标 Approved、不用于出售或收费交付。
+- 不凭 `description` 猜参数；参数只认 manifest。
+- 不直接改 `data/library/images.json` 里的技术字段来“修好”缺失文件。
+- 不把 `.qa/`、`node_modules/`、`dist/` 当资产引用。
+
+## 七、自检
+
+- 起服务：`npm run dev`。健康检查 `GET /__wb/health` 返回 `ok: true` 才说明本地文件模式可用。
+- 校验 manifest：`npm run manifests` 会按第三方 registry 重生成 25 份，并打印生成数量。
+- 校验类型：`npm run typecheck`。
+- 交互回归：`node scripts/qa-flows.mjs`（变体）与 `node scripts/qa-library.mjs`（素材），需要本机 Edge 以 `--remote-debugging-port=9222` 启动。

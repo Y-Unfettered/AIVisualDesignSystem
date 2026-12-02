@@ -1,0 +1,247 @@
+{
+  "id": "motion.caption-track",
+  "legacyId": "caption-track",
+  "name": "CaptionTrack",
+  "type": "motion",
+  "group": "常驻层",
+  "description": "常驻双语字幕 · 中文主行 + 英文小字 + 关键词点亮",
+  "tags": [
+    "常驻层",
+    "扫过点亮"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react",
+    "path": "08-Third-Party/OverlayStudioFree/effects/hud/CaptionTrack.tsx",
+    "entry": "08-Third-Party/OverlayStudioFree/effects/registry.ts"
+  },
+  "documentation": {
+    "path": "08-Third-Party/OverlayStudioFree/README.md",
+    "thirdParty": true
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "theme",
+        "label": "底色(此卡独立生效)",
+        "type": "select",
+        "default": "dark",
+        "description": "底色(此卡独立生效)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "dark",
+        "options": [
+          {
+            "label": "🌞 亮底",
+            "value": "light"
+          },
+          {
+            "label": "🌙 暗底",
+            "value": "dark"
+          }
+        ],
+        "constraints": "可选：light / dark"
+      },
+      {
+        "key": "lines",
+        "label": "字幕表(起始|结束|中文|英文,一行一条)",
+        "type": "textarea",
+        "default": "0|4|这里是*双语字幕层*的中文主行|This is the bilingual caption layer\n4|8|加星号的词会被*强调色*点亮|Starred words light up in accent\n8|12|它跟着时间轴自动换行|It follows the timeline",
+        "description": "字幕表(起始|结束|中文|英文,一行一条)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "0|4|这里是*双语字幕层*的中文主行|This is the bilingual caption layer\n4|8|加星号的词会被*强调色*点亮|Starred words light up in accent\n8|12|它跟着时间…",
+        "constraints": "建议 8 行以内，支持多行文本"
+      },
+      {
+        "key": "font",
+        "label": "字幕字体(assets/fonts 家族名,空=跟全局)",
+        "type": "text",
+        "default": "",
+        "description": "字幕字体(assets/fonts 家族名,空=跟全局)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": ""
+      },
+      {
+        "key": "accent",
+        "label": "强调色",
+        "type": "select",
+        "default": "blue",
+        "description": "强调色：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "blue",
+        "options": [
+          {
+            "label": "数据蓝",
+            "value": "blue"
+          },
+          {
+            "label": "否定红",
+            "value": "alert"
+          },
+          {
+            "label": "转变橙",
+            "value": "orange"
+          }
+        ],
+        "constraints": "可选：blue / alert / orange"
+      },
+      {
+        "key": "showEn",
+        "label": "英文小字行",
+        "type": "boolean",
+        "default": true,
+        "description": "英文小字行：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": true
+      },
+      {
+        "key": "strokeOn",
+        "label": "描边(开/关)",
+        "type": "boolean",
+        "default": false,
+        "description": "描边(开/关)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": false
+      },
+      {
+        "key": "strokeW",
+        "label": "描边宽度",
+        "type": "range",
+        "default": 3,
+        "description": "描边宽度：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 3,
+        "unit": "px",
+        "min": 1,
+        "max": 8,
+        "step": 0.5,
+        "constraints": "取值 1–8 px，步长 0.5"
+      },
+      {
+        "key": "strokeColor",
+        "label": "描边颜色(取色器带吸管)",
+        "type": "color",
+        "default": "#000000",
+        "description": "描边颜色(取色器带吸管)：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": "#000000"
+      },
+      {
+        "key": "offsetX",
+        "label": "水平微调",
+        "type": "range",
+        "default": 0,
+        "description": "水平微调：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -700,
+        "max": 700,
+        "step": 10,
+        "constraints": "取值 -700–700 px，步长 10"
+      },
+      {
+        "key": "offsetY",
+        "label": "垂直微调",
+        "type": "range",
+        "default": 0,
+        "description": "垂直微调：由第三方组件声明的可调参数，本工作台只透传数值，不改写源码。",
+        "group": "卡片参数",
+        "editable": true,
+        "required": false,
+        "example": 0,
+        "unit": "px",
+        "min": -450,
+        "max": 450,
+        "step": 10,
+        "constraints": "取值 -450–450 px，步长 10"
+      }
+    ],
+    "defaults": {
+      "theme": "dark",
+      "font": "",
+      "strokeOn": false,
+      "strokeW": 3,
+      "strokeColor": "#000000",
+      "lines": "0|4|这里是*双语字幕层*的中文主行|This is the bilingual caption layer\n4|8|加星号的词会被*强调色*点亮|Starred words light up in accent\n8|12|它跟着时间轴自动换行|It follows the timeline",
+      "accent": "blue",
+      "showEn": true,
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "播放令牌触发卡片内建动画"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "保留当前帧，不推进动画"
+    }
+  ],
+  "timeline": {
+    "kind": "card-loop",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "第三方卡片自行驱动的入场/循环动画"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，从首帧重启"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "Overlay Studio Free 时间轴与 HUD 样式（随第三方源码隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "Overlay Studio Free · source available（非 OSI 开源）",
+    "path": "08-Third-Party/OverlayStudioFree/LICENSE",
+    "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+  },
+  "source": {
+    "project": "jeszhou/overlay-studio",
+    "version": "Overlay Studio Free 本地副本（未获取 commit/tag）",
+    "path": "08-Third-Party/OverlayStudioFree/effects/"
+  },
+  "restrictions": [
+    "不得移除或改写原作者版权与许可声明。",
+    "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
+    "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
+    "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
+  ],
+  "variantsDir": "data/variants/motion.caption-track",
+  "recommendedUse": "适合「常驻层」场景；参数与默认值以第三方组件声明为准。",
+  "knownIssues": []
+}

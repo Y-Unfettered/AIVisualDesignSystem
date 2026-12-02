@@ -1,0 +1,7058 @@
+{
+  "schemaVersion": "0.1.0",
+  "updatedAt": "2026-12-02T10:07:22.816Z",
+  "entries": [
+    {
+      "id": "image.bg-02-1dir85",
+      "name": "BG_02",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_试单_太极/BG_02.png",
+      "technical": {
+        "fileName": "BG_02.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1672,
+        "height": 941,
+        "ratio": 1.7768,
+        "bytes": 1597920,
+        "hash": "sha1:f74b1e4568e80d099484a591d749cd20a430c31f",
+        "modifiedAt": "2026-12-02T10:07:07.073Z",
+        "importedAt": "2026-12-02T10:07:07.084Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_试单_太极/BG_02.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-01-vsnl83",
+      "name": "PR_01",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_试单_太极/PR_01.png",
+      "technical": {
+        "fileName": "PR_01.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1672,
+        "height": 940,
+        "ratio": 1.7787,
+        "bytes": 1079664,
+        "hash": "sha1:fa84c92910d88e1f601b78480f2e1378de976447",
+        "modifiedAt": "2026-12-02T10:07:07.141Z",
+        "importedAt": "2026-12-02T10:07:07.148Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_试单_太极/PR_01.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-15-v9esgg",
+      "name": "PR_15",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_试单_太极/PR_15.png",
+      "technical": {
+        "fileName": "PR_15.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1672,
+        "height": 941,
+        "ratio": 1.7768,
+        "bytes": 607146,
+        "hash": "sha1:eab70aca8c69ac8f179fbdb79ae06cdc6f70383b",
+        "modifiedAt": "2026-12-02T10:07:07.255Z",
+        "importedAt": "2026-12-02T10:07:07.276Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_试单_太极/PR_15.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-04-jrjqu",
+      "name": "P_MAIN_04",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_试单_太极/P_MAIN_04.png",
+      "technical": {
+        "fileName": "P_MAIN_04.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1672,
+        "height": 941,
+        "ratio": 1.7768,
+        "bytes": 1184447,
+        "hash": "sha1:6dc89dc9f556c7f58abd72f687f4d4c9743a03ad",
+        "modifiedAt": "2026-12-02T10:07:07.388Z",
+        "importedAt": "2026-12-02T10:07:07.403Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_试单_太极/P_MAIN_04.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-12-3tijd",
+      "name": "P_MAIN_12",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_试单_太极/P_MAIN_12.png",
+      "technical": {
+        "fileName": "P_MAIN_12.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1672,
+        "height": 941,
+        "ratio": 1.7768,
+        "bytes": 998336,
+        "hash": "sha1:d74cf77f31cbe71465373b4f1272dad74f86d802",
+        "modifiedAt": "2026-12-02T10:07:07.486Z",
+        "importedAt": "2026-12-02T10:07:07.500Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_试单_太极/P_MAIN_12.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-13-39py0",
+      "name": "P_MAIN_13",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_试单_太极/P_MAIN_13.png",
+      "technical": {
+        "fileName": "P_MAIN_13.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1672,
+        "height": 941,
+        "ratio": 1.7768,
+        "bytes": 1095149,
+        "hash": "sha1:a9169620f6b5097020d9648bf245f683e3f03bce",
+        "modifiedAt": "2026-12-02T10:07:07.565Z",
+        "importedAt": "2026-12-02T10:07:07.584Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_试单_太极/P_MAIN_13.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-01-tanv82",
+      "name": "BG_01",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/BG_01.jpg",
+      "technical": {
+        "fileName": "BG_01.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 13633,
+        "hash": "sha1:8e52b41a55ccfec22baa48e4c62152087a5e6c63",
+        "modifiedAt": "2026-12-02T10:07:07.624Z",
+        "importedAt": "2026-12-02T10:07:07.638Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/BG_01.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-02-ta42mp",
+      "name": "BG_02",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/BG_02.jpg",
+      "technical": {
+        "fileName": "BG_02.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 15190,
+        "hash": "sha1:9524169b679649e8ea9bbdd28add8b0cb77f1ed8",
+        "modifiedAt": "2026-12-02T10:07:07.676Z",
+        "importedAt": "2026-12-02T10:07:07.691Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/BG_02.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-03-t9ka1c",
+      "name": "BG_03",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/BG_03.jpg",
+      "technical": {
+        "fileName": "BG_03.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 9602,
+        "hash": "sha1:d24cf0273c26b400239d5558c040311bfd35a164",
+        "modifiedAt": "2026-12-02T10:07:07.719Z",
+        "importedAt": "2026-12-02T10:07:07.726Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/BG_03.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-04-t90hfz",
+      "name": "BG_04",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/BG_04.jpg",
+      "technical": {
+        "fileName": "BG_04.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 9463,
+        "hash": "sha1:6a7d6981ac29146495decf9ae944577f9e0d6ef2",
+        "modifiedAt": "2026-12-02T10:07:07.778Z",
+        "importedAt": "2026-12-02T10:07:07.790Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/BG_04.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-05-t8goum",
+      "name": "BG_05",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/BG_05.jpg",
+      "technical": {
+        "fileName": "BG_05.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 10396,
+        "hash": "sha1:ffbbfd00d7b35d7e71de97735141a6dfc7c62bde",
+        "modifiedAt": "2026-12-02T10:07:07.826Z",
+        "importedAt": "2026-12-02T10:07:07.841Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/BG_05.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-06-t7ww99",
+      "name": "BG_06",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/BG_06.jpg",
+      "technical": {
+        "fileName": "BG_06.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 12298,
+        "hash": "sha1:9e876d1c4d82d45c7f59c8cea54d9da2e3d83a89",
+        "modifiedAt": "2026-12-02T10:07:07.877Z",
+        "importedAt": "2026-12-02T10:07:07.908Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/BG_06.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-07-t7d3nw",
+      "name": "BG_07",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/BG_07.jpg",
+      "technical": {
+        "fileName": "BG_07.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 1924,
+        "hash": "sha1:33ba6d1268f8067ee134ba5aea976ac660f2434e",
+        "modifiedAt": "2026-12-02T10:07:07.941Z",
+        "importedAt": "2026-12-02T10:07:07.949Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/BG_07.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.lay-01-vs3f1t",
+      "name": "LAY_01",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/LAY_01.jpg",
+      "technical": {
+        "fileName": "LAY_01.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 15732,
+        "hash": "sha1:d5cdff2c3e8da9b9ca1a0e7b7ffb1aaf45c480e7",
+        "modifiedAt": "2026-12-02T10:07:07.994Z",
+        "importedAt": "2026-12-02T10:07:08.002Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/LAY_01.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.lay-02-vrjmgg",
+      "name": "LAY_02",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/LAY_02.jpg",
+      "technical": {
+        "fileName": "LAY_02.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 19200,
+        "hash": "sha1:b49ebf6203127b1d9ac1d094d7c97e5c97980062",
+        "modifiedAt": "2026-12-02T10:07:08.040Z",
+        "importedAt": "2026-12-02T10:07:08.054Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/LAY_02.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.lay-03-vqztv3",
+      "name": "LAY_03",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/LAY_03.jpg",
+      "technical": {
+        "fileName": "LAY_03.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 11929,
+        "hash": "sha1:931ad1fcfa4571c8294c512db15f0b8ad00b9631",
+        "modifiedAt": "2026-12-02T10:07:08.089Z",
+        "importedAt": "2026-12-02T10:07:08.099Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/LAY_03.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.lay-04-vqg19q",
+      "name": "LAY_04",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/LAY_04.jpg",
+      "technical": {
+        "fileName": "LAY_04.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 18558,
+        "hash": "sha1:7b7d24edb2bd4a74a8264adc0f116400b9075bca",
+        "modifiedAt": "2026-12-02T10:07:08.135Z",
+        "importedAt": "2026-12-02T10:07:08.150Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/LAY_04.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.lay-05-vpw8od",
+      "name": "LAY_05",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/LAY_05.jpg",
+      "technical": {
+        "fileName": "LAY_05.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 14575,
+        "hash": "sha1:0a8125a0d869c40a05d986c81d37cdd8f41a0d36",
+        "modifiedAt": "2026-12-02T10:07:08.192Z",
+        "importedAt": "2026-12-02T10:07:08.205Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/LAY_05.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.lay-06-vpcg30",
+      "name": "LAY_06",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/LAY_06.jpg",
+      "technical": {
+        "fileName": "LAY_06.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 7018,
+        "hash": "sha1:522fd659937de2f75500cbe6f6414df6f67bf1a5",
+        "modifiedAt": "2026-12-02T10:07:08.240Z",
+        "importedAt": "2026-12-02T10:07:08.254Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/LAY_06.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-01-bbv5ch",
+      "name": "PR_01",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_01.jpg",
+      "technical": {
+        "fileName": "PR_01.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 4125,
+        "hash": "sha1:15f5ee91056767b7d30a1358fcf022670d213758",
+        "modifiedAt": "2026-12-02T10:07:08.287Z",
+        "importedAt": "2026-12-02T10:07:08.299Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_01.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-02-bcexxu",
+      "name": "PR_02",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_02.jpg",
+      "technical": {
+        "fileName": "PR_02.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3496,
+        "hash": "sha1:53c18996818cde553c3d54e91b814de3a8f101f9",
+        "modifiedAt": "2026-12-02T10:07:08.348Z",
+        "importedAt": "2026-12-02T10:07:08.356Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_02.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-03-bcyqj7",
+      "name": "PR_03",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_03.jpg",
+      "technical": {
+        "fileName": "PR_03.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5258,
+        "hash": "sha1:42d531995fa428f847b558675523b66a6deaac35",
+        "modifiedAt": "2026-12-02T10:07:08.400Z",
+        "importedAt": "2026-12-02T10:07:08.412Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_03.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-04-bdij4k",
+      "name": "PR_04",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_04.jpg",
+      "technical": {
+        "fileName": "PR_04.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 4857,
+        "hash": "sha1:8902d3a762663b565caa2ce9e36f4c7b71c11ca6",
+        "modifiedAt": "2026-12-02T10:07:08.447Z",
+        "importedAt": "2026-12-02T10:07:08.469Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_04.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-05-be2bpx",
+      "name": "PR_05",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_05.jpg",
+      "technical": {
+        "fileName": "PR_05.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3804,
+        "hash": "sha1:d0fae1668cb028826636640a5f76828321181413",
+        "modifiedAt": "2026-12-02T10:07:08.503Z",
+        "importedAt": "2026-12-02T10:07:08.518Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_05.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-06-bem4ba",
+      "name": "PR_06",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_06.jpg",
+      "technical": {
+        "fileName": "PR_06.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 4340,
+        "hash": "sha1:a0eae784d246683ebdf60a9fd88bd3c205d1bbc1",
+        "modifiedAt": "2026-12-02T10:07:08.577Z",
+        "importedAt": "2026-12-02T10:07:08.594Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_06.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-07-bf5wwn",
+      "name": "PR_07",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_07.jpg",
+      "technical": {
+        "fileName": "PR_07.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 4864,
+        "hash": "sha1:806a08f83ad18f2915751870eff359e1c4a4ae47",
+        "modifiedAt": "2026-12-02T10:07:08.649Z",
+        "importedAt": "2026-12-02T10:07:08.663Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_07.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-08-bfppi0",
+      "name": "PR_08",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_08.jpg",
+      "technical": {
+        "fileName": "PR_08.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3578,
+        "hash": "sha1:187d4fd412b5ecfb0d72c8fab51a7e7646968dd1",
+        "modifiedAt": "2026-12-02T10:07:08.711Z",
+        "importedAt": "2026-12-02T10:07:08.729Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_08.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-09-bg9i3d",
+      "name": "PR_09",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_09.jpg",
+      "technical": {
+        "fileName": "PR_09.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 8032,
+        "hash": "sha1:e6700f60af33d3c2dee8253f9f97f22946d8c33a",
+        "modifiedAt": "2026-12-02T10:07:08.786Z",
+        "importedAt": "2026-12-02T10:07:08.800Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_09.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-10-bscz5b",
+      "name": "PR_10",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_10.jpg",
+      "technical": {
+        "fileName": "PR_10.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 4037,
+        "hash": "sha1:947402a081d1a746bf3b1d7cfe131edb858b07b4",
+        "modifiedAt": "2026-12-02T10:07:08.851Z",
+        "importedAt": "2026-12-02T10:07:08.866Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_10.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-11-bswrqo",
+      "name": "PR_11",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_11.jpg",
+      "technical": {
+        "fileName": "PR_11.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3987,
+        "hash": "sha1:de37498f099e42b9bfef2ec08603caa9d0352db8",
+        "modifiedAt": "2026-12-02T10:07:08.912Z",
+        "importedAt": "2026-12-02T10:07:08.926Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_11.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-12-btgkc1",
+      "name": "PR_12",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_12.jpg",
+      "technical": {
+        "fileName": "PR_12.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 4339,
+        "hash": "sha1:d9d325f0698203783546d2b651c223ce7d2f175d",
+        "modifiedAt": "2026-12-02T10:07:08.971Z",
+        "importedAt": "2026-12-02T10:07:08.985Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_12.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-13-bu0cxe",
+      "name": "PR_13",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_13.jpg",
+      "technical": {
+        "fileName": "PR_13.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3712,
+        "hash": "sha1:3c4b65d631d3d4376f4ddfc0d8f6c18942d84131",
+        "modifiedAt": "2026-12-02T10:07:09.040Z",
+        "importedAt": "2026-12-02T10:07:09.055Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_13.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-14-buk5ir",
+      "name": "PR_14",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_14.jpg",
+      "technical": {
+        "fileName": "PR_14.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 4317,
+        "hash": "sha1:5b6b0548842928f36b33c679e5c576cb5ff30819",
+        "modifiedAt": "2026-12-02T10:07:09.101Z",
+        "importedAt": "2026-12-02T10:07:09.108Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_14.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-15-bv3y44",
+      "name": "PR_15",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/PR_15.jpg",
+      "technical": {
+        "fileName": "PR_15.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 4246,
+        "hash": "sha1:48bf1dbd3b4bbacf1be6cd557e7e863b9c2bf9ec",
+        "modifiedAt": "2026-12-02T10:07:09.159Z",
+        "importedAt": "2026-12-02T10:07:09.169Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/PR_15.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-01-fccrc9",
+      "name": "P_BOSS_01",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_BOSS_01.jpg",
+      "technical": {
+        "fileName": "P_BOSS_01.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5557,
+        "hash": "sha1:18c90b0e3b39dd1a11b1fe0e1bbeb3c0a4386a29",
+        "modifiedAt": "2026-12-02T10:07:09.204Z",
+        "importedAt": "2026-12-02T10:07:09.217Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_BOSS_01.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-02-fbsyqw",
+      "name": "P_BOSS_02",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_BOSS_02.jpg",
+      "technical": {
+        "fileName": "P_BOSS_02.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5787,
+        "hash": "sha1:c3c580a3bcaff3a2ce150465908cfea10436ea04",
+        "modifiedAt": "2026-12-02T10:07:09.245Z",
+        "importedAt": "2026-12-02T10:07:09.260Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_BOSS_02.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-03-fb965j",
+      "name": "P_BOSS_03",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_BOSS_03.jpg",
+      "technical": {
+        "fileName": "P_BOSS_03.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 6744,
+        "hash": "sha1:38b9ef2f30455ba0c73e7ed9ba4e8bde83c8fe61",
+        "modifiedAt": "2026-12-02T10:07:09.301Z",
+        "importedAt": "2026-12-02T10:07:09.315Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_BOSS_03.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-04-fapdk6",
+      "name": "P_BOSS_04",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_BOSS_04.jpg",
+      "technical": {
+        "fileName": "P_BOSS_04.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5990,
+        "hash": "sha1:21207ec61af615747a40dcb1578b6cf212b5956b",
+        "modifiedAt": "2026-12-02T10:07:09.348Z",
+        "importedAt": "2026-12-02T10:07:09.361Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_BOSS_04.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-05-fa5kyt",
+      "name": "P_BOSS_05",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_BOSS_05.jpg",
+      "technical": {
+        "fileName": "P_BOSS_05.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5905,
+        "hash": "sha1:54e3f935e291b228a46f64a6116849d1d9a72343",
+        "modifiedAt": "2026-12-02T10:07:09.400Z",
+        "importedAt": "2026-12-02T10:07:09.413Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_BOSS_05.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-06-f9lsdg",
+      "name": "P_BOSS_06",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_BOSS_06.jpg",
+      "technical": {
+        "fileName": "P_BOSS_06.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 8566,
+        "hash": "sha1:3fbee5f740e324b8036514a4409f730541beeb47",
+        "modifiedAt": "2026-12-02T10:07:09.459Z",
+        "importedAt": "2026-12-02T10:07:09.470Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_BOSS_06.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-07-f91zs3",
+      "name": "P_BOSS_07",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_BOSS_07.jpg",
+      "technical": {
+        "fileName": "P_BOSS_07.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5856,
+        "hash": "sha1:2b097dddd3fb0854af87cadd09f9d313baf9f28d",
+        "modifiedAt": "2026-12-02T10:07:09.508Z",
+        "importedAt": "2026-12-02T10:07:09.522Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_BOSS_07.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-01-4esaz",
+      "name": "P_MAIN_01",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_01.jpg",
+      "technical": {
+        "fileName": "P_MAIN_01.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5382,
+        "hash": "sha1:1095031f835b3330cd01cdd2d1556722b1ddba68",
+        "modifiedAt": "2026-12-02T10:07:09.571Z",
+        "importedAt": "2026-12-02T10:07:09.582Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_01.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-02-4ykwc",
+      "name": "P_MAIN_02",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_02.jpg",
+      "technical": {
+        "fileName": "P_MAIN_02.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 7814,
+        "hash": "sha1:3ad6e68b44fac508742f4c75eb3404e0cf8b3bcc",
+        "modifiedAt": "2026-12-02T10:07:09.607Z",
+        "importedAt": "2026-12-02T10:07:09.624Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_02.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-03-5idhp",
+      "name": "P_MAIN_03",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_03.jpg",
+      "technical": {
+        "fileName": "P_MAIN_03.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5601,
+        "hash": "sha1:1aa6de565bcd34c9427f7bbf9d82d6a6e2b78d99",
+        "modifiedAt": "2026-12-02T10:07:09.660Z",
+        "importedAt": "2026-12-02T10:07:09.675Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_03.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-04-62632",
+      "name": "P_MAIN_04",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_04.jpg",
+      "technical": {
+        "fileName": "P_MAIN_04.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 6231,
+        "hash": "sha1:f8503136f0dac09db445a35126e696ecdeb3e838",
+        "modifiedAt": "2026-12-02T10:07:09.720Z",
+        "importedAt": "2026-12-02T10:07:09.732Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_04.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-05-6lyof",
+      "name": "P_MAIN_05",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_05.jpg",
+      "technical": {
+        "fileName": "P_MAIN_05.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 6042,
+        "hash": "sha1:b284d458d161dbe0df38c784916cb46a15d9c76a",
+        "modifiedAt": "2026-12-02T10:07:09.759Z",
+        "importedAt": "2026-12-02T10:07:09.768Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_05.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-06-75r9s",
+      "name": "P_MAIN_06",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_06.jpg",
+      "technical": {
+        "fileName": "P_MAIN_06.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5814,
+        "hash": "sha1:db066cacd1b9f138de4f1208242867107a157b1a",
+        "modifiedAt": "2026-12-02T10:07:09.813Z",
+        "importedAt": "2026-12-02T10:07:09.828Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_06.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-07-7pjv5",
+      "name": "P_MAIN_07",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_07.jpg",
+      "technical": {
+        "fileName": "P_MAIN_07.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5592,
+        "hash": "sha1:7645949b1adfd6f439fdde18118e666bfe19d3ab",
+        "modifiedAt": "2026-12-02T10:07:09.887Z",
+        "importedAt": "2026-12-02T10:07:09.921Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_07.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-08-89cgi",
+      "name": "P_MAIN_08",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_08.jpg",
+      "technical": {
+        "fileName": "P_MAIN_08.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5660,
+        "hash": "sha1:d4a24d29b40d874b0135f514d1b09d54426c806c",
+        "modifiedAt": "2026-12-02T10:07:10.008Z",
+        "importedAt": "2026-12-02T10:07:10.016Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_08.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-09-8t51v",
+      "name": "P_MAIN_09",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_09.jpg",
+      "technical": {
+        "fileName": "P_MAIN_09.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 6457,
+        "hash": "sha1:faf37cce78fb834563bc9be114d15ac15d155249",
+        "modifiedAt": "2026-12-02T10:07:10.073Z",
+        "importedAt": "2026-12-02T10:07:10.089Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_09.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-10-kwm3t",
+      "name": "P_MAIN_10",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_10.jpg",
+      "technical": {
+        "fileName": "P_MAIN_10.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5497,
+        "hash": "sha1:525de929161ad131740a31e05d66be41ba1fc3a2",
+        "modifiedAt": "2026-12-02T10:07:10.122Z",
+        "importedAt": "2026-12-02T10:07:10.133Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_10.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-11-lgep6",
+      "name": "P_MAIN_11",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_11.jpg",
+      "technical": {
+        "fileName": "P_MAIN_11.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5621,
+        "hash": "sha1:bd45e7887f785391025250189f6a1e0655b1df17",
+        "modifiedAt": "2026-12-02T10:07:10.185Z",
+        "importedAt": "2026-12-02T10:07:10.195Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_11.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-12-m07aj",
+      "name": "P_MAIN_12",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_12.jpg",
+      "technical": {
+        "fileName": "P_MAIN_12.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5529,
+        "hash": "sha1:fc26435abc8d405089d063750a614855d5c1ad67",
+        "modifiedAt": "2026-12-02T10:07:10.240Z",
+        "importedAt": "2026-12-02T10:07:10.252Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_12.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-13-mjzvw",
+      "name": "P_MAIN_13",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/P_MAIN_13.jpg",
+      "technical": {
+        "fileName": "P_MAIN_13.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 5495,
+        "hash": "sha1:27a25bfd878ccf3f40e9591740cba1933b55cab3",
+        "modifiedAt": "2026-12-02T10:07:10.301Z",
+        "importedAt": "2026-12-02T10:07:10.320Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/P_MAIN_13.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-01-snd3pb",
+      "name": "UI_01",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_01.jpg",
+      "technical": {
+        "fileName": "UI_01.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3252,
+        "hash": "sha1:7488dcb9d94242f49dace9e61d6aa2aba70801ee",
+        "modifiedAt": "2026-12-02T10:07:10.365Z",
+        "importedAt": "2026-12-02T10:07:10.383Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_01.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-02-snwwao",
+      "name": "UI_02",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_02.jpg",
+      "technical": {
+        "fileName": "UI_02.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3190,
+        "hash": "sha1:b43163f7cfd1e8cbabec1ab6c72dd51196f9e2a1",
+        "modifiedAt": "2026-12-02T10:07:10.425Z",
+        "importedAt": "2026-12-02T10:07:10.434Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_02.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-03-sogow1",
+      "name": "UI_03",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_03.jpg",
+      "technical": {
+        "fileName": "UI_03.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 2898,
+        "hash": "sha1:3cbbdd0e26e4eb504d70fce820f839082ada0ea8",
+        "modifiedAt": "2026-12-02T10:07:10.481Z",
+        "importedAt": "2026-12-02T10:07:10.489Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_03.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-04-sp0hhe",
+      "name": "UI_04",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_04.jpg",
+      "technical": {
+        "fileName": "UI_04.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 2700,
+        "hash": "sha1:9210fbf4c31c41e40da2bc8b9515df83fb824013",
+        "modifiedAt": "2026-12-02T10:07:10.537Z",
+        "importedAt": "2026-12-02T10:07:10.551Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_04.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-05-spka2r",
+      "name": "UI_05",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_05.jpg",
+      "technical": {
+        "fileName": "UI_05.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 2710,
+        "hash": "sha1:c0adf14f7f865f21a3b7ca2a8e0ad9ab0dfa65ab",
+        "modifiedAt": "2026-12-02T10:07:10.583Z",
+        "importedAt": "2026-12-02T10:07:10.594Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_05.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-06-sq42o4",
+      "name": "UI_06",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_06.jpg",
+      "technical": {
+        "fileName": "UI_06.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 2707,
+        "hash": "sha1:2e0ba98bca078b273f19441f20753fcb4f21f051",
+        "modifiedAt": "2026-12-02T10:07:10.635Z",
+        "importedAt": "2026-12-02T10:07:10.657Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_06.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-07-sqnv9h",
+      "name": "UI_07",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_07.jpg",
+      "technical": {
+        "fileName": "UI_07.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3136,
+        "hash": "sha1:57734a98c18d2032ba021847d342be520f8105af",
+        "modifiedAt": "2026-12-02T10:07:10.699Z",
+        "importedAt": "2026-12-02T10:07:10.718Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_07.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-08-sr7nuu",
+      "name": "UI_08",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_08.jpg",
+      "technical": {
+        "fileName": "UI_08.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3131,
+        "hash": "sha1:59dfa496a9374a3dc774db15295db3ae4224ee7d",
+        "modifiedAt": "2026-12-02T10:07:10.757Z",
+        "importedAt": "2026-12-02T10:07:10.767Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_08.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-09-srrgg7",
+      "name": "UI_09",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_09.jpg",
+      "technical": {
+        "fileName": "UI_09.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3103,
+        "hash": "sha1:9c45d868e04ba497f2885471609c5371a148a63a",
+        "modifiedAt": "2026-12-02T10:07:10.791Z",
+        "importedAt": "2026-12-02T10:07:10.801Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_09.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-10-t3uxi5",
+      "name": "UI_10",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_10.jpg",
+      "technical": {
+        "fileName": "UI_10.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 2840,
+        "hash": "sha1:eab4743e17869e8181c2a1dd0a76d9b45f1820b5",
+        "modifiedAt": "2026-12-02T10:07:10.838Z",
+        "importedAt": "2026-12-02T10:07:10.852Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_10.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-11-t4eq3i",
+      "name": "UI_11",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_11.jpg",
+      "technical": {
+        "fileName": "UI_11.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3112,
+        "hash": "sha1:0da3562cc0a0f59baa8a68b19a6e2376cb045d22",
+        "modifiedAt": "2026-12-02T10:07:10.882Z",
+        "importedAt": "2026-12-02T10:07:10.895Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_11.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-12-t4yiov",
+      "name": "UI_12",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_12.jpg",
+      "technical": {
+        "fileName": "UI_12.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 2806,
+        "hash": "sha1:0aed60cc341745992e9d9905baee121b22896a04",
+        "modifiedAt": "2026-12-02T10:07:10.948Z",
+        "importedAt": "2026-12-02T10:07:10.968Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_12.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-13-t5iba8",
+      "name": "UI_13",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_13.jpg",
+      "technical": {
+        "fileName": "UI_13.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 2914,
+        "hash": "sha1:7d555aef2a62647746bab0d92022e33c1354c7e3",
+        "modifiedAt": "2026-12-02T10:07:11.018Z",
+        "importedAt": "2026-12-02T10:07:11.033Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_13.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-14-t623vl",
+      "name": "UI_14",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_14.jpg",
+      "technical": {
+        "fileName": "UI_14.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3296,
+        "hash": "sha1:f295efcf38bbca822e577219b35d8a147978d754",
+        "modifiedAt": "2026-12-02T10:07:11.088Z",
+        "importedAt": "2026-12-02T10:07:11.113Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_14.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.ui-15-t6lwgy",
+      "name": "UI_15",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_缩略图/UI_15.jpg",
+      "technical": {
+        "fileName": "UI_15.jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 360,
+        "height": 203,
+        "ratio": 1.7734,
+        "bytes": 3927,
+        "hash": "sha1:a30c60c6167220de1c6f1cb798dc4cf1285c7523",
+        "modifiedAt": "2026-12-02T10:07:11.152Z",
+        "importedAt": "2026-12-02T10:07:11.191Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_缩略图/UI_15.jpg"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-01-ucw8mc",
+      "name": "BG_01",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/BG_01.png",
+      "technical": {
+        "fileName": "BG_01.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 2047,
+        "height": 1152,
+        "ratio": 1.7769,
+        "bytes": 3158848,
+        "hash": "sha1:c7af166bb56ff5d34004674b0adc37682c1faa22",
+        "modifiedAt": "2026-12-02T10:07:11.362Z",
+        "importedAt": "2026-12-02T10:07:11.378Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/BG_01.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-02-udg17p",
+      "name": "BG_02",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/BG_02.png",
+      "technical": {
+        "fileName": "BG_02.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 2047,
+        "height": 1152,
+        "ratio": 1.7769,
+        "bytes": 2847391,
+        "hash": "sha1:aa32259464c0f25266758b1c134faeef2fff8a82",
+        "modifiedAt": "2026-12-02T10:07:11.497Z",
+        "importedAt": "2026-12-02T10:07:11.521Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/BG_02.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-03-udztt2",
+      "name": "BG_03",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/BG_03.png",
+      "technical": {
+        "fileName": "BG_03.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 2047,
+        "height": 1152,
+        "ratio": 1.7769,
+        "bytes": 2758671,
+        "hash": "sha1:9a65f5e2a88391582779f4749c289ac6bc568b68",
+        "modifiedAt": "2026-12-02T10:07:11.622Z",
+        "importedAt": "2026-12-02T10:07:11.644Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/BG_03.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-04-uejmef",
+      "name": "BG_04",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/BG_04.png",
+      "technical": {
+        "fileName": "BG_04.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 2047,
+        "height": 1152,
+        "ratio": 1.7769,
+        "bytes": 2576860,
+        "hash": "sha1:2de119d62503938d959f815fb7a3d6b582360a71",
+        "modifiedAt": "2026-12-02T10:07:11.739Z",
+        "importedAt": "2026-12-02T10:07:11.757Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/BG_04.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-05-uf3ezs",
+      "name": "BG_05",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/BG_05.png",
+      "technical": {
+        "fileName": "BG_05.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 2047,
+        "height": 1152,
+        "ratio": 1.7769,
+        "bytes": 2668694,
+        "hash": "sha1:9048ddcb2dffd5c5ff7660e66f9c4b4e7b594e0a",
+        "modifiedAt": "2026-12-02T10:07:11.874Z",
+        "importedAt": "2026-12-02T10:07:11.890Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/BG_05.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.bg-06-ufn7l5",
+      "name": "BG_06",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/BG_06.png",
+      "technical": {
+        "fileName": "BG_06.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 2047,
+        "height": 1152,
+        "ratio": 1.7769,
+        "bytes": 2599403,
+        "hash": "sha1:5c35f09cd12a5815e670d8c26b9c7c7c3e25e936",
+        "modifiedAt": "2026-12-02T10:07:11.994Z",
+        "importedAt": "2026-12-02T10:07:12.019Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/BG_06.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-01-1oss9",
+      "name": "PR_01",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/PR_01.png",
+      "technical": {
+        "fileName": "PR_01.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1536,
+        "ratio": 1,
+        "bytes": 958798,
+        "hash": "sha1:a3425eaea9ebfddf6b6610ad6b6a9d34874e8fc4",
+        "modifiedAt": "2026-12-02T10:07:12.100Z",
+        "importedAt": "2026-12-02T10:07:12.125Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/PR_01.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-02-1506w",
+      "name": "PR_02",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/PR_02.png",
+      "technical": {
+        "fileName": "PR_02.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1536,
+        "ratio": 1,
+        "bytes": 774982,
+        "hash": "sha1:47b03f8d931d39369cbbf5759282373fac1d394d",
+        "modifiedAt": "2026-12-02T10:07:12.201Z",
+        "importedAt": "2026-12-02T10:07:12.220Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/PR_02.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-03-l7lj",
+      "name": "PR_03",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/PR_03.png",
+      "technical": {
+        "fileName": "PR_03.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1536,
+        "ratio": 1,
+        "bytes": 1256131,
+        "hash": "sha1:155125b69426446b65581688d05fc4a61776b800",
+        "modifiedAt": "2026-12-02T10:07:12.310Z",
+        "importedAt": "2026-12-02T10:07:12.340Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/PR_03.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-04-1f06",
+      "name": "PR_04",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/PR_04.png",
+      "technical": {
+        "fileName": "PR_04.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1536,
+        "ratio": 1,
+        "bytes": 897480,
+        "hash": "sha1:9750ba1a9acdba43728e110b4533610826d2411f",
+        "modifiedAt": "2026-12-02T10:07:12.414Z",
+        "importedAt": "2026-12-02T10:07:12.428Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/PR_04.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-05-idl7",
+      "name": "PR_05",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/PR_05.png",
+      "technical": {
+        "fileName": "PR_05.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1536,
+        "ratio": 1,
+        "bytes": 727948,
+        "hash": "sha1:22059b2e124899bf689913f414ad8759f2ed6cfb",
+        "modifiedAt": "2026-12-02T10:07:12.500Z",
+        "importedAt": "2026-12-02T10:07:12.527Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/PR_05.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-06-1266k",
+      "name": "PR_06",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/PR_06.png",
+      "technical": {
+        "fileName": "PR_06.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1536,
+        "ratio": 1,
+        "bytes": 1237679,
+        "hash": "sha1:53f3f7f2ef0f1a8e8049476c7a7ed469ef8a7550",
+        "modifiedAt": "2026-12-02T10:07:12.592Z",
+        "importedAt": "2026-12-02T10:07:12.610Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/PR_06.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-07-1lyrx",
+      "name": "PR_07",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/PR_07.png",
+      "technical": {
+        "fileName": "PR_07.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1536,
+        "ratio": 1,
+        "bytes": 2067970,
+        "hash": "sha1:5513cecd52031eef7f6821219b355688efec379c",
+        "modifiedAt": "2026-12-02T10:07:12.728Z",
+        "importedAt": "2026-12-02T10:07:12.741Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/PR_07.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-08-25rda",
+      "name": "PR_08",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/PR_08.png",
+      "technical": {
+        "fileName": "PR_08.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1536,
+        "ratio": 1,
+        "bytes": 793717,
+        "hash": "sha1:0e2234b10b763a866c139bf2032822d7a6a51113",
+        "modifiedAt": "2026-12-02T10:07:12.804Z",
+        "importedAt": "2026-12-02T10:07:12.821Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/PR_08.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.pr-15-hjzze",
+      "name": "PR_15",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/PR_15.png",
+      "technical": {
+        "fileName": "PR_15.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1672,
+        "height": 941,
+        "ratio": 1.7768,
+        "bytes": 607146,
+        "hash": "sha1:eab70aca8c69ac8f179fbdb79ae06cdc6f70383b",
+        "modifiedAt": "2026-12-02T10:07:12.905Z",
+        "importedAt": "2026-12-02T10:07:12.922Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/PR_15.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-01-5hpckz",
+      "name": "P_BOSS_01",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_BOSS_01.png",
+      "technical": {
+        "fileName": "P_BOSS_01.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 2006826,
+        "hash": "sha1:7dbbe9cdaef1b9672826823c973d1a129efcc5f9",
+        "modifiedAt": "2026-12-02T10:07:13.041Z",
+        "importedAt": "2026-12-02T10:07:13.069Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_BOSS_01.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-02-5h5jzm",
+      "name": "P_BOSS_02",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_BOSS_02.png",
+      "technical": {
+        "fileName": "P_BOSS_02.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1689713,
+        "hash": "sha1:7d31fcd7c65c8ce6566b809ac814ef719625935c",
+        "modifiedAt": "2026-12-02T10:07:13.152Z",
+        "importedAt": "2026-12-02T10:07:13.176Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_BOSS_02.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-03-5glre9",
+      "name": "P_BOSS_03",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_BOSS_03.png",
+      "technical": {
+        "fileName": "P_BOSS_03.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 2300049,
+        "hash": "sha1:f8eac193a697eafca82fafbc94a89bc5c1dd8de1",
+        "modifiedAt": "2026-12-02T10:07:13.283Z",
+        "importedAt": "2026-12-02T10:07:13.306Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_BOSS_03.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-04-5g1ysw",
+      "name": "P_BOSS_04",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_BOSS_04.png",
+      "technical": {
+        "fileName": "P_BOSS_04.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1745872,
+        "hash": "sha1:02564683272dec06a61c79b769308aa385fb3ae7",
+        "modifiedAt": "2026-12-02T10:07:13.399Z",
+        "importedAt": "2026-12-02T10:07:13.410Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_BOSS_04.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-05-5fi67j",
+      "name": "P_BOSS_05",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_BOSS_05.png",
+      "technical": {
+        "fileName": "P_BOSS_05.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1784750,
+        "hash": "sha1:45a2599444fac809d8d8155b7dcc7e71f0e4404b",
+        "modifiedAt": "2026-12-02T10:07:13.505Z",
+        "importedAt": "2026-12-02T10:07:13.535Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_BOSS_05.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-06-5eydm6",
+      "name": "P_BOSS_06",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_BOSS_06.png",
+      "technical": {
+        "fileName": "P_BOSS_06.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 2525248,
+        "hash": "sha1:93fce03f4a79e12a0cc43b2be6a1dd0518cc39d3",
+        "modifiedAt": "2026-12-02T10:07:13.647Z",
+        "importedAt": "2026-12-02T10:07:13.666Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_BOSS_06.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-boss-07-5eel0t",
+      "name": "P_BOSS_07",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_BOSS_07.png",
+      "technical": {
+        "fileName": "P_BOSS_07.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1714720,
+        "hash": "sha1:8944c4fd18c5edb6acbf0b8b9b4bf628573d9370",
+        "modifiedAt": "2026-12-02T10:07:13.746Z",
+        "importedAt": "2026-12-02T10:07:13.765Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_BOSS_07.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-01-9z2729",
+      "name": "P_MAIN_01",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_01.png",
+      "technical": {
+        "fileName": "P_MAIN_01.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 949462,
+        "hash": "sha1:afcd5b2f7b6038a148a2e964d7767577915910bc",
+        "modifiedAt": "2026-12-02T10:07:13.840Z",
+        "importedAt": "2026-12-02T10:07:13.855Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_01.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-02-9zlznm",
+      "name": "P_MAIN_02",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_02.png",
+      "technical": {
+        "fileName": "P_MAIN_02.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 2100343,
+        "hash": "sha1:58246a6515234e0c28225807b228884abd97547d",
+        "modifiedAt": "2026-12-02T10:07:13.957Z",
+        "importedAt": "2026-12-02T10:07:13.974Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_02.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-03-a05s8z",
+      "name": "P_MAIN_03",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_03.png",
+      "technical": {
+        "fileName": "P_MAIN_03.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 2059390,
+        "hash": "sha1:a97963be19e53d33dacfd91a8bc0abc6cb00ff41",
+        "modifiedAt": "2026-12-02T10:07:14.102Z",
+        "importedAt": "2026-12-02T10:07:14.118Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_03.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-04-a0pkuc",
+      "name": "P_MAIN_04",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_04.png",
+      "technical": {
+        "fileName": "P_MAIN_04.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1748969,
+        "hash": "sha1:fbb941e13d42452d7c2479d27aa2b2ec46b9520b",
+        "modifiedAt": "2026-12-02T10:07:14.210Z",
+        "importedAt": "2026-12-02T10:07:14.237Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_04.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-05-a19dfp",
+      "name": "P_MAIN_05",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_05.png",
+      "technical": {
+        "fileName": "P_MAIN_05.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1663545,
+        "hash": "sha1:d5ae473b87a6ea6f9a3d4994742779c7f2b85baa",
+        "modifiedAt": "2026-12-02T10:07:14.334Z",
+        "importedAt": "2026-12-02T10:07:14.365Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_05.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-06-a1t612",
+      "name": "P_MAIN_06",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_06.png",
+      "technical": {
+        "fileName": "P_MAIN_06.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1384599,
+        "hash": "sha1:347d9df1c0723b222f38b001b09badcdd202cead",
+        "modifiedAt": "2026-12-02T10:07:14.439Z",
+        "importedAt": "2026-12-02T10:07:14.461Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_06.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-07-a2cymf",
+      "name": "P_MAIN_07",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_07.png",
+      "technical": {
+        "fileName": "P_MAIN_07.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1474028,
+        "hash": "sha1:2abd8432d5b83c3792cd5172d465ec7ad2d888c8",
+        "modifiedAt": "2026-12-02T10:07:14.563Z",
+        "importedAt": "2026-12-02T10:07:14.579Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_07.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-08-a2wr7s",
+      "name": "P_MAIN_08",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_08.png",
+      "technical": {
+        "fileName": "P_MAIN_08.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1465751,
+        "hash": "sha1:d9879226a12381c7fcf05c52d3d3721350cc1cf0",
+        "modifiedAt": "2026-12-02T10:07:14.666Z",
+        "importedAt": "2026-12-02T10:07:14.693Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_08.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-09-a3gjt5",
+      "name": "P_MAIN_09",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_09.png",
+      "technical": {
+        "fileName": "P_MAIN_09.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1887404,
+        "hash": "sha1:b1254250ff762f5c90650099a735327d3ad761c8",
+        "modifiedAt": "2026-12-02T10:07:14.789Z",
+        "importedAt": "2026-12-02T10:07:14.815Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_09.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-10-afk0v3",
+      "name": "P_MAIN_10",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_10.png",
+      "technical": {
+        "fileName": "P_MAIN_10.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1593848,
+        "hash": "sha1:1321110498f23fde612a50a57441ec3107ce29ae",
+        "modifiedAt": "2026-12-02T10:07:14.912Z",
+        "importedAt": "2026-12-02T10:07:14.938Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_10.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-11-ag3tgg",
+      "name": "P_MAIN_11",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_11.png",
+      "technical": {
+        "fileName": "P_MAIN_11.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 1859011,
+        "hash": "sha1:fc23da3a007767c8d748d40c4fab56a4bb35227d",
+        "modifiedAt": "2026-12-02T10:07:15.033Z",
+        "importedAt": "2026-12-02T10:07:15.048Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_11.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-12-agnm1t",
+      "name": "P_MAIN_12",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_12.png",
+      "technical": {
+        "fileName": "P_MAIN_12.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1672,
+        "height": 941,
+        "ratio": 1.7768,
+        "bytes": 998336,
+        "hash": "sha1:d74cf77f31cbe71465373b4f1272dad74f86d802",
+        "modifiedAt": "2026-12-02T10:07:15.111Z",
+        "importedAt": "2026-12-02T10:07:15.138Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_12.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.p-main-13-ah7en6",
+      "name": "P_MAIN_13",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/_源/P_MAIN_13.png",
+      "technical": {
+        "fileName": "P_MAIN_13.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1672,
+        "height": 941,
+        "ratio": 1.7768,
+        "bytes": 1095149,
+        "hash": "sha1:a9169620f6b5097020d9648bf245f683e3f03bce",
+        "modifiedAt": "2026-12-02T10:07:15.219Z",
+        "importedAt": "2026-12-02T10:07:15.244Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/_源/P_MAIN_13.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.50-lay-01-bc6epc",
+      "name": "LAY_01_左人右卡",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/50_版式/LAY_01_左人右卡.png",
+      "technical": {
+        "fileName": "LAY_01_左人右卡.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 1106178,
+        "hash": "sha1:6b54671716748ba5a31ec7057da929b935b9c1c1",
+        "modifiedAt": "2026-12-02T10:07:15.337Z",
+        "importedAt": "2026-12-02T10:07:15.369Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/50_版式/LAY_01_左人右卡.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.50-lay-02-pf1ne7",
+      "name": "LAY_02_中大字底图",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/50_版式/LAY_02_中大字底图.png",
+      "technical": {
+        "fileName": "LAY_02_中大字底图.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 1590811,
+        "hash": "sha1:e5032db26ecc855b8adbe9f71124359917921f19",
+        "modifiedAt": "2026-12-02T10:07:15.476Z",
+        "importedAt": "2026-12-02T10:07:15.502Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/50_版式/LAY_02_中大字底图.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.50-lay-03-fey12s",
+      "name": "LAY_03_三卡横排",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/50_版式/LAY_03_三卡横排.png",
+      "technical": {
+        "fileName": "LAY_03_三卡横排.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 796652,
+        "hash": "sha1:7c56c03bd24f93e1fea8065cc6a7731fa70f35ec",
+        "modifiedAt": "2026-12-02T10:07:15.560Z",
+        "importedAt": "2026-12-02T10:07:15.569Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/50_版式/LAY_03_三卡横排.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.50-lay-04-ukm22v",
+      "name": "LAY_04_双人对峙",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/50_版式/LAY_04_双人对峙.png",
+      "technical": {
+        "fileName": "LAY_04_双人对峙.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 1515737,
+        "hash": "sha1:3623f5c246e5573710ac98d7ca13430f38bffae0",
+        "modifiedAt": "2026-12-02T10:07:15.685Z",
+        "importedAt": "2026-12-02T10:07:15.709Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/50_版式/LAY_04_双人对峙.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.50-lay-05-jtj3gx",
+      "name": "LAY_05_道具特写圈选",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/50_版式/LAY_05_道具特写圈选.png",
+      "technical": {
+        "fileName": "LAY_05_道具特写圈选.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 1232772,
+        "hash": "sha1:6210b15bec83fce4e4a27eb6e6ba17908de5a758",
+        "modifiedAt": "2026-12-02T10:07:15.793Z",
+        "importedAt": "2026-12-02T10:07:15.822Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/50_版式/LAY_05_道具特写圈选.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.50-lay-06-bk4zud",
+      "name": "LAY_06_列表逐条",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/50_版式/LAY_06_列表逐条.png",
+      "technical": {
+        "fileName": "LAY_06_列表逐条.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 974058,
+        "hash": "sha1:a08b3c77e90aec1f1b6ca158ba16ecc429dcce6b",
+        "modifiedAt": "2026-12-02T10:07:15.890Z",
+        "importedAt": "2026-12-02T10:07:15.909Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/50_版式/LAY_06_列表逐条.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-01-xelcn6",
+      "name": "UI_01_白卡_大",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_01_白卡_大.png",
+      "technical": {
+        "fileName": "UI_01_白卡_大.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 19907,
+        "hash": "sha1:6f0951d0196ec0ff149e18497ef6beeaf95d64c1",
+        "modifiedAt": "2026-12-02T10:07:16.010Z",
+        "importedAt": "2026-12-02T10:07:16.044Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_01_白卡_大.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-02-8jj4t9",
+      "name": "UI_02_白卡_中",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_02_白卡_中.png",
+      "technical": {
+        "fileName": "UI_02_白卡_中.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 19156,
+        "hash": "sha1:160f7eeff51063d20778e1f819ac577489fa1208",
+        "modifiedAt": "2026-12-02T10:07:16.123Z",
+        "importedAt": "2026-12-02T10:07:16.130Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_02_白卡_中.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-03-sjicrg",
+      "name": "UI_03_白卡_小",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_03_白卡_小.png",
+      "technical": {
+        "fileName": "UI_03_白卡_小.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 18483,
+        "hash": "sha1:f84ca7ab81c8a8a243a1d210421903242a9de9bf",
+        "modifiedAt": "2026-12-02T10:07:16.217Z",
+        "importedAt": "2026-12-02T10:07:16.225Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_03_白卡_小.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-04-lhe8m0",
+      "name": "UI_04_标签_第一步",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_04_标签_第一步.png",
+      "technical": {
+        "fileName": "UI_04_标签_第一步.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 18341,
+        "hash": "sha1:66c7affe73e457b72766a90f74ff80cb8304a2b0",
+        "modifiedAt": "2026-12-02T10:07:16.307Z",
+        "importedAt": "2026-12-02T10:07:16.327Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_04_标签_第一步.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-05-ivfyp7",
+      "name": "UI_05_标签_第二步",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_05_标签_第二步.png",
+      "technical": {
+        "fileName": "UI_05_标签_第二步.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 18565,
+        "hash": "sha1:541a69f475911ab37130a37d0fe0191dcf5f74fe",
+        "modifiedAt": "2026-12-02T10:07:16.381Z",
+        "importedAt": "2026-12-02T10:07:16.389Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_05_标签_第二步.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-06-u0i7vx",
+      "name": "UI_06_标签_第三步",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_06_标签_第三步.png",
+      "technical": {
+        "fileName": "UI_06_标签_第三步.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 18703,
+        "hash": "sha1:ffde3bf6793801b952c54b6b9ee6ad8c479e3f99",
+        "modifiedAt": "2026-12-02T10:07:16.460Z",
+        "importedAt": "2026-12-02T10:07:16.468Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_06_标签_第三步.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-07-3bv0e8",
+      "name": "UI_07_气泡_左",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_07_气泡_左.png",
+      "technical": {
+        "fileName": "UI_07_气泡_左.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 20593,
+        "hash": "sha1:23f9ba4643a36c53734a605f7428b7daa48ae904",
+        "modifiedAt": "2026-12-02T10:07:16.530Z",
+        "importedAt": "2026-12-02T10:07:16.537Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_07_气泡_左.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-08-w7j4a4",
+      "name": "UI_08_气泡_右",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_08_气泡_右.png",
+      "technical": {
+        "fileName": "UI_08_气泡_右.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 20566,
+        "hash": "sha1:f3d0b9b572340fb0aa2ebf5a3f2be221f5ebf34c",
+        "modifiedAt": "2026-12-02T10:07:16.604Z",
+        "importedAt": "2026-12-02T10:07:16.630Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_08_气泡_右.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-09-pndgsv",
+      "name": "UI_09_高亮条_橙",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_09_高亮条_橙.png",
+      "technical": {
+        "fileName": "UI_09_高亮条_橙.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 8450,
+        "hash": "sha1:f78cfd6c7ee10eee10f3e5a911afabfce119035c",
+        "modifiedAt": "2026-12-02T10:07:16.685Z",
+        "importedAt": "2026-12-02T10:07:16.693Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_09_高亮条_橙.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-10-mpu7g2",
+      "name": "UI_10_高亮条_黄",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_10_高亮条_黄.png",
+      "technical": {
+        "fileName": "UI_10_高亮条_黄.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 8449,
+        "hash": "sha1:4e4fd9fe7bbb749b49427491301096479fd66ed8",
+        "modifiedAt": "2026-12-02T10:07:16.808Z",
+        "importedAt": "2026-12-02T10:07:16.823Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_10_高亮条_黄.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-11-bn8q12",
+      "name": "UI_11_红叉",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_11_红叉.png",
+      "technical": {
+        "fileName": "UI_11_红叉.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 9604,
+        "hash": "sha1:c58b1a26b475e7cb768108dceeb987f06b4c9214",
+        "modifiedAt": "2026-12-02T10:07:16.902Z",
+        "importedAt": "2026-12-02T10:07:16.916Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_11_红叉.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-12-cx5oq7",
+      "name": "UI_12_绿勾",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_12_绿勾.png",
+      "technical": {
+        "fileName": "UI_12_绿勾.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 9413,
+        "hash": "sha1:0b85254b5e639baaecf1f219a3325f3d221e4815",
+        "modifiedAt": "2026-12-02T10:07:16.986Z",
+        "importedAt": "2026-12-02T10:07:16.996Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_12_绿勾.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-13-kvhst0",
+      "name": "UI_13_箭头_右",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_13_箭头_右.png",
+      "technical": {
+        "fileName": "UI_13_箭头_右.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 8593,
+        "hash": "sha1:209345485a113e71550e397f37752505a7aaf579",
+        "modifiedAt": "2026-12-02T10:07:17.073Z",
+        "importedAt": "2026-12-02T10:07:17.082Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_13_箭头_右.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-14-sxaqx3",
+      "name": "UI_14_箭头_环",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_14_箭头_环.png",
+      "technical": {
+        "fileName": "UI_14_箭头_环.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 10255,
+        "hash": "sha1:b41e79ad1b6f8a498ed3a30c1c3897fcc0ee9a45",
+        "modifiedAt": "2026-12-02T10:07:17.187Z",
+        "importedAt": "2026-12-02T10:07:17.233Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_14_箭头_环.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.40-ui-ui-15-e3ate8",
+      "name": "UI_15_圈选",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/40_UI/UI_15_圈选.png",
+      "technical": {
+        "fileName": "UI_15_圈选.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 11514,
+        "hash": "sha1:a668d9de5ccfb10249eea7b47d811a6e64c3599d",
+        "modifiedAt": "2026-12-02T10:07:17.280Z",
+        "importedAt": "2026-12-02T10:07:17.293Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/40_UI/UI_15_圈选.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-01-gukl4w",
+      "name": "PR_01_手机",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_01_手机.png",
+      "technical": {
+        "fileName": "PR_01_手机.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 207652,
+        "hash": "sha1:498c0820d8308b2eb9803120bfa9894015a04711",
+        "modifiedAt": "2026-12-02T10:07:17.373Z",
+        "importedAt": "2026-12-02T10:07:17.380Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_01_手机.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-02-qh0okc",
+      "name": "PR_02_笔记本合盖",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_02_笔记本合盖.png",
+      "technical": {
+        "fileName": "PR_02_笔记本合盖.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 137563,
+        "hash": "sha1:59471d66b3e4e6944c40fa7108c63537a5a1f3f7",
+        "modifiedAt": "2026-12-02T10:07:17.459Z",
+        "importedAt": "2026-12-02T10:07:17.472Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_02_笔记本合盖.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-03-3mmb9t",
+      "name": "PR_03_白板",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_03_白板.png",
+      "technical": {
+        "fileName": "PR_03_白板.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 333771,
+        "hash": "sha1:6009061ecb0556fd94fd7753bf0e423906a6cebf",
+        "modifiedAt": "2026-12-02T10:07:17.556Z",
+        "importedAt": "2026-12-02T10:07:17.577Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_03_白板.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-04-ktaoyh",
+      "name": "PR_04_奖杯",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_04_奖杯.png",
+      "technical": {
+        "fileName": "PR_04_奖杯.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 212701,
+        "hash": "sha1:d01d3dbbe6e506a1872bd5ee3a41d1b509991a5e",
+        "modifiedAt": "2026-12-02T10:07:17.635Z",
+        "importedAt": "2026-12-02T10:07:17.670Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_04_奖杯.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-05-6xx9vx",
+      "name": "PR_05_咖啡杯",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_05_咖啡杯.png",
+      "technical": {
+        "fileName": "PR_05_咖啡杯.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 125104,
+        "hash": "sha1:4c20d8941bcc5d43196dc2bfb2d41bfc7017bd47",
+        "modifiedAt": "2026-12-02T10:07:17.720Z",
+        "importedAt": "2026-12-02T10:07:17.759Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_05_咖啡杯.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-06-4owxep",
+      "name": "PR_06_文件堆",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_06_文件堆.png",
+      "technical": {
+        "fileName": "PR_06_文件堆.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 215457,
+        "hash": "sha1:9a7ee108a7ecd75736e8b57a36e7c084b63c79c6",
+        "modifiedAt": "2026-12-02T10:07:17.831Z",
+        "importedAt": "2026-12-02T10:07:17.868Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_06_文件堆.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-07-iglafx",
+      "name": "PR_07_计算器",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_07_计算器.png",
+      "technical": {
+        "fileName": "PR_07_计算器.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 274921,
+        "hash": "sha1:7dbcadc177fe0a45af42f3da2b9c1c8d44526eea",
+        "modifiedAt": "2026-12-02T10:07:17.931Z",
+        "importedAt": "2026-12-02T10:07:17.971Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_07_计算器.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-08-kt8k6n",
+      "name": "PR_08_工牌",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_08_工牌.png",
+      "technical": {
+        "fileName": "PR_08_工牌.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 113296,
+        "hash": "sha1:32ffa09960b26dd8e483f98c7e26a5f78dd6e1f6",
+        "modifiedAt": "2026-12-02T10:07:18.048Z",
+        "importedAt": "2026-12-02T10:07:18.054Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_08_工牌.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-09-7mcmhy",
+      "name": "PR_09_账号矩阵",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_09_账号矩阵.png",
+      "technical": {
+        "fileName": "PR_09_账号矩阵.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 16519,
+        "hash": "sha1:d816201dc9389a3e422229ab42c272dc4601a798",
+        "modifiedAt": "2026-12-02T10:07:18.154Z",
+        "importedAt": "2026-12-02T10:07:18.165Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_09_账号矩阵.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-10-lb70e1",
+      "name": "PR_10_漏斗图",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_10_漏斗图.png",
+      "technical": {
+        "fileName": "PR_10_漏斗图.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 13603,
+        "hash": "sha1:12a6feaa940a31e1c1dc90d80e15c7a020544bdb",
+        "modifiedAt": "2026-12-02T10:07:18.253Z",
+        "importedAt": "2026-12-02T10:07:18.260Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_10_漏斗图.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-11-qdoiq4",
+      "name": "PR_11_饼图",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_11_饼图.png",
+      "technical": {
+        "fileName": "PR_11_饼图.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 12178,
+        "hash": "sha1:3ecd4c07e657699c2580371108e1397746e68bb1",
+        "modifiedAt": "2026-12-02T10:07:18.342Z",
+        "importedAt": "2026-12-02T10:07:18.376Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_11_饼图.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-12-mab0rj",
+      "name": "PR_12_剪辑时间线",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_12_剪辑时间线.png",
+      "technical": {
+        "fileName": "PR_12_剪辑时间线.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 10065,
+        "hash": "sha1:c1e31c62243ca125a72e24a5cea4de35ace68b7f",
+        "modifiedAt": "2026-12-02T10:07:18.437Z",
+        "importedAt": "2026-12-02T10:07:18.451Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_12_剪辑时间线.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-13-i7tmjg",
+      "name": "PR_13_柱状图上升",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_13_柱状图上升.png",
+      "technical": {
+        "fileName": "PR_13_柱状图上升.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 9966,
+        "hash": "sha1:a45ef333511fe52c5acd9a50bb840d4ed1242c82",
+        "modifiedAt": "2026-12-02T10:07:18.521Z",
+        "importedAt": "2026-12-02T10:07:18.546Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_13_柱状图上升.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-14-g50542",
+      "name": "PR_14_排期表",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_14_排期表.png",
+      "technical": {
+        "fileName": "PR_14_排期表.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 11397,
+        "hash": "sha1:c21dd85482095ac8e67b4af4d194612ca86e81ee",
+        "modifiedAt": "2026-12-02T10:07:18.607Z",
+        "importedAt": "2026-12-02T10:07:18.616Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_14_排期表.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.30-pr-15-wv8hxn",
+      "name": "PR_15_素材库文件夹",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/30_道具/PR_15_素材库文件夹.png",
+      "technical": {
+        "fileName": "PR_15_素材库文件夹.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 220863,
+        "hash": "sha1:ac71fcc766b25a15c7745ee505843c14db2b662b",
+        "modifiedAt": "2026-12-02T10:07:18.703Z",
+        "importedAt": "2026-12-02T10:07:18.710Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/30_道具/PR_15_素材库文件夹.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-boss-01-i1cjbh",
+      "name": "P_BOSS_01_背手得意",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/老板/P_BOSS_01_背手得意.png",
+      "technical": {
+        "fileName": "P_BOSS_01_背手得意.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 349591,
+        "hash": "sha1:822741ea1a0660784b880d06f35d973fe6cbd88b",
+        "modifiedAt": "2026-12-02T10:07:18.804Z",
+        "importedAt": "2026-12-02T10:07:18.826Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/老板/P_BOSS_01_背手得意.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-boss-02-bjnp8b",
+      "name": "P_BOSS_02_指白板画饼",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/老板/P_BOSS_02_指白板画饼.png",
+      "technical": {
+        "fileName": "P_BOSS_02_指白板画饼.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 351113,
+        "hash": "sha1:a6e04bf1622d33a51b79cf350f72f52f6d054753",
+        "modifiedAt": "2026-12-02T10:07:18.879Z",
+        "importedAt": "2026-12-02T10:07:18.902Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/老板/P_BOSS_02_指白板画饼.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-boss-03-xjxy31",
+      "name": "P_BOSS_03_拍桌子",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/老板/P_BOSS_03_拍桌子.png",
+      "technical": {
+        "fileName": "P_BOSS_03_拍桌子.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 444836,
+        "hash": "sha1:9b63618cb580cdbc6341f740c94fad7810a0139c",
+        "modifiedAt": "2026-12-02T10:07:18.978Z",
+        "importedAt": "2026-12-02T10:07:19.014Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/老板/P_BOSS_03_拍桌子.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-boss-04-omfo0t",
+      "name": "P_BOSS_04_竖拇指假笑",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/老板/P_BOSS_04_竖拇指假笑.png",
+      "technical": {
+        "fileName": "P_BOSS_04_竖拇指假笑.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 387500,
+        "hash": "sha1:0b16383ea07ef8e724b1328b8e545f722bf9b375",
+        "modifiedAt": "2026-12-02T10:07:19.060Z",
+        "importedAt": "2026-12-02T10:07:19.083Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/老板/P_BOSS_04_竖拇指假笑.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-boss-05-kniyu5",
+      "name": "P_BOSS_05_戴耳机刷手机",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/老板/P_BOSS_05_戴耳机刷手机.png",
+      "technical": {
+        "fileName": "P_BOSS_05_戴耳机刷手机.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 382515,
+        "hash": "sha1:44e21b9b037f3dbe63e18223db1caf4bb8db9f2b",
+        "modifiedAt": "2026-12-02T10:07:19.137Z",
+        "importedAt": "2026-12-02T10:07:19.147Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/老板/P_BOSS_05_戴耳机刷手机.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-boss-06-i5jlyy",
+      "name": "P_BOSS_06_坐大班椅",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/老板/P_BOSS_06_坐大班椅.png",
+      "technical": {
+        "fileName": "P_BOSS_06_坐大班椅.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 644410,
+        "hash": "sha1:e4b956efcce0e6d1a8bb033ce9f78574d00bc711",
+        "modifiedAt": "2026-12-02T10:07:19.230Z",
+        "importedAt": "2026-12-02T10:07:19.263Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/老板/P_BOSS_06_坐大班椅.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-boss-07-irmfsy",
+      "name": "P_BOSS_07_背影叉腰",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/老板/P_BOSS_07_背影叉腰.png",
+      "technical": {
+        "fileName": "P_BOSS_07_背影叉腰.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 374331,
+        "hash": "sha1:56a8a08d9f60f451b2ec89dfd5e0f5ba069447a4",
+        "modifiedAt": "2026-12-02T10:07:19.367Z",
+        "importedAt": "2026-12-02T10:07:19.405Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/老板/P_BOSS_07_背影叉腰.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-01-5plmz",
+      "name": "P_MAIN_01_站立插兜",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_01_站立插兜.png",
+      "technical": {
+        "fileName": "P_MAIN_01_站立插兜.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 291745,
+        "hash": "sha1:6306a4f3f78222bea2b40a630ae259b9b71ef60a",
+        "modifiedAt": "2026-12-02T10:07:19.515Z",
+        "importedAt": "2026-12-02T10:07:19.567Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_01_站立插兜.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-02-1ejbc0",
+      "name": "P_MAIN_02_坐工位",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_02_坐工位.png",
+      "technical": {
+        "fileName": "P_MAIN_02_坐工位.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 515839,
+        "hash": "sha1:6c50d59e01041ad4d528613f2d0d4cdbdd6687d3",
+        "modifiedAt": "2026-12-02T10:07:19.659Z",
+        "importedAt": "2026-12-02T10:07:19.691Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_02_坐工位.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-03-d2ymp5",
+      "name": "P_MAIN_03_低头刷手机",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_03_低头刷手机.png",
+      "technical": {
+        "fileName": "P_MAIN_03_低头刷手机.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 332478,
+        "hash": "sha1:e18808f30868e2c1226e4bdec038b04f6e4a30d5",
+        "modifiedAt": "2026-12-02T10:07:19.779Z",
+        "importedAt": "2026-12-02T10:07:19.823Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_03_低头刷手机.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-04-8c679z",
+      "name": "P_MAIN_04_抱头崩溃",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_04_抱头崩溃.png",
+      "technical": {
+        "fileName": "P_MAIN_04_抱头崩溃.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 362293,
+        "hash": "sha1:5ab651a72dcff818d75886ece777ae00a5995eae",
+        "modifiedAt": "2026-12-02T10:07:19.892Z",
+        "importedAt": "2026-12-02T10:07:19.910Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_04_抱头崩溃.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-05-9slou1",
+      "name": "P_MAIN_05_摊手无语",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_05_摊手无语.png",
+      "technical": {
+        "fileName": "P_MAIN_05_摊手无语.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 353864,
+        "hash": "sha1:4520412d98abad2e7815f20bf8a964ce10344ef7",
+        "modifiedAt": "2026-12-02T10:07:20.024Z",
+        "importedAt": "2026-12-02T10:07:20.068Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_05_摊手无语.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-06-2n50xk",
+      "name": "P_MAIN_06_指屏质问",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_06_指屏质问.png",
+      "technical": {
+        "fileName": "P_MAIN_06_指屏质问.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 317980,
+        "hash": "sha1:d94c1e51614f5bb5293d789ba2e9aa7d5bf2a57e",
+        "modifiedAt": "2026-12-02T10:07:20.143Z",
+        "importedAt": "2026-12-02T10:07:20.187Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_06_指屏质问.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-07-9c03uf",
+      "name": "P_MAIN_07_举手机拍",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_07_举手机拍.png",
+      "technical": {
+        "fileName": "P_MAIN_07_举手机拍.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 326405,
+        "hash": "sha1:08ab45fea459165f2186d22a96a8f43cabbb23ca",
+        "modifiedAt": "2026-12-02T10:07:20.270Z",
+        "importedAt": "2026-12-02T10:07:20.279Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_07_举手机拍.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-08-lh2xm2",
+      "name": "P_MAIN_08_扶额叹气",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_08_扶额叹气.png",
+      "technical": {
+        "fileName": "P_MAIN_08_扶额叹气.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 328533,
+        "hash": "sha1:7986b67dbd21a11474e46c8bb3d1fb9659ba406e",
+        "modifiedAt": "2026-12-02T10:07:20.383Z",
+        "importedAt": "2026-12-02T10:07:20.408Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_08_扶额叹气.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-09-6gggmc",
+      "name": "P_MAIN_09_瞪眼震惊",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_09_瞪眼震惊.png",
+      "technical": {
+        "fileName": "P_MAIN_09_瞪眼震惊.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 374069,
+        "hash": "sha1:9ff486336ac182ffd7ea7e1a56290a9e5f6373f9",
+        "modifiedAt": "2026-12-02T10:07:20.494Z",
+        "importedAt": "2026-12-02T10:07:20.526Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_09_瞪眼震惊.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-10-ujtefl",
+      "name": "P_MAIN_10_捧报表",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_10_捧报表.png",
+      "technical": {
+        "fileName": "P_MAIN_10_捧报表.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 308626,
+        "hash": "sha1:e37c9a4860fdcc90ef1702f39633f631395b967f",
+        "modifiedAt": "2026-12-02T10:07:20.600Z",
+        "importedAt": "2026-12-02T10:07:20.626Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_10_捧报表.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-11-s3ur0m",
+      "name": "P_MAIN_11_蹲地抱膝",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_11_蹲地抱膝.png",
+      "technical": {
+        "fileName": "P_MAIN_11_蹲地抱膝.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 320420,
+        "hash": "sha1:459f8aee6904713e509c3c8c82860bb5b837089a",
+        "modifiedAt": "2026-12-02T10:07:20.689Z",
+        "importedAt": "2026-12-02T10:07:20.724Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_11_蹲地抱膝.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-12-2b0h6i",
+      "name": "P_MAIN_12_抱臂冷笑",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_12_抱臂冷笑.png",
+      "technical": {
+        "fileName": "P_MAIN_12_抱臂冷笑.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 294207,
+        "hash": "sha1:3a3f92783a45008e61eaef253bc6dab158d7a6c5",
+        "modifiedAt": "2026-12-02T10:07:20.798Z",
+        "importedAt": "2026-12-02T10:07:20.851Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_12_抱臂冷笑.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.20-p-main-13-i60yxr",
+      "name": "P_MAIN_13_抱手机窃喜",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/20_人物/主角/P_MAIN_13_抱手机窃喜.png",
+      "technical": {
+        "fileName": "P_MAIN_13_抱手机窃喜.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 305058,
+        "hash": "sha1:f676e2aa5cbc9605077da4875c723921d050170e",
+        "modifiedAt": "2026-12-02T10:07:20.907Z",
+        "importedAt": "2026-12-02T10:07:20.937Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/20_人物/主角/P_MAIN_13_抱手机窃喜.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.10-bg-01-c201x",
+      "name": "BG_01_工位虚化",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/10_背景/BG_01_工位虚化.png",
+      "technical": {
+        "fileName": "BG_01_工位虚化.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 1355582,
+        "hash": "sha1:c0ba90099488baa16891e9159e1bbf32527f7e31",
+        "modifiedAt": "2026-12-02T10:07:21.041Z",
+        "importedAt": "2026-12-02T10:07:21.071Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/10_背景/BG_01_工位虚化.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.10-bg-02-qyuf48",
+      "name": "BG_02_老板办公室",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/10_背景/BG_02_老板办公室.png",
+      "technical": {
+        "fileName": "BG_02_老板办公室.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 1412737,
+        "hash": "sha1:03e32770d1976c176f95e5adef70da99ba406c9e",
+        "modifiedAt": "2026-12-02T10:07:21.181Z",
+        "importedAt": "2026-12-02T10:07:21.200Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/10_背景/BG_02_老板办公室.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.10-bg-03-wlgb8v",
+      "name": "BG_03_会议室",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/10_背景/BG_03_会议室.png",
+      "technical": {
+        "fileName": "BG_03_会议室.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 1057353,
+        "hash": "sha1:e457efd68c1465db8f61b9152ab3a1b3091ae2a7",
+        "modifiedAt": "2026-12-02T10:07:21.297Z",
+        "importedAt": "2026-12-02T10:07:21.322Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/10_背景/BG_03_会议室.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.10-bg-04-mtkrrl",
+      "name": "BG_04_夜晚卧室",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/10_背景/BG_04_夜晚卧室.png",
+      "technical": {
+        "fileName": "BG_04_夜晚卧室.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 1073279,
+        "hash": "sha1:669d32e39c2b9c31c77e0a398ce445c25173dd3e",
+        "modifiedAt": "2026-12-02T10:07:21.442Z",
+        "importedAt": "2026-12-02T10:07:21.467Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/10_背景/BG_04_夜晚卧室.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.10-bg-05-etxzre",
+      "name": "BG_05_走廊楼梯间",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/10_背景/BG_05_走廊楼梯间.png",
+      "technical": {
+        "fileName": "BG_05_走廊楼梯间.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 1103459,
+        "hash": "sha1:f4e0cab95d7bc0c726a4716c805d2eab93b28fb1",
+        "modifiedAt": "2026-12-02T10:07:21.566Z",
+        "importedAt": "2026-12-02T10:07:21.589Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/10_背景/BG_05_走廊楼梯间.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.10-bg-06-ypr9uw",
+      "name": "BG_06_数据大屏",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/10_背景/BG_06_数据大屏.png",
+      "technical": {
+        "fileName": "BG_06_数据大屏.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 1275488,
+        "hash": "sha1:02472d2e8cbacc8c2d48f897907db002dde913cc",
+        "modifiedAt": "2026-12-02T10:07:21.702Z",
+        "importedAt": "2026-12-02T10:07:21.730Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/10_背景/BG_06_数据大屏.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.10-bg-07-6qowmz",
+      "name": "BG_07_纯色纸感",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/10_背景/BG_07_纯色纸感.png",
+      "technical": {
+        "fileName": "BG_07_纯色纸感.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 1381511,
+        "hash": "sha1:61b125548fc84b436dfc1e1786745727e5455304",
+        "modifiedAt": "2026-12-02T10:07:21.848Z",
+        "importedAt": "2026-12-02T10:07:21.883Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/10_背景/BG_07_纯色纸感.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.00-hq3kwo",
+      "name": "角色_主角_彩漫立绘",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/00_参考图/角色_主角_彩漫立绘.png",
+      "technical": {
+        "fileName": "角色_主角_彩漫立绘.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 949462,
+        "hash": "sha1:afcd5b2f7b6038a148a2e964d7767577915910bc",
+        "modifiedAt": "2026-12-02T10:07:21.973Z",
+        "importedAt": "2026-12-02T10:07:21.991Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/00_参考图/角色_主角_彩漫立绘.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.00-oekp89",
+      "name": "角色_主角_设定表",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/00_参考图/角色_主角_设定表.png",
+      "technical": {
+        "fileName": "角色_主角_设定表.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1881,
+        "height": 1254,
+        "ratio": 1.5,
+        "bytes": 2565887,
+        "hash": "sha1:c872fa7837352d5b567b649ec47a6e8090ac9a19",
+        "modifiedAt": "2026-12-02T10:07:22.168Z",
+        "importedAt": "2026-12-02T10:07:22.253Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/00_参考图/角色_主角_设定表.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.00-g4sp1t",
+      "name": "角色_老板_彩漫立绘",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/00_参考图/角色_老板_彩漫立绘.png",
+      "technical": {
+        "fileName": "角色_老板_彩漫立绘.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1881,
+        "ratio": 0.6667,
+        "bytes": 2006826,
+        "hash": "sha1:7dbbe9cdaef1b9672826823c973d1a129efcc5f9",
+        "modifiedAt": "2026-12-02T10:07:22.393Z",
+        "importedAt": "2026-12-02T10:07:22.419Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/00_参考图/角色_老板_彩漫立绘.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.00-cwaelc",
+      "name": "角色_老板_设定表",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/00_参考图/角色_老板_设定表.png",
+      "technical": {
+        "fileName": "角色_老板_设定表.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1881,
+        "height": 1254,
+        "ratio": 1.5,
+        "bytes": 2792720,
+        "hash": "sha1:ec345067c350249e9286a867b51b5c19bd89b033",
+        "modifiedAt": "2026-12-02T10:07:22.570Z",
+        "importedAt": "2026-12-02T10:07:22.642Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/00_参考图/角色_老板_设定表.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.00-1ehfk9",
+      "name": "道具_手机_彩漫",
+      "type": "image",
+      "group": "素材库",
+      "category": "素材库",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "素材库"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "素材库/00_参考图/道具_手机_彩漫.png",
+      "technical": {
+        "fileName": "道具_手机_彩漫.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1536,
+        "ratio": 1,
+        "bytes": 958798,
+        "hash": "sha1:a3425eaea9ebfddf6b6610ad6b6a9d34874e8fc4",
+        "modifiedAt": "2026-12-02T10:07:22.786Z",
+        "importedAt": "2026-12-02T10:07:22.810Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "素材库/00_参考图/道具_手机_彩漫.png"
+      },
+      "notes": ""
+    }
+  ]
+}
