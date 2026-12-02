@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>透视卡片墙横向漂移</title>
+<style>
+:root{color-scheme:dark;--fit:0.45;--ink:#efe6d6;--paper:#f2ece2;--accent:#ff6a12}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#0a090b;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;overflow:hidden}
+.scene{position:fixed;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(120% 95% at 52% 38%,#1c171e 0%,#141116 42%,#0b0a0d 78%,#080709 100%)}
+.camera{position:absolute;inset:0;perspective:2800px;perspective-origin:50% 46%}
+.dolly{position:absolute;inset:0;transform:scale(var(--fit));transform-origin:50% 50%}
+.breathe{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+.wall{position:absolute;left:50%;top:50%;width:3200px;height:2000px;margin:-1000px 0 0 -1600px;transform:rotateX(1.6deg) rotateY(-6.4deg) rotateZ(-1.3deg);transform-style:preserve-3d}
+.row{position:absolute;left:0}
+.track{display:flex;align-items:flex-start;will-change:transform}
+.set{display:flex;align-items:center;padding-right:var(--gap);flex:none}
+.card{position:relative;width:var(--w);height:var(--h);flex:none;background:var(--paper);box-shadow:0 34px 64px -22px rgba(0,0,0,.92),0 6px 18px -8px rgba(0,0,0,.7);transform:rotate(var(--tilt)) translateY(var(--lift))}
+.face{position:absolute;inset:12px;overflow:hidden;background:#0b0809;isolation:isolate}
+.face--img{background:#070506}
+.face--img::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(84% 74% at 50% 46%,transparent 42%,rgba(7,3,4,.62) 100%)}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.96) contrast(1.04)}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+/* 大字卡 */
+.face--type{background:radial-gradient(120% 120% at 50% 50%,#140a06 0%,#060405 70%);display:grid;place-items:center}
+.face--type b{color:var(--accent);font-weight:900;font-size:var(--ts,150px);line-height:.82;letter-spacing:-.04em;text-shadow:0 0 34px rgba(255,106,18,.55),0 0 90px rgba(255,80,10,.32);transform:scaleX(1.02)}
+.face--type .echo{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 52%,rgba(255,96,16,.24),transparent 70%)}
+/* 米白提案卡 */
+.face--proposal{background:linear-gradient(178deg,#f4eee3,#e8dfcf);color:#231a13;padding:26px 26px 24px;display:flex;flex-direction:column}
+.face--proposal .kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;font-weight:700;color:#8d4a1a}
+.face--proposal .kicker s{width:18px;height:1px;background:#b96a2c;text-decoration:none}
+.face--proposal h3{margin:10px 0 0;font-size:40px;line-height:1.02;letter-spacing:-.05em;font-weight:680}
+.face--proposal .meta{display:flex;gap:14px;margin-top:12px;font-size:11px;color:#6b5c4e}
+.face--proposal .meta em{font-style:normal;color:#c2b4a3}
+.face--proposal .rule{height:1px;background:#d3c7b6;margin:16px 0 14px}
+.face--proposal .label{font-size:10px;letter-spacing:.14em;font-weight:700;color:#7c6a58}
+.face--proposal p{margin:10px 0 0;font-size:15px;line-height:1.62;color:#3d2f24}
+.face--proposal p.soft{color:#6d5b4a}
+.face--proposal .cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 18px;background:var(--accent);color:#fff;font-size:14px;letter-spacing:.2em;font-weight:700;box-shadow:0 10px 24px -12px rgba(255,106,18,.9)}
+.face--proposal .cta u{text-decoration:none;font-size:18px;letter-spacing:0}
+/* 卡片小字 */
+.note{position:absolute;margin:0;font-size:13px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,236,214,.86);text-shadow:0 1px 6px rgba(0,0,0,.8);z-index:2}
+.note--tl{left:7%;top:7%}
+.note--tr{right:7%;top:7%;text-align:right}
+.note--bl{left:7%;bottom:7%}
+.note--br{right:7%;bottom:7%;text-align:right}
+/* 覆盖层 */
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(72% 62% at 50% 46%,transparent 34%,rgba(6,5,7,.5) 78%,rgba(4,3,5,.88) 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.15;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.62'/%3E%3C/svg%3E");background-size:220px 220px}
+.caption{position:absolute;left:clamp(20px,3vw,44px);bottom:clamp(18px,3vh,34px);display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(214,198,182,.55)}
+.caption s{width:5px;height:5px;border-radius:50%;background:var(--accent);text-decoration:none}
+.load-error{position:fixed;right:16px;bottom:16px;padding:10px 14px;border:1px solid #f4a17a;border-radius:8px;background:#251a16;color:#ffe2d2;font-size:12px;z-index:9}
+</style>
+</head>
+<body>
+<main class="scene" aria-labelledby="page-title">
+  <h1 id="page-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">透视卡片墙横向漂移</h1>
+  <div class="camera">
+    <div class="dolly">
+      <div class="breathe" id="breathe">
+        <div class="wall" id="wall" role="img" aria-label="深色空间中成排印刷卡片向左缓慢漂移，整体缓慢推近"></div>
+      </div>
+    </div>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="caption" aria-hidden="true"><s></s>Card wall · perspective drift</div>
+</main>
+<script src="../../08-Assets/libraries/gsap/gsap.min.js"></script>
+<script>
+(()=>{
+  const DESIGN_W=3200;
+  const DESIGN_H=2000;
+
+  /* 三排视差：越靠下、速度越快的排在视觉上更靠前 */
+  const ROWS=[
+    {top:150,gap:90,duration:72,cards:[
+      {img:'assets/room.jpg',w:700,h:420,tilt:-1.4,lift:14,note:'hours after the light fades',pos:'bl'},
+      {img:'assets/halo.jpg',w:520,h:300,tilt:1.2,lift:-20,note:'zero followers',pos:'tr'},
+      {type:'STILL',w:560,h:330,tilt:-.9,lift:6,ts:126},
+      {img:'assets/city.jpg',w:640,h:420,tilt:1.7,lift:22,note:'city light, late shift',pos:'br'},
+      {img:'assets/texture.jpg',w:470,h:290,tilt:-1.8,lift:-14},
+      {img:'assets/phone.jpg',w:420,h:280,tilt:1.4,lift:8}
+    ]},
+    {top:700,gap:110,duration:56,cards:[
+      {img:'assets/portrait.jpg',w:520,h:380,tilt:1.3,lift:10},
+      {proposal:true,w:640,h:440,tilt:-1.1,lift:-18},
+      {img:'assets/phone.jpg',w:620,h:360,tilt:1.7,lift:16,note:'everything fits in one hand',pos:'br'},
+      {type:'MOTION',w:680,h:400,tilt:-1.5,lift:-10,ts:132},
+      {img:'assets/desk.jpg',w:600,h:380,tilt:1,lift:24},
+      {img:'assets/texture.jpg',w:460,h:300,tilt:-1.3,lift:-16}
+    ]},
+    {top:1440,gap:118,duration:46,cards:[
+      {img:'assets/texture.jpg',w:660,h:380,tilt:-1.2,lift:-16},
+      {img:'assets/halo.jpg',w:500,h:300,tilt:1.5,lift:18,note:'grain, glow, quiet',pos:'tl'},
+      {img:'assets/room.jpg',w:640,h:400,tilt:-1.9,lift:-8,note:'one desk, one window',pos:'bl'},
+      {img:'assets/desk.jpg',w:560,h:350,tilt:1.1,lift:14},
+      {grid:true,w:540,h:340,tilt:-1.6,lift:-20},
+      {img:'assets/city.jpg',w:470,h:320,tilt:1.5,lift:6}
+    ]}
+  ];
+
+  const proposalInner=()=>''
+    +'<div class="kicker"><s></s>合作提案</div>'
+    +'<h3>编辑内容<br>共创计划</h3>'
+    +'<div class="meta"><span>长期合作</span><em>·</em><span>品牌联名</span><em>·</em><span>按需结算</span></div>'
+    +'<div class="rule"></div>'
+    +'<div class="label">About the opportunity</div>'
+    +'<p>我们和认同同一套审美的人一起，把真实生活拍成能长期复用的视觉资产。</p>'
+    +'<p class="soft">稳定更新、清晰沟通、按时交付。</p>'
+    +'<div class="cta"><span>APPLY</span><u>→</u></div>';
+
+    const gridInner=()=>'<div class="grid"><img src="assets/room.jpg" alt=""><img src="assets/city.jpg" alt=""><img src="assets/phone.jpg" alt=""><img src="assets/texture.jpg" alt=""></div>';
+
+  const cardHTML=(c)=>{
+    const note=c.note?'<p class="note note--'+c.pos+'">'+c.note+'</p>':'';
+    let inner='';
+    if(c.proposal)inner='<div class="face face--proposal">'+proposalInner()+'</div>';
+    else if(c.type)inner='<div class="face face--type" style="--ts:'+c.ts+'px"><i class="echo"></i><b>'+c.type+'</b></div>';
+    else if(c.grid)inner='<div class="face face--img">'+gridInner()+'</div>';
+    else inner='<div class="face face--img"><img class="shot" src="'+c.img+'" alt="">'+note+'</div>';
+    return '<div class="card" style="--w:'+c.w+'px;--h:'+c.h+'px;--tilt:'+c.tilt+'deg;--lift:'+c.lift+'px">'+inner+'</div>';
+  };
+
+  const wall=document.querySelector('#wall');
+  ROWS.forEach((row)=>{
+    const setInner=row.cards.map(cardHTML).join('');
+    const rowEl=document.createElement('div');
+    rowEl.className='row';
+    rowEl.style.top=row.top+'px';
+    rowEl.style.setProperty('--gap',row.gap+'px');
+    rowEl.dataset.duration=String(row.duration);
+    rowEl.innerHTML='<div class="track"><div class="set">'+setInner+'</div><div class="set">'+setInner+'</div><div class="set">'+setInner+'</div></div>';
+    wall.append(rowEl);
+  });
+
+  /* 以设计稿尺寸铺满视口，避免露底 */
+  const fit=()=>{
+    const scale=Math.max(window.innerWidth/DESIGN_W,window.innerHeight/DESIGN_H);
+    document.documentElement.style.setProperty('--fit',scale.toFixed(4));
+  };
+  fit();
+  window.addEventListener('resize',fit);
+
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const timelines=[];
+  const start=()=>{
+    if(!window.gsap){
+      document.body.insertAdjacentHTML('beforeend','<div class="load-error" role="status">本地 GSAP 未加载，请检查 ../../08-Assets/libraries/gsap/gsap.min.js</div>');
+      return;
+    }
+    if(reduceMotion.matches||timelines.length)return;
+    timelines.push(gsap.fromTo('#breathe',{scale:0.955,y:-16},{scale:1.05,y:18,duration:22,ease:'sine.inOut',yoyo:true,repeat:-1,transformOrigin:'50% 50%'}));
+
+    gsap.utils.toArray('.row').forEach((rowEl,index)=>{
+      const track=rowEl.querySelector('.track');
+      const offset=index*2.2;
+      gsap.set(track,{xPercent:-offset});
+      timelines.push(gsap.to(track,{xPercent:-33.3333-offset,duration:Number(rowEl.dataset.duration),ease:'none',repeat:-1}));
+    });
+
+    gsap.utils.toArray('.shot').forEach((shot,index)=>{
+      timelines.push(gsap.fromTo(shot,{scale:1.03},{scale:1.1,duration:18+(index%5)*3,ease:'sine.inOut',yoyo:true,repeat:-1,transformOrigin:(index%2?'64% 58%':'36% 44%')}));
+    });
+  };
+
+  start();
+  reduceMotion.addEventListener?.('change',event=>{
+    if(event.matches){timelines.forEach(t=>t.pause());}
+    else{start();timelines.forEach(t=>t.resume());}
+  });
+})();
+</script>
+</body>
+</html>
