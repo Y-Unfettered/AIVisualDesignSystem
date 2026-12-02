@@ -1,0 +1,33 @@
+/* 纸艺定格 · 设计令牌（AI署名: Claude | 2026-12-02） */
+:root {
+  --pc-ink: #1e1a16;
+  --pc-cream: #f2e9da;
+  --pc-sticker: #fbf6ec;
+  --pc-gray: #b3b1ab;
+  --pc-gray-mid: #9b9994;
+  --pc-navy: #1f3349;
+  --pc-gold: #d8b25e;
+  --pc-world: #2f7f76;
+  --pc-time: #dfa03c;
+  --pc-era: #d0472f;
+  --pc-style: #33559f;
+  --pc-sound: #8a4a86;
+  --pc-red: #c63a2c;
+  --pc-table: #5a4231;
+
+  --pc-stage-w: 1920px;
+  --pc-stage-h: 1080px;
+  --pc-subtitle-size: 48px;
+  --pc-title-size: 64px;
+  --pc-body-size: 34px;
+  --pc-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+
+  --pc-fps: 12;
+  --pc-jitter: 1;
+  --pc-boil: 0.55;
+  --pc-matter: 1;
+  --pc-flicker: 1;
+  --pc-exposure: 0.88;
+  --pc-vignette: 0.62;
+  --pc-grain: 0.034;
+}

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<!-- AI署名: 豆包 | 2026-12-02 | 立体书定格动效演示入口（1920×1080，无构建、无运行时联网） -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>立体书 · 纸艺定格（豆包版）</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #120c08; }
+      #wrap {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1920px;
+        height: 1080px;
+        transform-origin: center center;
+        background: #120c08;
+        overflow: hidden;
+      }
+      #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+
+      /* 字幕：米白纸片，边缘不规则，轻微旋转 */
+      #caption {
+        position: absolute;
+        left: 50%;
+        bottom: 46px;
+        transform-origin: center center;
+        max-width: 1500px;
+        padding: 16px 44px 20px;
+        font-family: "STSong", "SimSun", "Songti SC", serif;
+        font-weight: 700;
+        font-size: 48px;
+        line-height: 66px;
+        letter-spacing: 0.04em;
+        color: #1e1a16;
+        background: #f2e9da;
+        white-space: nowrap;
+        box-shadow: 0 10px 26px rgba(12, 8, 4, 0.5);
+        clip-path: polygon(0.6% 7%, 11% 1%, 30% 5%, 51% 1%, 72% 5%, 90% 1%, 99.4% 8%, 100% 52%, 98.8% 93%, 82% 100%, 61% 96%, 40% 100%, 19% 95%, 1.4% 100%, 0% 48%);
+        opacity: 0;
+        transition: opacity 60ms steps(2, end);
+        pointer-events: none;
+      }
+
+      #panel-toggle {
+        position: absolute;
+        left: 28px;
+        bottom: 26px;
+        height: 34px;
+        padding: 0 14px;
+        font: 13px/32px "Microsoft YaHei", sans-serif;
+        color: #d8cdb8;
+        background: rgba(20, 14, 8, 0.72);
+        border: 1px solid rgba(216, 178, 94, 0.35);
+        border-radius: 6px;
+        cursor: pointer;
+        opacity: 0.35;
+        transition: opacity 0.2s;
+      }
+      #panel-toggle:hover { opacity: 1; }
+
+      #panel {
+        position: absolute;
+        left: 28px;
+        bottom: 72px;
+        width: 316px;
+        padding: 16px 18px 14px;
+        font: 12px/1.5 "Microsoft YaHei", sans-serif;
+        color: #e6dbc6;
+        background: rgba(20, 14, 8, 0.86);
+        border: 1px solid rgba(216, 178, 94, 0.3);
+        border-radius: 8px;
+        display: none;
+      }
+      #panel.open { display: block; }
+      #panel h3 {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #d8b25e;
+        margin-bottom: 10px;
+      }
+      .row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+      .row label { width: 96px; flex: none; color: #bfb39c; }
+      .row input[type="range"] { flex: 1; accent-color: #d8b25e; }
+      .row .val { width: 34px; text-align: right; color: #f2e9da; font-variant-numeric: tabular-nums; }
+      .actions { display: flex; gap: 8px; margin-top: 12px; }
+      .actions button {
+        flex: 1;
+        height: 28px;
+        font: 12px/26px "Microsoft YaHei", sans-serif;
+        color: #e6dbc6;
+        background: rgba(216, 178, 94, 0.14);
+        border: 1px solid rgba(216, 178, 94, 0.32);
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .actions button:hover { background: rgba(216, 178, 94, 0.26); }
+      .meta { margin-top: 10px; color: #8d8170; font-size: 11px; display: flex; justify-content: space-between; }
+
+      #err {
+        position: absolute;
+        left: 0;
+        top: 0;
+        right: 0;
+        padding: 12px 16px;
+        font: 13px/1.6 monospace;
+        color: #ffd9cf;
+        background: rgba(120, 20, 10, 0.92);
+        display: none;
+        white-space: pre-wrap;
+        z-index: 20;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <canvas id="stage" width="1920" height="1080"></canvas>
+      <div id="caption"></div>
+      <button id="panel-toggle">参数</button>
+      <div id="panel">
+        <h3>手作五维</h3>
+        <div class="row"><label>TIME · 帧率</label><input id="p-fps" type="range" min="8" max="24" step="4" value="12" /><span class="val" id="v-fps">12</span></div>
+        <div class="row"><label>SPACE · 手放</label><input id="p-jitter" type="range" min="0" max="2" step="0.05" value="1" /><span class="val" id="v-jitter">1.0</span></div>
+        <div class="row"><label>FORM · 颤动</label><input id="p-boil" type="range" min="0" max="2" step="0.05" value="1" /><span class="val" id="v-boil">1.0</span></div>
+        <div class="row"><label>MATTER · 颗粒</label><input id="p-matter" type="range" min="0" max="2" step="0.05" value="1" /><span class="val" id="v-matter">1.0</span></div>
+        <div class="row"><label>LIGHT · 闪烁</label><input id="p-flicker" type="range" min="0" max="2" step="0.05" value="1" /><span class="val" id="v-flicker">1.0</span></div>
+        <div class="actions">
+          <button id="p-play">暂停</button>
+          <button id="p-restart">重播</button>
+        </div>
+        <div class="meta"><span id="p-time">00.0 / 38.2s</span><span>空格播放 · R 重播</span></div>
+      </div>
+      <div id="err"></div>
+    </div>
+
+    <script src="../../08-Assets/libraries/three/three.min.js"></script>
+    <script src="paper-art.js"></script>
+    <script src="scene.js"></script>
+    <script>
+      (function () {
+        var err = document.getElementById("err");
+        window.addEventListener("error", function (e) {
+          err.style.display = "block";
+          err.textContent = "ERROR: " + (e.message || "") + "\n" + (e.filename || "") + ":" + (e.lineno || "");
+          document.title = "ERR: " + (e.message || "");
+        });
+        window.addEventListener("unhandledrejection", function (e) {
+          err.style.display = "block";
+          err.textContent = "REJECT: " + (e.reason && e.reason.message ? e.reason.message : e.reason);
+        });
+
+        // 舞台按窗口等比缩放，保持 1920×1080 构图
+        var wrap = document.getElementById("wrap");
+        function fit() {
+          var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+          wrap.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+        }
+        window.addEventListener("resize", fit);
+        fit();
+
+        var q = new URLSearchParams(location.search);
+        var showCaptions = q.get("captions") !== "0";
+        if (!showCaptions) document.getElementById("caption").style.display = "none";
+
+        var panel = document.getElementById("panel");
+        var toggle = document.getElementById("panel-toggle");
+        toggle.addEventListener("click", function () { panel.classList.toggle("open"); });
+
+        function bindRange(id, key, fmt) {
+          var el = document.getElementById(id), out = document.getElementById("v-" + key);
+          el.addEventListener("input", function () {
+            var v = Number(el.value);
+            out.textContent = fmt(v);
+            window.__popupBook.setVars({ [key]: v });
+          });
+        }
+        bindRange("p-fps", "fps", function (v) { return String(Math.round(v)); });
+        bindRange("p-jitter", "jitter", function (v) { return v.toFixed(1); });
+        bindRange("p-boil", "boil", function (v) { return v.toFixed(1); });
+        bindRange("p-matter", "matter", function (v) { return v.toFixed(1); });
+        bindRange("p-flicker", "flicker", function (v) { return v.toFixed(1); });
+
+        var playBtn = document.getElementById("p-play");
+        playBtn.addEventListener("click", function () {
+          if (window.__popupBook.isPlaying()) { window.__popupBook.pause(); playBtn.textContent = "播放"; }
+          else { window.__popupBook.play(); playBtn.textContent = "暂停"; }
+        });
+        document.getElementById("p-restart").addEventListener("click", function () {
+          window.__popupBook.seek(0);
+          window.__popupBook.play();
+          playBtn.textContent = "暂停";
+        });
+
+        var timeEl = document.getElementById("p-time");
+        window.__onFrame = function (t) {
+          if (!panel.classList.contains("open")) return;
+          timeEl.textContent = (t < 10 ? "0" : "") + t.toFixed(1) + " / 38.2s";
+        };
+
+        window.addEventListener("keydown", function (e) {
+          if (e.code === "Space") { e.preventDefault(); playBtn.click(); }
+          if (e.key === "r" || e.key === "R") { window.__popupBook.seek(0); window.__popupBook.play(); playBtn.textContent = "暂停"; }
+          if (e.key === "p" || e.key === "P") { panel.classList.toggle("open"); }
+        });
+
+        // ---------------------------------------------------------------- 逐帧采集（配合 scripts/capture-server.mjs）
+        if (q.get("capture")) {
+          var FPS = Number(q.get("capfps") || 12);
+          var TOTAL = Math.round(window.__popupBook.duration * FPS);
+          var PORT = Number(q.get("port") || 8731);
+          var burn = document.createElement("canvas");
+          burn.width = 1920; burn.height = 1080;
+          var bctx = burn.getContext("2d");
+          var stage = document.getElementById("stage");
+          var withCaption = q.get("captions") !== "0";
+          var CAPS = window.__popupBook.cues;
+
+          function burnCaption(t) {
+            bctx.drawImage(stage, 0, 0, 1920, 1080);
+            if (!withCaption) return;
+            var idx = -1;
+            for (var k = 0; k < CAPS.length; k++) if (t >= CAPS[k][0] && t < CAPS[k][1]) idx = k;
+            if (idx < 0) return;
+            var text = CAPS[idx][2];
+            bctx.save();
+            bctx.font = '700 48px "STSong","SimSun",serif';
+            bctx.textAlign = "center";
+            bctx.textBaseline = "middle";
+            var tw = bctx.measureText(text).width;
+            var w = tw + 96, h = 96, cx = 960, cy = 1080 - 46 - h / 2;
+            var rot = [-0.7, -0.2, 0.4, -0.5, 0.1, 0.6, -0.4, 0.2, 0.7, -0.3, 0.3, -0.6, -0.1, 0.5, -0.5, 0.1][idx % 16];
+            bctx.translate(cx, cy);
+            bctx.rotate(rot * Math.PI / 180);
+            bctx.shadowColor = "rgba(12,8,4,0.5)";
+            bctx.shadowBlur = 26;
+            bctx.shadowOffsetY = 10;
+            bctx.fillStyle = "#f2e9da";
+            bctx.beginPath();
+            var pts = [[-w / 2 * 0.99, -h * 0.43], [-w * 0.39, -h / 2], [-w * 0.19, -h * 0.45], [-w * 0.02, -h / 2], [w * 0.22, -h * 0.45], [w * 0.4, -h / 2], [w / 2 * 0.994, -h * 0.42],
+              [w / 2, 0], [w / 2 * 0.988, h * 0.43], [w * 0.32, h / 2], [w * 0.1, h * 0.46], [-w * 0.11, h / 2], [-w * 0.31, h * 0.45], [-w / 2 * 0.986, h / 2], [-w / 2, -h * 0.02]];
+            bctx.moveTo(pts[0][0], pts[0][1]);
+            for (var p = 1; p < pts.length; p++) bctx.lineTo(pts[p][0], pts[p][1]);
+            bctx.closePath();
+            bctx.fill();
+            bctx.shadowColor = "transparent";
+            bctx.shadowBlur = 0;
+            bctx.shadowOffsetY = 0;
+            bctx.fillStyle = "#1e1a16";
+            bctx.fillText(text, 0, 2);
+            bctx.restore();
+          }
+
+          var i = 0;
+          function step() {
+            if (i >= TOTAL) {
+              fetch("http://localhost:" + PORT + "/done", { method: "POST", body: "done" });
+              return;
+            }
+            var t = i / FPS;
+            window.__popupBook.renderAtTime(t);
+            burnCaption(t);
+            var data = burn.toDataURL("image/jpeg", 0.9);
+            fetch("http://localhost:" + PORT + "/frame?i=" + i, { method: "POST", body: data }).then(step).catch(function (err) {
+              document.getElementById("err").style.display = "block";
+              document.getElementById("err").textContent = "CAPTURE FAIL: " + err;
+            });
+            i++;
+          }
+          step();
+        }
+      })();
+    </script>
+  </body>
+</html>

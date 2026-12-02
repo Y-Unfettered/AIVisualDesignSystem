@@ -1,6 +1,9 @@
 # Changelog
 
 > AI署名: Codex | 2026-12-01 | 初始化知识库变更记录
+> AI署名: WorkBuddy | 2026-12-02 | 补记启动入口修复与 Finder 演示资产登记
+> AI署名: WorkBuddy | 2026-12-02 | 补记 Finder 参数化组件与组件注册表
+> AI署名: Claude | 2026-12-02 | 加入纸艺定格风格、立体书动效与成片
 
 ## 0.1.0 — 2026-12-01
 - 建立核心规则、Finder 风格草案、组件展示和静态预览。
@@ -31,3 +34,22 @@
 - 视觉资产工作台接入该动效：新增项目自有参数化实现（`src/assets/card-wall-drift/`）与内部动效注册表，卡片墙出现在动效库 26 张实现、manifest 27 份清单中，可按标签检索、在开发画廊调参、保存变体；`gen-manifests.mjs` 现会把 `data/manifests/internal/*.json` 并入总索引，且不覆盖人工维护的内部 manifest。
 - 工作台修复：在开发画廊关闭「显示卡片小字」时整页被顶出视口且卡住，根因是开关的隐藏复选框（1×1、绝对定位、落在容器外）把固定层 `.aw-gallery` 撑出 286px 可滚动高度，点按时浏览器把该层滚走而 `overflow: hidden` 又滚不回来；改为复选框与可见开关区域重合，并让画廊改用 `overflow: clip` 不再参与滚动。
 - 工作台优化：`CardWallDrift` 从 8 项参数扩到 15 项（schema v0.2.0），新增卡片小字文案、小字字号、大字卡文字、提案卡眉标/标题/正文/按钮文案，卡片墙可在不碰代码的情况下整套替换文案；大字按字数自动收敛字号并允许换行，中文文案、长文案与「恢复默认」已实测。
+
+## 后续更新 — 2026-12-02（入口与演示登记）
+- 修复根目录 `start.bat`：从打开 Finder 静态示例改为启动统一视觉资产工作台，自动安装依赖、检测端口就绪后打开 `http://127.0.0.1:5199`，已运行的服务直接复用不再重复起 Vite。
+- 将 Finder 静态预览登记为工作台演示资产 `demo.finder-preview`（`data/manifests/internal/finder-preview.json`，Draft / 自有、无参数）：新增 `demo` 类型与侧栏「演示」入口，资产卡和详情抽屉内嵌 iframe 预览，并提供「打开演示」新标签页入口；dev 中间件提供 `/__wb/demo/finder` 与 `/__wb/demo/tokens.css`，构建产物中降级为提示文字而不显示空白。
+- 此前 Finder 未进入工作台的原因：它只是裸 HTML 静态示例，没有 manifest 与参数化实现，而工作台只从 `data/manifests/**/*.json` 加载资产；本次补齐 manifest 与内嵌预览通道。
+
+## 后续更新 — 2026-12-02（Finder 组件化）
+- 将 Finder 静态预览升级为参数化组件 `component.finder`（`data/manifests/component/finder.json`，43 项参数、5 个分组、四步浏览时间线，状态 Draft）：侧栏导航、文件卡片、列表行、配色与显示开关均可修改；图标使用 Lucide 内联 SVG，保留原始路径。
+- 新增 `src/lib/componentRegistry.ts` 按资产 id 选择组件实现与时间线构建器；资产卡、详情抽屉、开发画廊与场景卡统一走注册表，两个组件都能调参、保存变体与组成场景。旧 `demo.finder-preview` 资产及 `/__wb/demo/*` 临时路由移除。
+- 修复 Finder 组件首版画布空白：`.aw-finder-wrap` 的 `container-type: inline-size` 与画廊绝对定位容器形成尺寸循环依赖，把窗口压到 1px 宽；改为视口媒体查询后恢复正常。
+- 实测（无头 Edge 1440×900）：组件库 2 个组件且 Finder 缩略图正确；画廊 43 项参数、4 步时间线，改标题即时生效、深色主题切换生效；变体保存 → 刷新恢复 → 删除链路通过；场景下拉包含 Finder；无控制台错误。
+## 后续更新 — 2026-12-02（纸艺定格）
+- 新增「立体书定格展开」动效演示（`07-Demos/popup-book-stop-motion/`）：38.2s / 1920×1080 / 12fps 一拍二，木桌上一本立体书被五根拉条逐层拉起（世界观·故事 → 时间跨度 → 时代背景 → 画面风格 → 节奏·声音），最后满桌灰纸里只有它站着；19 个固定机位、16 条纸条字幕、`prefers-reduced-motion` 降级为定格收尾帧。无构建、无运行时联网，双击即播。
+- 新增「纸艺定格」设计系统（`01-Design-Systems/paper-craft/`，Draft 0.1.0）：14 色 Token、单光源暖色布光、五维手作参数（`fps / jitter / boil / matter / flicker`）、纸艺组件清单与视觉验收范围。
+- 新增可复现的运动结构：`03-Motion-Design/popup-book-stop-motion.md` 记录完整 38.2s 时间码、19 机位参数、节拍停格表、结构与几何常量、后处理五项与适用边界；`04-References/popup-book-constraints.md` 登记参考仓库并把观察事实与设计推断分开。
+- 新增参考仓库条目 `nolangz/popup-book-constraints`：该仓库**无 LICENSE**，仅取运动参数与版式结论；贴图、道具、文案、配色、字体全部自绘，未复制其代码、素材与音频。
+- 本地化 Three.js r150.1 UMD（`08-Assets/libraries/three/`，MIT，613,740 字节）：r160 起官方移除 UMD 构建，而 `file://` 下 ES module 会被 CORS 拦截，故锁在最后一个 UMD 版本线；已写 `NOTICE.md` 并登记进资源索引。
+- 成片：`08-Assets/video/popup-book-stop-motion.mp4`（带字幕）与 `...-clean.mp4`（干净版），1920×1080 / 12fps / 38.2s / 无音轨；采集链路为页面逐帧 JPEG POST 到本地 node 服务 + ffmpeg 合成。
+

@@ -36,6 +36,41 @@
 
 ---
 
+### Three.js（UMD 浏览器构建）
+
+- 名称：Three.js r150.1 核心浏览器构建
+- 类别：动画库 / 3D 渲染库
+- 状态：已核实可用（遵守下述范围与限制）
+- 用途与适用场景：WebGL 三维场景；本项目立体书定格演示
+- 官方来源 URL：https://www.npmjs.com/package/three ，文件取自 https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js
+- 版本 / 获取日期：0.150.1 / 2026-12-02
+- 本地路径：`08-Assets/libraries/three/three.min.js`
+- 文件格式：压缩 JavaScript UMD 浏览器构建，613,740 字节（全局 `THREE`）
+- 组件/运行库补充：本地 `<script>` 加载，无构建、无运行时网络依赖；可直接 `file://` 打开
+- 商业使用许可：MIT，https://cdn.jsdelivr.net/npm/three@0.150.1/LICENSE
+- 本地复制 / 再分发权：允许，需保留版权与许可声明；本地许可原文见 `08-Assets/libraries/three/LICENSE`
+- 署名 / 版权声明要求：保留 `three.min.js` 文件头版权行与 `LICENSE`
+- 商标或品牌限制：不得以 Three.js 名义为本项目衍生产品背书
+- 已知限制与注意事项：r160 起官方移除 UMD 构建，只剩 ES module，而 `file://` 下 ES module 会被 CORS 拦截，故锁定 0.150.1；升级前必须确认仍可双击直开。说明见 `08-Assets/libraries/three/NOTICE.md`
+- 文件校验值（SHA256）：`72C8A8302444FB39CB8E04BE1F556B2FDCA798E606A99B4B37C8CFE3E3EE3272`
+
+---
+
+### 视频成片
+
+- 名称：立体书定格成片（字幕版 / 干净版）
+- 类别：本项目自制视频
+- 状态：已核实可用（本项目原创，无第三方素材）
+- 用途与适用场景：风格参考、对外演示、切片素材
+- 本地路径：`08-Assets/video/popup-book-stop-motion.mp4`、`08-Assets/video/popup-book-stop-motion-clean.mp4`
+- 文件格式：H.264 / MP4，1920×1080，12fps，38.2s，无音轨
+- 商业使用许可：本项目自有，随知识库使用
+- 本地复制 / 再分发权：允许（无第三方素材）
+- 署名 / 版权声明要求：无
+- 已知限制与注意事项：无音轨；灰纸在暖光下略偏奶油色
+
+---
+
 ## 空白登记模板
 
 ## 资源条目
