@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.1.0",
-  "generatedAt": "2026-12-02T10:04:26.926Z",
+  "generatedAt": "2026-12-02T11:54:15.328Z",
   "description": "资产总索引：动效与组件由脚本生成；图片素材索引在 data/library/images.json",
   "assets": [
     {
@@ -333,6 +333,21 @@
         "组件样例"
       ],
       "manifest": "data/manifests/component/ai-chat-dialog.json"
+    },
+    {
+      "id": "motion.card-wall-drift",
+      "type": "motion",
+      "name": "CardWallDrift",
+      "group": "背景特效",
+      "status": "internal",
+      "tags": [
+        "背景特效",
+        "横向漂移",
+        "透视",
+        "卡片墙",
+        "视差"
+      ],
+      "manifest": "data/manifests/internal/card-wall-drift.json"
     }
   ],
   "imageLibrary": "data/library/images.json",

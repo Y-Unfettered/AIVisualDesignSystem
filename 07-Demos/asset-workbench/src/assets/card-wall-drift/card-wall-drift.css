@@ -1,0 +1,247 @@
+/* AI署名: 豆包 | 2026-12-02 | 卡片墙漂移动效的舞台样式（1920×1080，纯 CSS 时间轴） */
+.cwd {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #efe6d6;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+  background: radial-gradient(120% 95% at 52% 38%, #1c171e 0%, #141116 42%, #0b0a0d 78%, #080709 100%);
+}
+.cwd-inner {
+  position: absolute;
+  inset: 0;
+}
+.cwd-camera {
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+  perspective-origin: 50% 46%;
+}
+.cwd-breathe {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  animation: cwd-breathe linear infinite alternate;
+  animation-duration: calc(22s / var(--aw-speed, 1));
+}
+.cwd-wall {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  margin: -540px 0 0 -960px;
+  transform: rotateY(var(--wall-tilt-y, -6deg)) rotateZ(var(--wall-tilt-z, -1.3deg));
+  transform-style: preserve-3d;
+}
+.cwd-row {
+  position: absolute;
+  left: 0;
+}
+.cwd-track {
+  display: flex;
+  align-items: flex-start;
+  animation: cwd-drift linear infinite;
+  animation-duration: calc(var(--dur, 72s) / var(--aw-speed, 1));
+}
+.cwd-set {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.cwd-card {
+  position: relative;
+  flex: none;
+  background: var(--wall-paper, #f2ece2);
+  box-shadow: 0 26px 44px -18px rgba(0, 0, 0, 0.9), 0 4px 12px -6px rgba(0, 0, 0, 0.7);
+  transform: rotate(var(--tilt)) translateY(var(--lift));
+}
+.cwd-face {
+  position: absolute;
+  inset: 7px;
+  overflow: hidden;
+  background: #0b0809;
+}
+.cwd-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.96) contrast(1.04);
+  animation: cwd-kb ease-in-out infinite alternate;
+  animation-duration: calc(24s / var(--aw-speed, 1));
+}
+.cwd-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(84% 74% at 50% 46%, transparent 42%, rgba(7, 3, 4, 0.62) 100%);
+}
+.cwd-card:nth-child(2n) .cwd-img img {
+  animation-duration: calc(31s / var(--aw-speed, 1));
+  transform-origin: 64% 56%;
+}
+.cwd-card:nth-child(3n) .cwd-img img {
+  animation-duration: calc(37s / var(--aw-speed, 1));
+  transform-origin: 36% 42%;
+}
+.cwd-note {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  max-width: 82%;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 236, 214, 0.86);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+.cwd-note-tl { left: 7%; top: 7%; }
+.cwd-note-tr { right: 7%; top: 7%; text-align: right; }
+.cwd-note-bl { left: 7%; bottom: 7%; }
+.cwd-note-br { right: 7%; bottom: 7%; text-align: right; }
+.cwd-type {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 120% at 50% 50%, #140a06 0%, #060405 70%);
+}
+.cwd-type b {
+  color: var(--wall-accent, #ff6a12);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 26px rgba(255, 106, 18, 0.55), 0 0 70px rgba(255, 80, 10, 0.32);
+  transform: scaleX(1.02);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+.cwd-echo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 50% at 50% 52%, rgba(255, 96, 16, 0.24), transparent 70%);
+}
+.cwd-proposal {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 20px;
+  background: linear-gradient(178deg, #f4eee3, #e8dfcf);
+  color: #231a13;
+}
+.cwd-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: #8d4a1a;
+}
+.cwd-kicker s {
+  width: 13px;
+  height: 1px;
+  background: #b96a2c;
+  text-decoration: none;
+}
+.cwd-proposal h3 {
+  margin: 7px 0 0;
+  font-size: 32px;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  font-weight: 680;
+}
+.cwd-meta {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 9px;
+  color: #6b5c4e;
+}
+.cwd-meta em {
+  font-style: normal;
+  color: #c2b4a3;
+}
+.cwd-rule {
+  height: 1px;
+  background: #d3c7b6;
+  margin: 11px 0 9px;
+}
+.cwd-label {
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: #7c6a58;
+  text-transform: uppercase;
+}
+.cwd-proposal p {
+  margin: 7px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #3d2f24;
+}
+.cwd-proposal p.is-soft {
+  color: #6d5b4a;
+}
+.cwd-cta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 12px;
+  background: var(--wall-accent, #ff6a12);
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  box-shadow: 0 8px 18px -10px rgba(255, 106, 18, 0.9);
+}
+.cwd-cta u {
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.cwd-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+}
+.cwd-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cwd-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(72% 62% at 50% 46%, transparent 34%, rgba(6, 5, 7, 0.5) 78%, rgba(4, 3, 5, 0.88) 100%);
+}
+.cwd-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.62'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+@keyframes cwd-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.3333%); }
+}
+@keyframes cwd-breathe {
+  from { transform: scale(var(--wall-zoom-min, 0.98)) translateY(-7px); }
+  to { transform: scale(var(--wall-zoom-max, 1.04)) translateY(7px); }
+}
+@keyframes cwd-kb {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.09); }
+}

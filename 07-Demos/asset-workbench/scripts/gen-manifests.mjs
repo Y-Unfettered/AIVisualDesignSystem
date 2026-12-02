@@ -210,6 +210,24 @@ async function main() {
     console.warn("未找到组件 manifest：data/manifests/component/ai-chat-dialog.json");
   }
 
+  // 项目自有资产：data/manifests/internal/*.json 由人工维护，脚本只把它们并入总索引，不覆盖文件
+  const internalDir = path.join(wbRoot, "data/manifests/internal");
+  if (fs.existsSync(internalDir)) {
+    for (const file of fs.readdirSync(internalDir).sort()) {
+      if (!file.endsWith(".json")) continue;
+      const manifest = JSON.parse(fs.readFileSync(path.join(internalDir, file), "utf8"));
+      entries.push({
+        id: manifest.id,
+        type: manifest.type,
+        name: manifest.name,
+        group: manifest.group,
+        status: manifest.status,
+        tags: manifest.tags,
+        manifest: `data/manifests/internal/${file}`,
+      });
+    }
+  }
+
   const index = {
     schemaVersion: "0.1.0",
     generatedAt: new Date().toISOString(),

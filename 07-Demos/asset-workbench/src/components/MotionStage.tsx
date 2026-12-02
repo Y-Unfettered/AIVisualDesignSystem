@@ -126,11 +126,15 @@ export function MotionStage({ legacyId, params, playToken = 0, playing = true, s
         className="stage"
         data-card-theme={String(mergedParams.theme ?? "dark")}
         data-outro="false"
-        style={{
-          width: STAGE_W,
-          height: STAGE_H,
-          transform: `translate(-50%, -50%) scale(${scale})`,
-        }}
+        style={
+          {
+            width: STAGE_W,
+            height: STAGE_H,
+            transform: `translate(-50%, -50%) scale(${scale})`,
+            // 项目自有动效用纯 CSS 时间轴，倍速通过这个变量生效；第三方卡仍走 __fxExportMs
+            "--aw-speed": String(speed > 0 ? speed : 1),
+          } as React.CSSProperties
+        }
       >
         <Component params={mergedParams} playToken={playToken} />
       </div>
