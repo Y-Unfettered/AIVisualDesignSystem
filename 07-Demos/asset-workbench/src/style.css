@@ -825,7 +825,10 @@ html.aw-gallery-open .aw-toast {
 .aw-gallery {
   height: 100vh;
   height: 100dvh;
+  /* clip 让画廊彻底不是滚动容器：任何隐藏控件都不该把它顶动 */
   overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
   display: flex;
   flex-direction: column;
   background: var(--aw-bg);
@@ -1356,6 +1359,7 @@ html.aw-gallery-open .aw-toast {
 }
 
 .aw-switch {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1365,10 +1369,14 @@ html.aw-gallery-open .aw-toast {
 }
 
 .aw-switch input {
+  /* 焦点区域与可见开关重合，避免 1×1 的隐藏复选框掉到容器外把页面撑出可滚动高度 */
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 0;
-  width: 1px;
-  height: 1px;
+  cursor: pointer;
 }
 
 .aw-switch-track {
