@@ -205,6 +205,37 @@
           if (e.key === "p" || e.key === "P") { panel.classList.toggle("open"); }
         });
 
+        // ---------------------------------------------------------------- 被工作台嵌入时的遥控通道
+        // 工作台（asset-workbench）用 iframe 载入本演示，通过 postMessage 控制播放与五维参数，
+        // 保证「演示只有一份」，工作台不复制实现。
+        function inEmbed() { return q.get("embed") === "1"; }
+        if (inEmbed()) {
+          var toggleBtn = document.getElementById("panel-toggle");
+          if (toggleBtn) toggleBtn.style.display = "none";
+          panel.classList.remove("open");
+        }
+        window.addEventListener("message", function (e) {
+          var d = e.data || {};
+          if (!d || typeof d !== "object" || !window.__popupBook) return;
+          if (d.type === "play") window.__popupBook.play();
+          else if (d.type === "pause") window.__popupBook.pause();
+          else if (d.type === "replay") { window.__popupBook.seek(0); window.__popupBook.play(); }
+          else if (d.type === "params") {
+            var p = d.params || {};
+            if (typeof p.captions === "boolean") {
+              document.getElementById("caption").style.display = p.captions ? "" : "none";
+            }
+            var patch = {};
+            ["fps", "jitter", "boil", "matter", "flicker"].forEach(function (k) {
+              if (typeof p[k] === "number") patch[k] = p[k];
+            });
+            if (Object.keys(patch).length) window.__popupBook.setVars(patch);
+          }
+        });
+        if (inEmbed() && window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "popup-book-ready" }, "*");
+        }
+
         // ---------------------------------------------------------------- 逐帧采集（配合 scripts/capture-server.mjs）
         if (q.get("capture")) {
           var FPS = Number(q.get("capfps") || 12);

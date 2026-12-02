@@ -1,15 +1,17 @@
 # 立体书定格展开（Popup Book Stop-Motion）
 
 > AI署名: Claude | 2026-12-02 | 收藏 38.2s 立体书定格动效与其全部可调参数
+> AI署名: Claude | 2026-12-02 | 补记工作台接入方式（iframe 宿主 + postMessage 透传五维参数）
 
 ## 状态与来源
 
 - 状态：Draft（画面已由用户复核，参数待逐条签收）
-- 版本：0.1.0
+- 版本：0.1.2
 - 日期：2026-12-02
 - 参考：GitHub 仓库 `nolangz/popup-book-constraints`（HyperFrames 0.8.64 工程，1920×1080，原片自 00:02:04.500 起的立体书段落）。仓库无 LICENSE，只取运动结构与版式结论，代码、贴图、字体、音频、文案全部本项目自绘。
 - 演示：`07-Demos/popup-book-stop-motion/`（字幕版 + 干净版成片在 `08-Assets/video/`）
 - 风格：`01-Design-Systems/paper-craft/`
+- 工作台：动效库「手工质感」组，资产 id `motion.popup-book`，可在开发画廊调参并保存变体
 
 ## 动效一句话
 
@@ -108,7 +110,18 @@ CADENCES = { 8: [2,3,2,4], 12: [1,1,2,1,1,3], 24: [1,2,1,3] }
 
 `prefers-reduced-motion: reduce` 时不播时间轴，直接定格在 t=37.6 的收尾构图（书立起、五层全开、满桌灰纸）。这一帧本身就能独立成图，不需要额外的静态版式。
 
+## 工作台实现（复用方式）
+
+这份动效没有改写成 React 组件：场景是 Three.js 画布 + 31 张程序化 canvas 贴图，改写等于维护两套实现。工作台只做宿主。
+
+- 资产卡与开发画廊通过 `src/assets/popup-book-stop-motion/PopupBookStage.tsx` 用 iframe 直连 `07-Demos/popup-book-stop-motion/index.html?embed=1&captions=1`，舞台仍是 1920×1080，由 `MotionStage` 等比缩放。
+- 参数走 `postMessage`：宿主发 `{type:"params", params:{fps,jitter,boil,matter,flicker,captions}}`，演示侧调 `__popupBook.setVars()`；播放状态发 `play` / `pause`，重播发 `replay`。演示初始化完成后回发 `{type:"popup-book-ready"}`，宿主收到才下发首轮参数。
+- `?embed=1` 会隐藏演示自带的参数面板，避免和画廊的检查器重复。
+- 路由由 `server/demoRoutes.ts` 提供：dev 里 `/demos/**`、`/08-assets/**` 直接映射到仓库目录；构建时只把 `popup-book-stop-motion` 与 `08-Assets/libraries` 拷进 `dist`，因此 `vite preview` 也能跑。
+- 参数表在 manifest 里（`data/manifests/internal/popup-book.json`），`select` 的 `value` 必须是字符串；写成数字会让 `coerceParam` 校验不通过，表现为拖动/选择后参数回弹到默认值。
+
 ## 演进记录
 
 - 0.1.0（2026-12-02）：首版。38.2s / 19 机位 / 五维参数 / 16 条字幕；字幕版与干净版成片各一条。
 - 0.1.1（2026-12-02）：按用户复核修正四处——① 机器正面中文与英文副标包围盒相交，重排并加分隔线；② 记对话轮次的「正」原来是自造的四竖加斜杠，改为真正的「正」字按笔顺逐笔写出，并画在一张便签纸上；③ 字幕被 `rotate()` 覆盖掉 `translateX(-50%)` 导致整体右移，改为居中且不旋转；④ 五根拉条原来浮在页面上再沉进书里，改为夹在底板与页片之间、只露书口那截。
+- 0.1.2（2026-12-02）：接入统一视觉资产工作台，按 `motion.popup-book` 检索、卡片内实时预览、开发画廊调五维参数与字幕开关、可保存变体；修复 manifest 里 `select` 选项写成数字导致参数改不动的问题。

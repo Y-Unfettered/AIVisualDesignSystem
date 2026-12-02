@@ -1,5 +1,6 @@
 // AI署名: 豆包 | 2026-12-02 | 第三方动效卡渲染宿主（自适应缩放、可控时钟与暂停）
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { ComponentType } from "react";
 import { getEffect } from "../lib/motion";
 
 const STAGE_W = 1920;
@@ -117,7 +118,8 @@ export function MotionStage({ legacyId, params, playToken = 0, playing = true, s
     );
   }
 
-  const Component = effect.Component;
+  // 项目自有演示型动效额外需要 playing 才能把播放状态传进 iframe；第三方卡忽略这个 prop
+  const Component = effect.Component as unknown as ComponentType<Record<string, unknown> & { playing?: boolean }>;
   const mergedParams = { ...(effect.defaults as Record<string, unknown>), ...params };
 
   return (
@@ -136,8 +138,9 @@ export function MotionStage({ legacyId, params, playToken = 0, playing = true, s
           } as React.CSSProperties
         }
       >
-        <Component params={mergedParams} playToken={playToken} />
+        <Component params={mergedParams} playToken={playToken} playing={playing} />
       </div>
     </div>
   );
 }
+

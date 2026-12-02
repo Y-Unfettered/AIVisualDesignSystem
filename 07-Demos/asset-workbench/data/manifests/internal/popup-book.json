@@ -1,0 +1,178 @@
+{
+  "id": "motion.popup-book",
+  "legacyId": "popup-book",
+  "name": "PopupBook",
+  "type": "motion",
+  "group": "手工质感",
+  "description": "木桌上一本立体书，五根彩色拉条把「世界观、时间跨度、时代背景、画面风格、节奏声音」逐层拉起来；12fps 一拍二 + 手抖 + 灯闪，最后满桌废稿里只有它站着。",
+  "tags": ["纸艺定格", "立体书", "定格动画", "手工质感", "知识讲解", "五维参数"],
+  "status": "internal",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "internal-demo-frame",
+    "path": "07-Demos/asset-workbench/src/assets/popup-book-stop-motion/PopupBookStage.tsx",
+    "entry": "07-Demos/asset-workbench/src/lib/motion.ts",
+    "demo": "07-Demos/popup-book-stop-motion/index.html"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/popup-book-stop-motion.md",
+    "title": "立体书定格展开 · 动效条目",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "fps",
+        "label": "拍摄帧率",
+        "type": "select",
+        "default": "12",
+        "description": "12fps 一拍二是默认观感；8fps 更硬、更抖，24fps 会因为丢掉了停格而变得像普通三维动画。",
+        "group": "手作参数",
+        "options": [
+          { "label": "8 fps · 强定格", "value": "8" },
+          { "label": "12 fps · 一拍二", "value": "12" },
+          { "label": "24 fps · 顺滑", "value": "24" }
+        ],
+        "editable": true,
+        "required": false,
+        "constraints": "可选 8 / 12 / 24；其余数值回退到 12fps 的停格表"
+      },
+      {
+        "key": "jitter",
+        "label": "手抖幅度",
+        "type": "range",
+        "default": 1,
+        "description": "每帧整体位置与角度的微抖，模拟手不在同一位置。1.6 以上贴图上的字会抖到读不准。",
+        "group": "手作参数",
+        "min": 0,
+        "max": 2,
+        "step": 0.1,
+        "editable": true,
+        "required": false,
+        "constraints": "建议 0.6–1.6；> 1.6 文字可读性下降"
+      },
+      {
+        "key": "boil",
+        "label": "画面沸腾",
+        "type": "range",
+        "default": 1,
+        "description": "全片噪点按帧重排，模拟逐帧翻拍。0 是干净的数码画面，超过 1.4 时细线轮廓开始糊。",
+        "group": "手作参数",
+        "min": 0,
+        "max": 2,
+        "step": 0.1,
+        "editable": true,
+        "required": false,
+        "constraints": "建议 0–1.4"
+      },
+      {
+        "key": "matter",
+        "label": "纸张物性",
+        "type": "range",
+        "default": 1,
+        "description": "纸厚、纸边阴影与立体层高度。低于 0.6 时纸会变成薄片，立体书失去纵深。",
+        "group": "手作参数",
+        "min": 0,
+        "max": 2,
+        "step": 0.1,
+        "editable": true,
+        "required": false,
+        "constraints": "建议 0.8–1.4"
+      },
+      {
+        "key": "flicker",
+        "label": "灯闪强度",
+        "type": "range",
+        "default": 1,
+        "description": "聚光灯按帧轻微跳变的程度。超过 1.5 会像坏灯，低于 0.4 失去桌面实拍的呼吸感。",
+        "group": "手作参数",
+        "min": 0,
+        "max": 2,
+        "step": 0.1,
+        "editable": true,
+        "required": false,
+        "constraints": "建议 0.6–1.4"
+      },
+      {
+        "key": "captions",
+        "label": "显示字幕",
+        "type": "boolean",
+        "default": true,
+        "description": "米白纸条字幕开关。关闭后是干净版画面，便于自己配字或做二剪。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "fps": "12",
+      "jitter": 1,
+      "boil": 1,
+      "matter": 1,
+      "flicker": 1,
+      "captions": true
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "38.2s 时间轴推进，机位在 19 个固定机位之间挪动"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "iframe 内暂停在当前帧，恢复后继续"
+    },
+    {
+      "key": "replay",
+      "label": "重播",
+      "description": "回到首帧重新播放"
+    }
+  ],
+  "timeline": {
+    "kind": "scripted-scene",
+    "duration": 38.2,
+    "steps": [
+      { "key": "open", "label": "开场", "at": 0, "description": "纸条滑过桌面、机器吐出一张平庸页、盖章" },
+      { "key": "dialog", "label": "对话", "at": 3.95, "description": "五个气泡依次弹出，飞进书里；桌前便签一笔一笔写完一个「正」" },
+      { "key": "clip", "label": "合书钉进书", "at": 7.36, "description": "封面合上，五根拉条从书口滑出" },
+      { "key": "rise", "label": "开书立层", "at": 9.3, "description": "书立起，五页扇形展开，五根拉条依次拉出逐层立起" },
+      { "key": "checks", "label": "打勾", "at": 24.75, "description": "五条约束逐个打勾" },
+      { "key": "average", "label": "平均水平", "at": 28.6, "description": "挂上「平均水平」吊牌，出现红色 ≠" },
+      { "key": "collapse", "label": "崩塌", "at": 30.85, "description": "机器喷出 34 张灰纸，书逐层塌回去" },
+      { "key": "burst", "label": "再立", "at": 33.1, "description": "书被戳醒、抖动、所有层一次性炸开" },
+      { "key": "spot", "label": "收尾", "at": 36.05, "description": "聚光灯收成一束，只剩这本书立着" }
+    ]
+  },
+  "dependencies": ["react", "Three.js r150.1（08-Assets/libraries/three，MIT，本地 UMD 构建）", "iframe 直连 07-Demos/popup-book-stop-motion"],
+  "license": {
+    "status": "self",
+    "label": "项目自有 · 贴图与文案全部自绘",
+    "path": "04-References/popup-book-constraints.md",
+    "note": "运动结构与版式结论参考 GitHub 仓库 nolangz/popup-book-constraints；该仓库无 LICENSE，因此未复制其代码、贴图、字体、音频与文案。Three.js 为 MIT。"
+  },
+  "source": {
+    "project": "AIVisualDesignSystem",
+    "version": "0.1.0",
+    "path": "07-Demos/popup-book-stop-motion/"
+  },
+  "restrictions": [
+    "参考仓库无许可文件，不得把它当作可复制素材的来源；对外交付时只能声明「参考其运动结构」。",
+    "本演示无音轨，需要声音设计时另外配。",
+    "工作台里是 iframe 直连，不是原生 React 渲染；参数通过 postMessage 透传，暂停/重播依赖演示自身的 API。"
+  ],
+  "variantsDir": "data/variants/motion.popup-book",
+  "recommendedUse": "适合知识讲解片头、方法论/清单类内容、需要手工质感压住 AI 感的品牌短片。一条约束的信息量上限是「一个标签 + 一格画面 + 一句字幕」，超过五层就必须拆段。",
+  "knownIssues": [
+    "参数面板只覆盖五维手作参数与字幕开关；换文案、换五条约束的名字要改 07-Demos/popup-book-stop-motion/paper-art.js 与 scene.js 的 CUES_TEXT。",
+    "iframe 内的 Three.js 场景在低端机器上约占 30% GPU，同时打开多张卡片预览会掉帧；卡片离开视口即卸载已沿用工作台既有机制。",
+    "构建产物需要 server/demoRoutes.ts 的 closeBundle 把演示目录拷进 dist，否则 `vite preview` 里 iframe 会 404。",
+    "灰纸在暖光下偏奶油色，靠材质冷色 tint 抵消，未完全解决。"
+  ]
+}

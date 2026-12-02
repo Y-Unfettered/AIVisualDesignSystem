@@ -5,6 +5,7 @@ import type { EffectDef, EffectProps } from "../../../../08-Third-Party/OverlayS
 import "../../../../08-Third-Party/OverlayStudioFree/effects/hud/hud.css";
 import "../../../../08-Third-Party/OverlayStudioFree/effects/hud/narrative/index.css";
 import { CardWallDrift } from "../assets/card-wall-drift/CardWallDrift";
+import { PopupBookStage } from "../assets/popup-book-stop-motion/PopupBookStage";
 
 const lookup = new Map<string, EffectDef<Record<string, unknown>>>();
 
@@ -69,6 +70,33 @@ export const INTERNAL_EFFECTS: EffectDef<Record<string, unknown>>[] = [
     Component: CardWallDrift as unknown as ComponentType<EffectProps<Record<string, unknown>>>,
     tags: ["3D 浮屏"],
   },
+  {
+    id: "popup-book",
+    name: "PopupBook",
+    description: "木桌上一本立体书，被五根拉条逐层拉起来；12fps 一拍二 + 手抖 + 灯闪，最后满桌废稿里只有它站着。",
+    defaults: {
+      fps: 12,
+      jitter: 1,
+      boil: 1,
+      matter: 1,
+      flicker: 1,
+      captions: true,
+    },
+    controls: [
+      { key: "fps", label: "拍摄帧率", type: "select", options: [
+        { label: "8 fps · 强定格", value: "8" },
+        { label: "12 fps · 一拍二（默认）", value: "12" },
+        { label: "24 fps · 顺滑", value: "24" },
+      ] },
+      { key: "jitter", label: "手抖幅度", type: "range", min: 0, max: 2, step: 0.1 },
+      { key: "boil", label: "画面沸腾", type: "range", min: 0, max: 2, step: 0.1 },
+      { key: "matter", label: "纸张物性", type: "range", min: 0, max: 2, step: 0.1 },
+      { key: "flicker", label: "灯闪强度", type: "range", min: 0, max: 2, step: 0.1 },
+      { key: "captions", label: "显示字幕", type: "toggle" },
+    ],
+    Component: PopupBookStage as unknown as ComponentType<EffectProps<Record<string, unknown>>>,
+    tags: ["逐条落位", "堆叠累积"],
+  },
 ];
 
 for (const effect of INTERNAL_EFFECTS) {
@@ -86,3 +114,4 @@ export const MOTION_GROUPS = EFFECT_GROUPS.map((group) => ({
   title: group.title,
   ids: group.effects.map((effect) => effect.id),
 }));
+

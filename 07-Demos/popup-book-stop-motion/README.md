@@ -21,6 +21,15 @@ URL 参数：
 | `?jitter=1.6&boil=0.9` | 五维手作参数单点覆盖 |
 | `?captions=0` | 关闭字幕，只看画面 |
 | `?capture=1&capfps=12` | 逐帧采集模式，配合 `scripts/capture-server.mjs` |
+| `?embed=1` | 嵌进资产工作台：隐藏自带参数面板，等待父窗口 `postMessage` |
+
+## 被资产工作台引用
+
+资产工作台（`07-Demos/asset-workbench/`）里这张卡不是 React 版，而是 iframe 直连本目录的 `index.html?embed=1`，实现只有这一份。宿主侧的约定：
+
+- 演示初始化完成后 `postMessage({type:"popup-book-ready"})` 通知父窗口。
+- 父窗口下发 `{type:"params", params:{fps,jitter,boil,matter,flicker,captions}}` 调 `__popupBook.setVars()`；`{type:"play"}` / `{type:"pause"}` / `{type:"replay"}` 控制播放。
+- 路由由 `asset-workbench/server/demoRoutes.ts` 提供，dev 下 `/demos/**` 与 `/08-Assets/**` 直连仓库目录，构建时把本目录拷进 `dist/demos/`。
 
 ## 文件
 

@@ -21,6 +21,14 @@ interface Props {
 
 export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageMeta, onLicenseSave }: Props) {
   const params = { ...defaultParams(asset), reduceMotion: "on" };
+  // 项目自有资产的 manifest 落在 data/manifests/internal/，按 id 拼路径会指错位置
+  const legacyId = (asset as AssetManifest & { legacyId?: string }).legacyId;
+  const manifestPath =
+    asset.type === "image"
+      ? "data/library/images.json"
+      : legacyId
+        ? `data/manifests/internal/${legacyId}.json`
+        : `data/manifests/${asset.type}/${asset.id.replace(`${asset.type}.`, "")}.json`;
   const license = asset.license;
   const [licenseOpen, setLicenseOpen] = useState(false);
   const [form, setForm] = useState({
@@ -204,9 +212,7 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
               ) : null}
               <dt>manifest</dt>
               <dd>
-                <code>
-                  {asset.type === "image" ? "data/library/images.json" : `data/manifests/${asset.type}/${asset.id.replace(`${asset.type}.`, "")}.json`}
-                </code>
+                <code>{manifestPath}</code>
               </dd>
             </dl>
           </section>

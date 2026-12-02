@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.1.0",
-  "generatedAt": "2026-12-02T11:54:15.328Z",
+  "generatedAt": "2026-12-02T13:34:03.781Z",
   "description": "资产总索引：动效与组件由脚本生成；图片素材索引在 data/library/images.json",
   "assets": [
     {
@@ -345,9 +345,26 @@
         "横向漂移",
         "透视",
         "卡片墙",
-        "视差"
+        "视差",
+        "可换文案"
       ],
       "manifest": "data/manifests/internal/card-wall-drift.json"
+    },
+    {
+      "id": "motion.popup-book",
+      "type": "motion",
+      "name": "PopupBook",
+      "group": "手工质感",
+      "status": "internal",
+      "tags": [
+        "纸艺定格",
+        "立体书",
+        "定格动画",
+        "手工质感",
+        "知识讲解",
+        "五维参数"
+      ],
+      "manifest": "data/manifests/internal/popup-book.json"
     }
   ],
   "imageLibrary": "data/library/images.json",

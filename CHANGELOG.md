@@ -59,4 +59,13 @@
 - 修正五根拉条的物理位置：原先把拉条摆在页面上、开书瞬间沉进书里，改为夹在底板（0.05）与页片（0.062）之间的 0.057 层，只露出书口外那一小截；标签卡改为立在书内，与彩色尾巴不再互相遮挡。
 - 补规则：`00-Core-Rules/VISUAL-QA.md` 新增「文字按包围盒逐块测量、最小行距 ≥ 0.35 倍字号」硬性检查；纸艺定格风格补排版硬规则（字幕居中不旋转、贴图内文字最多两层、按最终投影尺寸验收字高）。
 - 立体书机位微调（书展开段相机后撤到 12.3–12.6），避免书页占满画面；成片按新画面重新渲染。
+## 后续更新 — 2026-12-02（立体书接入资产工作台）
+- 立体书定格动效进工作台：动效库「手工质感」组新增 `motion.popup-book`，可按「立体书」检索、卡片内实时预览、开发画廊调五维手作参数与字幕开关、保存变体；参数表 6 项，时间线 9 步。
+- 实现方式为 iframe 宿主而不是 React 重写：`src/assets/popup-book-stop-motion/PopupBookStage.tsx` 直连 `07-Demos/popup-book-stop-motion/index.html?embed=1`，参数与播放状态通过 `postMessage` 下发；演示侧新增 `?embed=1` 嵌入模式与 `popup-book-ready` 握手，实现仍只有一份。
+- 新增 `server/demoRoutes.ts`：dev 下 `/demos/**`、`/08-Assets/**` 直连仓库目录，构建时把演示目录与 `08-Assets/libraries` 拷进 `dist`，`vite preview` 里 iframe 不再 404。
+- `MotionStage` 把 `playing` 一并传给自有动效实现（第三方卡忽略该 prop）；`INTERNAL_EFFECTS` 新增 `popup-book` 条目。
+- 修复：manifest 里 `select` 选项 `value` 写成数字，导致 `coerceParam` 校验不通过、改帧率后参数回弹到 12fps；改为字符串后 `12 → 24` 实测生效。
+- 修复：详情抽屉里「manifest」路径按 `data/manifests/<type>/<id>.json` 硬拼，项目自有资产实际在 `data/manifests/internal/`，现按 `legacyId` 指向真实文件。
+- 实测：dev 与 `vite preview` 均通过——搜索「立体书」命中唯一卡片、iframe 内 API 存活（38.2s、播放中、零错误）、`fps 12→24` 与字幕开关真实改变画面、变体写入 `data/variants/motion.popup-book/`、详情抽屉 6 项参数与时间线完整。
+
 
