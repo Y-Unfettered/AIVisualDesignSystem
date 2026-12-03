@@ -20,7 +20,10 @@
       "react": ["./node_modules/@types/react/index.d.ts"],
       "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime.d.ts"],
       "react-dom": ["./node_modules/@types/react-dom/index.d.ts"],
-      "react-dom/client": ["./node_modules/@types/react-dom/client.d.ts"]
+      "react-dom/client": ["./node_modules/@types/react-dom/client.d.ts"],
+      "@/lib/utils": ["./src/assets/ui-motion/shims/utils.ts"],
+      "@/lib/use-reduced-motion": ["./src/assets/ui-motion/shims/use-reduced-motion.ts"],
+      "@/lib/ui-motion-icons": ["./src/assets/ui-motion/shims/icons.tsx"]
     },
     "types": ["vite/client", "node"]
   },

@@ -1,6 +1,7 @@
 // AI署名: 豆包 | 2026-12-02 | 场景组合：保存组件变体与动效参数覆盖，按保存值静态预览
+// AI署名: WorkBuddy | 2026-12-02 | 场景卡按组件注册表渲染，支持 Finder 组件
 import React, { useEffect, useMemo, useState } from "react";
-import { AiChatDialog } from "../assets/ai-chat-dialog/AiChatDialog";
+import { resolveComponent } from "../lib/componentRegistry";
 import { MotionStage } from "./MotionStage";
 import { Inspector } from "./Inspector";
 import { applyOverrides, coerceParam, defaultParams, paramMap } from "../lib/params";
@@ -268,7 +269,10 @@ export function Scenes({ assets, scenes, onScenesChange, onToast }: Props) {
                 <div className="aw-scene-body">
                   {component ? (
                     <div className="aw-scene-dialog">
-                      <AiChatDialog params={{ ...componentParams, reduceMotion: "on" }} />
+                      {(() => {
+                        const { Component } = resolveComponent(component);
+                        return <Component params={{ ...componentParams, reduceMotion: "on" }} />;
+                      })()}
                     </div>
                   ) : (
                     <div className="aw-scene-empty-slot">未选择组件</div>

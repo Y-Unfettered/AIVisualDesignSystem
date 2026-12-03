@@ -1,6 +1,8 @@
 # 面向 Agent 的使用说明
 
 > AI署名: 豆包 | 2026-12-02 | 说明工作台 manifest、变体、素材与场景的 AI 读取方式
+> AI署名: WorkBuddy | 2026-12-02 | 补记 demo 演示资产类型与 Finder 演示索引
+> AI署名: WorkBuddy | 2026-12-02 | Finder 升级为组件，更新 manifest 索引与注册表约束
 
 本文件是给下游 Agent 的契约说明：如何找到资产、读懂参数、生成可恢复的变体、登记素材，以及哪些事不能做。人读的启动与限制见 [README.md](README.md)。
 
@@ -11,6 +13,8 @@
 | `data/assets.json` | 资产总索引 | 先读这里拿 `id / type / manifest 路径 / 名称 / 标签 / 许可` |
 | `data/manifests/motion/<id>.json` | 25 张第三方动效 | 参数来自第三方 `controls`，实现指向 `08-Third-Party/OverlayStudioFree/effects/` |
 | `data/manifests/component/ai-chat-dialog.json` | AI 对话框组件 | 40 个参数、6 个状态、7 步时间线 |
+| `data/manifests/component/finder.json` | Finder 文件窗口组件 | `component` 类型、Draft 状态、43 项参数、四步时间线 |
+| `data/manifests/internal/<slug>.json` | 28 条 UI 动效（第三批） | 口令见 `03-Motion-Design/ui-motion/README.md`，实现指向 `src/assets/ui-motion/` |
 | `data/library/images.json` | 本地图文素材索引 | `relPath` 指向 `08-Assets/personal/` 下的真实文件 |
 | `data/variants/<assetId>/*.json` | 命名变体 | 只存与默认值不同的字段 |
 | `data/asset-overrides.json` | 人工许可覆盖 | 覆盖 manifest 的 `license / restrictions` 展示，不改第三方 LICENSE |
@@ -78,7 +82,23 @@
 - 组件或动效可以留空，场景卡会显示「未选择组件 / 未选择动效」占位；不要为了预览强行补默认资产。
 - 变体被删除时场景回退默认参数并提示；动效参数键失效时只回退该字段，不要删除整条场景。
 
-## 七、不能做的事
+## 七、UI 动效库（点名叫用）
+
+这一批是 28 条网页界面动效，来自 Aceternity / ReactBits / CYBR//UI，统一走“口令 → ID → 参数 schema”的调用方式，不要凭视觉描述重写实现。
+
+1. 读 `03-Motion-Design/ui-motion/README.md` 的口令表，用用户的中文叫法命中 `id`（如“聚光卡片” → `ui-spotlight-card`）。
+2. 读 `data/manifests/internal/<去掉 ui- 前缀的 slug>.json` 拿 `parameters.params`：只传与默认值不同的 key，类型与范围必须符合。
+3. 需要看实现时读 `src/assets/ui-motion/{text,background,cards,lists}.tsx`，第三方源码在 `08-Third-Party/UI-Motion/`（本地隔离、不进公开仓库、禁止再分发）。
+4. 每条文档 `03-Motion-Design/ui-motion/<id>.md` 已写明“什么时候用 / 什么时候别用 / 实现要点 / 无障碍”，落地前先按这三项判断场景是否合适。
+5. 舞台约定：动效默认落在深色舞台（`.uim-stage.dark`），第三方 `dark:` 变体跟随舞台容器而不是系统主题；浅色页面接入时需自行补浅色配色。
+
+不能做：
+
+- 不把 `08-Third-Party/UI-Motion/` 的源码复制进公开仓库或对外交付；只能通过 `npm run ui:fetch` 在本地还原。
+- 不改第三方源码来“顺手调效果”；需要改行为时在包装层加参数或在 `meta-extra.json` 里补说明。
+- 不把 `ui-` 前缀当资产 ID 直接写进场景文件，场景里用 `motion.ui-<slug>`。
+
+## 八、不能做的事
 
 - 不修改 `08-Third-Party/OverlayStudioFree/` 的源码、LICENSE、README。
 - 不把第三方卡描述成项目自有资产、不标 Approved、不用于出售或收费交付。
@@ -86,8 +106,10 @@
 - 不直接改 `data/library/images.json` 里的技术字段来“修好”缺失文件。
 - 不把 `.qa/`、`node_modules/`、`dist/` 当资产引用。
 - 不把动效缩略图改回“进入过视口就永久挂载”，也不要在缩略图里创建第二个受控时钟；开发画廊保持唯一受控播放实例。
+- 新增组件必须同时登记 `data/manifests/component/*.json` 与 `src/lib/componentRegistry.ts`；只写 manifest 会在画廊回退到 AI 对话框实现。
+- `component.finder` 状态为 Draft，不得标 Approved；图标使用 Lucide 内联 SVG，保持原始路径。
 
-## 八、自检
+## 九、自检
 
 - 起服务：`npm run dev`。健康检查 `GET /__wb/health` 返回 `ok: true` 才说明本地文件模式可用。
 - 校验 manifest：`npm run manifests` 会按第三方 registry 重生成 25 份，并打印生成数量。

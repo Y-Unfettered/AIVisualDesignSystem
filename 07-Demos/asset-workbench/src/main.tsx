@@ -4,5 +4,6 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "../../../01-Design-Systems/macOS-Style/TOKENS.css";
 import "./style.css";
+import "./ui-motion.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

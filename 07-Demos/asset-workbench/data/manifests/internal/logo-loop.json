@@ -1,0 +1,178 @@
+{
+  "id": "motion.ui-logo-loop",
+  "legacyId": "ui-logo-loop",
+  "name": "无缝跑马灯",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "内容首尾相接循环滚动，两端渐隐；适合客户 logo、关键词带。",
+  "tags": [
+    "UI 动效",
+    "列表",
+    "翻转轮换"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-logo-loop.md",
+    "title": "无缝跑马灯 · Logo Loop",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "items",
+        "label": "条目（一行一个）",
+        "type": "textarea",
+        "default": "Cursor\nVercel\nLinear\nRaycast\nFigma\nNotion",
+        "description": "条目（一行一个）；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "speed",
+        "label": "速度",
+        "type": "range",
+        "default": 90,
+        "description": "每秒移动像素，80–120 比较稳。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 20,
+        "max": 260,
+        "step": 10,
+        "unit": "px/s",
+        "constraints": "取值 20–260 px/s，步长 10"
+      },
+      {
+        "key": "direction",
+        "label": "方向",
+        "type": "select",
+        "default": "left",
+        "description": "方向；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "向左",
+            "value": "left"
+          },
+          {
+            "label": "向右",
+            "value": "right"
+          }
+        ],
+        "constraints": "可选：left / right"
+      },
+      {
+        "key": "gap",
+        "label": "间距",
+        "type": "range",
+        "default": 64,
+        "description": "间距；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 16,
+        "max": 140,
+        "step": 4,
+        "unit": "px",
+        "constraints": "取值 16–140 px，步长 4"
+      },
+      {
+        "key": "height",
+        "label": "条目高度",
+        "type": "range",
+        "default": 30,
+        "description": "条目高度；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 16,
+        "max": 64,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 16–64 px，步长 2"
+      },
+      {
+        "key": "pause",
+        "label": "悬停暂停",
+        "type": "boolean",
+        "default": true,
+        "description": "悬停暂停；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "items": "Cursor\nVercel\nLinear\nRaycast\nFigma\nNotion",
+      "speed": 90,
+      "direction": "left",
+      "gap": 64,
+      "height": 30,
+      "pause": true
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "循环"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "React Bits 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "React Bits · MIT + Commons Clause",
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
+    "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+  },
+  "source": {
+    "project": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-logo-loop",
+  "recommendedUse": "客户 logo、合作伙伴、关键词带。",
+  "knownIssues": []
+}

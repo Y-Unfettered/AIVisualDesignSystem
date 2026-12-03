@@ -1,0 +1,157 @@
+{
+  "id": "motion.ui-infinite-cards",
+  "legacyId": "ui-infinite-cards",
+  "name": "无限卡片",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "一排卡片首尾相接横向循环，悬停暂停；适合口碑、日志、功能条。",
+  "tags": [
+    "UI 动效",
+    "列表",
+    "翻转轮换",
+    "堆叠累积"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-infinite-cards.md",
+    "title": "无限卡片 · Infinite Moving Cards",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "items",
+        "label": "卡片文案（一行一张）",
+        "type": "textarea",
+        "default": "把重复的沟通变成一次点名\n用现成的动效，不再重新写一遍\n参数写在契约里，AI 不用猜\n每一条都能回放到同一帧",
+        "description": "卡片文案（一行一张）；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "direction",
+        "label": "方向",
+        "type": "select",
+        "default": "left",
+        "description": "方向；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "向左",
+            "value": "left"
+          },
+          {
+            "label": "向右",
+            "value": "right"
+          }
+        ],
+        "constraints": "可选：left / right"
+      },
+      {
+        "key": "speed",
+        "label": "速度档位",
+        "type": "select",
+        "default": "slow",
+        "description": "慢/正常/快三档，评价类内容建议慢。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "慢",
+            "value": "slow"
+          },
+          {
+            "label": "正常",
+            "value": "normal"
+          },
+          {
+            "label": "快",
+            "value": "fast"
+          }
+        ],
+        "constraints": "可选：slow / normal / fast"
+      },
+      {
+        "key": "pause",
+        "label": "悬停暂停",
+        "type": "boolean",
+        "default": true,
+        "description": "悬停暂停；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "items": "把重复的沟通变成一次点名\n用现成的动效，不再重新写一遍\n参数写在契约里，AI 不用猜\n每一条都能回放到同一帧",
+      "direction": "left",
+      "speed": "slow",
+      "pause": true
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "循环"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "Aceternity UI 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "Aceternity UI · Aceternity License",
+    "url": "https://ui.aceternity.com/licence",
+    "note": "允许用于自用与客户项目，禁止再分发源文件、禁止做成模板在市场售卖。"
+  },
+  "source": {
+    "project": "Aceternity UI",
+    "url": "https://ui.aceternity.com/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-infinite-cards",
+  "recommendedUse": "用户评价、更新日志、功能条；4–8 张最佳。",
+  "knownIssues": []
+}

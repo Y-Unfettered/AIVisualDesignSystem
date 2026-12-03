@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.1.0",
-  "generatedAt": "2026-12-02T13:34:03.781Z",
+  "generatedAt": "2026-12-03T15:01:42.158Z",
   "description": "资产总索引：动效与组件由脚本生成；图片素材索引在 data/library/images.json",
   "assets": [
     {
@@ -335,6 +335,76 @@
       "manifest": "data/manifests/component/ai-chat-dialog.json"
     },
     {
+      "id": "motion.ui-animated-list",
+      "type": "motion",
+      "name": "列表逐条进入",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "列表",
+        "逐条落位",
+        "堆叠累积"
+      ],
+      "manifest": "data/manifests/internal/animated-list.json"
+    },
+    {
+      "id": "motion.ui-aurora",
+      "type": "motion",
+      "name": "极光背景",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "背景",
+        "玻璃虚化",
+        "扫过点亮"
+      ],
+      "manifest": "data/manifests/internal/aurora.json"
+    },
+    {
+      "id": "motion.ui-beams",
+      "type": "motion",
+      "name": "光束",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "背景",
+        "生长描画",
+        "扫过点亮"
+      ],
+      "manifest": "data/manifests/internal/beams.json"
+    },
+    {
+      "id": "motion.ui-blur-text",
+      "type": "motion",
+      "name": "模糊聚焦",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "玻璃虚化",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/internal/blur-text.json"
+    },
+    {
+      "id": "motion.ui-card-hover-group",
+      "type": "motion",
+      "name": "悬停卡片组",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "扫过点亮",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/internal/card-hover-group.json"
+    },
+    {
       "id": "motion.card-wall-drift",
       "type": "motion",
       "name": "CardWallDrift",
@@ -351,6 +421,198 @@
       "manifest": "data/manifests/internal/card-wall-drift.json"
     },
     {
+      "id": "motion.ui-data-rain",
+      "type": "motion",
+      "name": "数据雨",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "背景",
+        "生长描画",
+        "对撞并置"
+      ],
+      "manifest": "data/manifests/internal/data-rain.json"
+    },
+    {
+      "id": "motion.ui-decrypted-text",
+      "type": "motion",
+      "name": "解码文字",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "扫过点亮",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/internal/decrypted-text.json"
+    },
+    {
+      "id": "motion.ui-dock",
+      "type": "motion",
+      "name": "Dock 放大",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "列表",
+        "聚散飞行",
+        "3D 浮屏"
+      ],
+      "manifest": "data/manifests/internal/dock.json"
+    },
+    {
+      "id": "motion.ui-dot-grid",
+      "type": "motion",
+      "name": "呼吸点阵",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "背景",
+        "聚散飞行",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/internal/dot-grid.json"
+    },
+    {
+      "id": "motion.ui-flip-words",
+      "type": "motion",
+      "name": "词翻转",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "翻转轮换"
+      ],
+      "manifest": "data/manifests/internal/flip-words.json"
+    },
+    {
+      "id": "motion.ui-glare-hover",
+      "type": "motion",
+      "name": "光泽掠过",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "扫过点亮",
+        "玻璃虚化"
+      ],
+      "manifest": "data/manifests/internal/glare-hover.json"
+    },
+    {
+      "id": "motion.ui-glitch-heading",
+      "type": "motion",
+      "name": "故障标题",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "对撞并置",
+        "扫过点亮"
+      ],
+      "manifest": "data/manifests/internal/glitch-heading.json"
+    },
+    {
+      "id": "motion.ui-hard-offset-button",
+      "type": "motion",
+      "name": "硬偏移按钮",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "对撞并置"
+      ],
+      "manifest": "data/manifests/internal/hard-offset-button.json"
+    },
+    {
+      "id": "motion.ui-infinite-cards",
+      "type": "motion",
+      "name": "无限卡片",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "列表",
+        "翻转轮换",
+        "堆叠累积"
+      ],
+      "manifest": "data/manifests/internal/infinite-cards.json"
+    },
+    {
+      "id": "motion.ui-keyboard",
+      "type": "motion",
+      "name": "机械键盘",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "交互",
+        "对撞并置"
+      ],
+      "manifest": "data/manifests/internal/keyboard.json"
+    },
+    {
+      "id": "motion.ui-logo-loop",
+      "type": "motion",
+      "name": "无缝跑马灯",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "列表",
+        "翻转轮换"
+      ],
+      "manifest": "data/manifests/internal/logo-loop.json"
+    },
+    {
+      "id": "motion.ui-magnet",
+      "type": "motion",
+      "name": "磁吸按钮",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "聚散飞行",
+        "3D 浮屏"
+      ],
+      "manifest": "data/manifests/internal/magnet.json"
+    },
+    {
+      "id": "motion.ui-meteors",
+      "type": "motion",
+      "name": "流星",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "背景",
+        "聚散飞行",
+        "扫过点亮"
+      ],
+      "manifest": "data/manifests/internal/meteors.json"
+    },
+    {
+      "id": "motion.ui-moving-border",
+      "type": "motion",
+      "name": "流光描边",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "扫过点亮",
+        "生长描画"
+      ],
+      "manifest": "data/manifests/internal/moving-border.json"
+    },
+    {
       "id": "motion.popup-book",
       "type": "motion",
       "name": "PopupBook",
@@ -365,6 +627,174 @@
         "五维参数"
       ],
       "manifest": "data/manifests/internal/popup-book.json"
+    },
+    {
+      "id": "motion.ui-rotating-text",
+      "type": "motion",
+      "name": "词轮换",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "翻转轮换",
+        "扫过点亮"
+      ],
+      "manifest": "data/manifests/internal/rotating-text.json"
+    },
+    {
+      "id": "motion.ui-shiny-text",
+      "type": "motion",
+      "name": "流光文字",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "扫过点亮",
+        "玻璃虚化"
+      ],
+      "manifest": "data/manifests/internal/shiny-text.json"
+    },
+    {
+      "id": "motion.ui-split-text",
+      "type": "motion",
+      "name": "逐字上浮",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "逐条落位",
+        "取景重构"
+      ],
+      "manifest": "data/manifests/internal/split-text.json"
+    },
+    {
+      "id": "motion.ui-spotlight-card",
+      "type": "motion",
+      "name": "聚光卡片",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "扫过点亮",
+        "玻璃虚化"
+      ],
+      "manifest": "data/manifests/internal/spotlight-card.json"
+    },
+    {
+      "id": "motion.ui-spotlight",
+      "type": "motion",
+      "name": "顶部聚光",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "背景",
+        "扫过点亮",
+        "玻璃虚化"
+      ],
+      "manifest": "data/manifests/internal/spotlight.json"
+    },
+    {
+      "id": "motion.ui-star-border",
+      "type": "motion",
+      "name": "星轨描边",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "扫过点亮",
+        "生长描画"
+      ],
+      "manifest": "data/manifests/internal/star-border.json"
+    },
+    {
+      "id": "motion.ui-text-generate",
+      "type": "motion",
+      "name": "逐词淡入",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "逐条落位",
+        "玻璃虚化"
+      ],
+      "manifest": "data/manifests/internal/text-generate.json"
+    },
+    {
+      "id": "motion.ui-ticker-marquee",
+      "type": "motion",
+      "name": "滚动条",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "列表",
+        "翻转轮换"
+      ],
+      "manifest": "data/manifests/internal/ticker-marquee.json"
+    },
+    {
+      "id": "motion.ui-tilt-card",
+      "type": "motion",
+      "name": "3D 倾斜卡片",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "3D 浮屏",
+        "取景重构"
+      ],
+      "manifest": "data/manifests/internal/tilt-card.json"
+    },
+    {
+      "id": "motion.ui-typewriter-terminal",
+      "type": "motion",
+      "name": "终端打字",
+      "group": "UI 动效",
+      "status": "third-party",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "生长描画",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/internal/typewriter-terminal.json"
+    },
+    {
+      "id": "motion.ui-keyboard",
+      "type": "motion",
+      "name": "机械键盘",
+      "group": "UI 动效",
+      "status": "internal",
+      "tags": [
+        "UI 动效",
+        "交互",
+        "按键反馈",
+        "机械键盘"
+      ],
+      "manifest": "data/manifests/internal/ui-keyboard.json"
+    },
+    {
+      "id": "motion.ui-shiny-text",
+      "type": "motion",
+      "name": "流光文字",
+      "group": "UI 动效",
+      "status": "internal",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "扫过点亮",
+        "玻璃虚化",
+        "流光"
+      ],
+      "manifest": "data/manifests/internal/ui-shiny-text.json"
     }
   ],
   "imageLibrary": "data/library/images.json",

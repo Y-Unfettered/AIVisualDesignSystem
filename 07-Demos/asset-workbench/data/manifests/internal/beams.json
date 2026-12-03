@@ -1,0 +1,135 @@
+{
+  "id": "motion.ui-beams",
+  "legacyId": "ui-beams",
+  "name": "光束",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "一组斜向光线依次描画，静态时留下细线纹理；深色首屏的结构感来源。",
+  "tags": [
+    "UI 动效",
+    "背景",
+    "生长描画",
+    "扫过点亮"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-beams.md",
+    "title": "光束 · Background Beams",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "title",
+        "label": "主标题",
+        "type": "text",
+        "default": "结构感来自光的方向",
+        "description": "主标题；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "subtitle",
+        "label": "副标题",
+        "type": "text",
+        "default": "光束用同一角度重复，才有秩序；不要混多个方向。",
+        "description": "副标题；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "titleColor",
+        "label": "标题色",
+        "type": "color",
+        "default": "#ffffff",
+        "description": "标题色；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "opacity",
+        "label": "线条强度",
+        "type": "range",
+        "default": 1,
+        "description": "线条整体强度，0.5 左右更克制。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0.2,
+        "max": 1,
+        "step": 0.05,
+        "constraints": "取值 0.2–1，步长 0.05"
+      }
+    ],
+    "defaults": {
+      "title": "结构感来自光的方向",
+      "subtitle": "光束用同一角度重复，才有秩序；不要混多个方向。",
+      "titleColor": "#ffffff",
+      "opacity": 1
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "进场逐条描画一次"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "Aceternity UI 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "Aceternity UI · Aceternity License",
+    "url": "https://ui.aceternity.com/licence",
+    "note": "允许用于自用与客户项目，禁止再分发源文件、禁止做成模板在市场售卖。"
+  },
+  "source": {
+    "project": "Aceternity UI",
+    "url": "https://ui.aceternity.com/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-beams",
+  "recommendedUse": "深色技术型首屏、架构图背景、发布页。",
+  "knownIssues": []
+}

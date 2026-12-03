@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.1.0",
-  "updatedAt": "2026-12-02T10:04:19.912Z",
+  "updatedAt": "2026-12-03T14:16:02.021Z",
   "assets": {
     "motion.step-timeline": {
       "license": {
@@ -361,6 +361,20 @@
       ],
       "reason": "",
       "updatedAt": "2026-12-02T10:04:19.912Z"
+    },
+    "motion.ui-text-generate": {
+      "license": {
+        "status": "verified",
+        "label": "Aceternity UI · Aceternity License",
+        "note": "允许用于自用与客户项目，禁止再分发源文件、禁止做成模板在市场售卖。"
+      },
+      "restrictions": [
+        "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+        "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+        "不得移除组件内的版权与许可声明。"
+      ],
+      "reason": "",
+      "updatedAt": "2026-12-03T14:16:02.021Z"
     }
   }
 }

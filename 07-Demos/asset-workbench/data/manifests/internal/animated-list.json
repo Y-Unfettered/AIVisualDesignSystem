@@ -1,0 +1,151 @@
+{
+  "id": "motion.ui-animated-list",
+  "legacyId": "ui-animated-list",
+  "name": "列表逐条进入",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "条目依次弹入，悬停或方向键切换时高亮当前项，上下有渐隐遮罩。",
+  "tags": [
+    "UI 动效",
+    "列表",
+    "逐条落位",
+    "堆叠累积"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-animated-list.md",
+    "title": "列表逐条进入 · Animated List",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "items",
+        "label": "条目（一行一个）",
+        "type": "textarea",
+        "default": "聚光卡片\n流光文字\n磁吸按钮\n无缝跑马灯",
+        "description": "条目（一行一个）；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "animation",
+        "label": "进场方式",
+        "type": "select",
+        "default": "pop",
+        "description": "进场方式；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "弹出",
+            "value": "pop"
+          },
+          {
+            "label": "滑入",
+            "value": "slide"
+          },
+          {
+            "label": "淡入",
+            "value": "fade"
+          }
+        ],
+        "constraints": "可选：pop / slide / fade"
+      },
+      {
+        "key": "stagger",
+        "label": "条目间隔",
+        "type": "range",
+        "default": 70,
+        "description": "条目之间的间隔，60–80ms 比较轻快。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 20,
+        "max": 200,
+        "step": 10,
+        "unit": "ms",
+        "constraints": "取值 20–200 ms，步长 10"
+      },
+      {
+        "key": "selectOnHover",
+        "label": "悬停即选中",
+        "type": "boolean",
+        "default": true,
+        "description": "悬停即选中；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "items": "聚光卡片\n流光文字\n磁吸按钮\n无缝跑马灯",
+      "animation": "pop",
+      "stagger": 70,
+      "selectOnHover": true
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "进场 + 悬停 / 方向键"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "React Bits 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "React Bits · MIT + Commons Clause",
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
+    "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+  },
+  "source": {
+    "project": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-animated-list",
+  "recommendedUse": "通知中心、功能清单、步骤列表。",
+  "knownIssues": []
+}

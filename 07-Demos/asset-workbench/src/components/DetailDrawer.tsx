@@ -1,8 +1,9 @@
 // AI署名: 豆包 | 2026-12-02 | 资产详情抽屉：完整预览、参数清单、来源与许可
+// AI署名: WorkBuddy | 2026-12-02 | 预览按组件注册表渲染；移除临时 demo 分支
 import React, { useState } from "react";
-import { AiChatDialog } from "../assets/ai-chat-dialog/AiChatDialog";
 import { MotionStage } from "./MotionStage";
 import { defaultParams } from "../lib/params";
+import { resolveComponent } from "../lib/componentRegistry";
 import { assetFileUrl } from "../lib/store";
 import { ASSET_TYPE_LABEL } from "../lib/assets";
 import { LICENSE_LABEL, STATUS_LABEL, type AssetManifest, type LicenseInfo, type Variant } from "../lib/types";
@@ -81,7 +82,10 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
         <div className="aw-drawer-preview">
           {asset.type === "component" ? (
             <div className="aw-detail-dialog-scale">
-              <AiChatDialog params={params} />
+              {(() => {
+                const { Component } = resolveComponent(asset);
+                return <Component params={params} />;
+              })()}
             </div>
           ) : asset.type === "motion" ? (
             <div className="aw-detail-motion">

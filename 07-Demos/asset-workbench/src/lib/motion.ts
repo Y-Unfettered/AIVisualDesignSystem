@@ -6,6 +6,7 @@ import "../../../../08-Third-Party/OverlayStudioFree/effects/hud/hud.css";
 import "../../../../08-Third-Party/OverlayStudioFree/effects/hud/narrative/index.css";
 import { CardWallDrift } from "../assets/card-wall-drift/CardWallDrift";
 import { PopupBookStage } from "../assets/popup-book-stop-motion/PopupBookStage";
+import { UI_MOTION_EFFECTS } from "../assets/ui-motion/effects";
 
 const lookup = new Map<string, EffectDef<Record<string, unknown>>>();
 
@@ -97,6 +98,7 @@ export const INTERNAL_EFFECTS: EffectDef<Record<string, unknown>>[] = [
     Component: PopupBookStage as unknown as ComponentType<EffectProps<Record<string, unknown>>>,
     tags: ["逐条落位", "堆叠累积"],
   },
+  ...UI_MOTION_EFFECTS,
 ];
 
 for (const effect of INTERNAL_EFFECTS) {

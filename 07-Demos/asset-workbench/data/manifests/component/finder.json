@@ -1,0 +1,530 @@
+{
+  "id": "component.finder",
+  "name": "Finder 文件窗口",
+  "type": "component",
+  "group": "文件与浏览",
+  "description": "macOS Finder 启发式文件管理窗口：侧栏导航、工具栏、文件卡片与列表选中态。布局、文案、配色、显示开关与四步浏览时间线均由参数驱动，可在开发画廊调参、保存变体并接入场景。",
+  "tags": ["Finder", "文件管理", "侧栏导航", "列表选中", "组件样例", "Draft"],
+  "status": "draft",
+  "preview": { "kind": "component", "aspect": "16 / 10" },
+  "implementation": {
+    "kind": "react",
+    "path": "07-Demos/asset-workbench/src/assets/finder/Finder.tsx",
+    "entry": "Finder"
+  },
+  "documentation": { "path": "07-Demos/finder/README.md", "title": "Finder 示例说明" },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "width",
+        "label": "窗口宽度",
+        "type": "number",
+        "default": 1100,
+        "unit": "px",
+        "group": "布局",
+        "min": 520,
+        "max": 1600,
+        "step": 10,
+        "editable": true,
+        "description": "窗口整体宽度；窄屏预览建议 520–800 px。",
+        "constraints": "520–1600 px"
+      },
+      {
+        "key": "height",
+        "label": "窗口高度",
+        "type": "number",
+        "default": 690,
+        "unit": "px",
+        "group": "布局",
+        "min": 360,
+        "max": 1000,
+        "step": 10,
+        "editable": true,
+        "description": "窗口整体高度，包含工具栏与内容区。",
+        "constraints": "360–1000 px"
+      },
+      {
+        "key": "sidebarWidth",
+        "label": "侧栏宽度",
+        "type": "number",
+        "default": 220,
+        "unit": "px",
+        "group": "布局",
+        "min": 64,
+        "max": 360,
+        "step": 4,
+        "editable": true,
+        "description": "左侧导航栏宽度；小于 96 px 时自动隐藏文字标签。",
+        "constraints": "64–360 px"
+      },
+      {
+        "key": "toolbarHeight",
+        "label": "工具栏高度",
+        "type": "number",
+        "default": 62,
+        "unit": "px",
+        "group": "布局",
+        "min": 40,
+        "max": 110,
+        "step": 2,
+        "editable": true,
+        "description": "顶部工具栏高度，同时决定左右内边距基准。"
+      },
+      {
+        "key": "contentPadding",
+        "label": "内容区留白",
+        "type": "number",
+        "default": 24,
+        "unit": "px",
+        "group": "布局",
+        "min": 8,
+        "max": 56,
+        "step": 2,
+        "editable": true,
+        "description": "文件卡片与列表区域的内边距。"
+      },
+      {
+        "key": "radius",
+        "label": "窗口圆角",
+        "type": "number",
+        "default": 12,
+        "unit": "px",
+        "group": "布局",
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "editable": true,
+        "description": "窗口外圆角。"
+      },
+      {
+        "key": "cardColumns",
+        "label": "卡片列数",
+        "type": "range",
+        "default": 4,
+        "group": "布局",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "editable": true,
+        "description": "文件卡片网格列数；窄于 560 px 时强制两列。"
+      },
+      {
+        "key": "offsetX",
+        "label": "画布位移 X",
+        "type": "number",
+        "default": 0,
+        "unit": "px",
+        "group": "布局",
+        "min": -500,
+        "max": 500,
+        "step": 1,
+        "editable": true,
+        "description": "窗口相对画布中心的水平位移；可直接在画廊画布上拖动。"
+      },
+      {
+        "key": "offsetY",
+        "label": "画布位移 Y",
+        "type": "number",
+        "default": 0,
+        "unit": "px",
+        "group": "布局",
+        "min": -500,
+        "max": 500,
+        "step": 1,
+        "editable": true,
+        "description": "窗口相对画布中心的垂直位移；可直接在画廊画布上拖动。"
+      },
+      {
+        "key": "windowTitle",
+        "label": "工具栏标题",
+        "type": "text",
+        "default": "桌面",
+        "group": "内容",
+        "editable": true,
+        "description": "工具栏面包屑文字。"
+      },
+      {
+        "key": "sectionTitle",
+        "label": "内容区标题",
+        "type": "text",
+        "default": "桌面",
+        "group": "内容",
+        "editable": true,
+        "description": "文件卡片上方的大标题。"
+      },
+      {
+        "key": "favoritesLabel",
+        "label": "收藏分组标题",
+        "type": "text",
+        "default": "个人收藏",
+        "group": "内容",
+        "editable": true,
+        "description": "侧栏第一组的分组标题。"
+      },
+      {
+        "key": "locationsLabel",
+        "label": "位置分组标题",
+        "type": "text",
+        "default": "位置",
+        "group": "内容",
+        "editable": true,
+        "description": "侧栏第二组的分组标题。"
+      },
+      {
+        "key": "navItems",
+        "label": "侧栏导航项",
+        "type": "textarea",
+        "default": "最近使用|clock\n应用程序|grid\n桌面|folder\n文稿|file-text\n云盘|cloud",
+        "group": "内容",
+        "editable": true,
+        "required": true,
+        "description": "每行一项，格式为「标签|图标」。图标可选 clock、grid、folder、file-text、cloud、image。",
+        "constraints": "每行使用 | 分隔，未知图标回退为 file-text"
+      },
+      {
+        "key": "navDividerIndex",
+        "label": "位置分组起始索引",
+        "type": "range",
+        "default": 4,
+        "group": "内容",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "editable": true,
+        "description": "从第几项开始显示「位置」分组标题；0 表示不显示收藏分组之间的区分。"
+      },
+      {
+        "key": "activeNavIndex",
+        "label": "当前导航索引",
+        "type": "range",
+        "default": 2,
+        "group": "内容",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "editable": true,
+        "description": "侧栏中高亮的导航项序号，从 0 开始；超出项数时收敛到最后一项。"
+      },
+      {
+        "key": "cards",
+        "label": "文件卡片",
+        "type": "textarea",
+        "default": "设计资料|12 个项目|folder\n灵感收集|8 个项目|folder\n参考图.png|2.4 MB|image\n项目计划|今天 14:20|file-text",
+        "group": "内容",
+        "editable": true,
+        "required": true,
+        "description": "每行一张卡片，格式为「名称|说明|图标」。",
+        "constraints": "每行使用 | 分隔，图标可选 folder、image、file-text"
+      },
+      {
+        "key": "tableRows",
+        "label": "文件列表行",
+        "type": "textarea",
+        "default": "产品界面|今天 15:42|—|已同步|folder\n视觉规范.md|昨天 18:10|24 KB||file-text\n封面草图.jpg|11月28日|1.8 MB||image",
+        "group": "内容",
+        "editable": true,
+        "required": true,
+        "description": "每行一条记录，格式为「名称|修改日期|大小|状态|图标」；状态留空则不显示标签。",
+        "constraints": "每行 5 段，使用 | 分隔"
+      },
+      {
+        "key": "selectedRow",
+        "label": "选中行索引",
+        "type": "range",
+        "default": 0,
+        "group": "内容",
+        "min": -1,
+        "max": 12,
+        "step": 1,
+        "editable": true,
+        "description": "列表中高亮的行序号；-1 表示不选中。"
+      },
+      {
+        "key": "searchPlaceholder",
+        "label": "搜索框占位文字",
+        "type": "text",
+        "default": "搜索",
+        "group": "内容",
+        "editable": true,
+        "description": "工具栏搜索框内的提示文字。"
+      },
+      {
+        "key": "theme",
+        "label": "主题",
+        "type": "select",
+        "default": "light",
+        "group": "样式",
+        "editable": true,
+        "options": [
+          { "label": "浅色", "value": "light" },
+          { "label": "深色", "value": "dark" }
+        ],
+        "description": "切换明暗调色板；已手动改成非默认值的颜色参数会保留。"
+      },
+      {
+        "key": "accentColor",
+        "label": "强调色",
+        "type": "color",
+        "default": "#087cff",
+        "group": "样式",
+        "editable": true,
+        "description": "当前导航项、文件图标与卡片悬停反馈的颜色。"
+      },
+      {
+        "key": "canvasColor",
+        "label": "画布底色",
+        "type": "color",
+        "default": "#f5f5f7",
+        "group": "样式",
+        "editable": true,
+        "description": "搜索框回填色等浅层表面。"
+      },
+      {
+        "key": "surfaceColor",
+        "label": "窗口底色",
+        "type": "color",
+        "default": "#ffffff",
+        "group": "样式",
+        "editable": true,
+        "description": "主内容区背景。"
+      },
+      {
+        "key": "sidebarColor",
+        "label": "侧栏底色",
+        "type": "color",
+        "default": "#e8e8ed",
+        "group": "样式",
+        "editable": true,
+        "description": "左侧导航栏背景。"
+      },
+      {
+        "key": "textColor",
+        "label": "正文颜色",
+        "type": "color",
+        "default": "#202124",
+        "group": "样式",
+        "editable": true,
+        "description": "窗口内主要文字颜色。"
+      },
+      {
+        "key": "mutedColor",
+        "label": "次要文字颜色",
+        "type": "color",
+        "default": "#777982",
+        "group": "样式",
+        "editable": true,
+        "description": "分组标题、文件说明与工具栏按钮颜色。"
+      },
+      {
+        "key": "selectedColor",
+        "label": "选中态底色",
+        "type": "color",
+        "default": "#d9d9df",
+        "group": "样式",
+        "editable": true,
+        "description": "侧栏当前项与列表选中行的背景。"
+      },
+      {
+        "key": "lineColor",
+        "label": "分隔线颜色",
+        "type": "color",
+        "default": "#e8e8ec",
+        "group": "样式",
+        "editable": true,
+        "description": "窗口描边、工具栏与表格分隔线。"
+      },
+      {
+        "key": "fontSize",
+        "label": "基准字号",
+        "type": "number",
+        "default": 14,
+        "unit": "px",
+        "group": "样式",
+        "min": 10,
+        "max": 22,
+        "step": 1,
+        "editable": true,
+        "description": "窗口正文基准字号，标题按倍数放大。"
+      },
+      {
+        "key": "shadow",
+        "label": "窗口投影",
+        "type": "select",
+        "default": "soft",
+        "group": "样式",
+        "editable": true,
+        "options": [
+          { "label": "柔和", "value": "soft" },
+          { "label": "无", "value": "none" }
+        ],
+        "description": "窗口外投影强度，使用中性灰。"
+      },
+      {
+        "key": "showTrafficLights",
+        "label": "显示交通灯",
+        "type": "boolean",
+        "default": true,
+        "group": "样式",
+        "editable": true,
+        "description": "是否在侧栏顶部显示三色圆点。"
+      },
+      {
+        "key": "showSearch",
+        "label": "显示搜索框",
+        "type": "boolean",
+        "default": true,
+        "group": "样式",
+        "editable": true,
+        "description": "是否显示工具栏右侧搜索框。"
+      },
+      {
+        "key": "showFileCards",
+        "label": "显示文件卡片",
+        "type": "boolean",
+        "default": true,
+        "group": "样式",
+        "editable": true,
+        "description": "是否显示文件卡片网格。"
+      },
+      {
+        "key": "showTable",
+        "label": "显示文件列表",
+        "type": "boolean",
+        "default": true,
+        "group": "样式",
+        "editable": true,
+        "description": "是否显示文件列表表格。"
+      },
+      {
+        "key": "showStatusTag",
+        "label": "显示状态标签",
+        "type": "boolean",
+        "default": true,
+        "group": "样式",
+        "editable": true,
+        "description": "是否显示列表状态列中的绿色标签。"
+      },
+      {
+        "key": "enterDuration",
+        "label": "进入时长",
+        "type": "duration",
+        "default": 420,
+        "unit": "ms",
+        "group": "动效",
+        "min": 0,
+        "max": 1600,
+        "step": 10,
+        "editable": true,
+        "description": "窗口淡入并上移到位的时长。"
+      },
+      {
+        "key": "browseDuration",
+        "label": "浏览卡片时长",
+        "type": "duration",
+        "default": 700,
+        "unit": "ms",
+        "group": "动效",
+        "min": 0,
+        "max": 2400,
+        "step": 10,
+        "editable": true,
+        "description": "卡片悬停反馈持续的时长。"
+      },
+      {
+        "key": "selectDuration",
+        "label": "选中文件时长",
+        "type": "duration",
+        "default": 600,
+        "unit": "ms",
+        "group": "动效",
+        "min": 0,
+        "max": 2400,
+        "step": 10,
+        "editable": true,
+        "description": "列表行选中态保持的时长。"
+      },
+      {
+        "key": "holdDuration",
+        "label": "完成后停留",
+        "type": "duration",
+        "default": 1200,
+        "unit": "ms",
+        "group": "动效",
+        "min": 0,
+        "max": 4000,
+        "step": 10,
+        "editable": true,
+        "description": "选中完成后停在终态的时间。"
+      },
+      {
+        "key": "hoverCard",
+        "label": "悬停卡片索引",
+        "type": "range",
+        "default": 0,
+        "group": "动效",
+        "min": -1,
+        "max": 12,
+        "step": 1,
+        "editable": true,
+        "description": "浏览阶段高亮的卡片序号；-1 表示不高亮。"
+      },
+      {
+        "key": "reduceMotion",
+        "label": "减少动态",
+        "type": "select",
+        "default": "auto",
+        "group": "无障碍",
+        "editable": true,
+        "options": [
+          { "label": "跟随系统", "value": "auto" },
+          { "label": "强制减少", "value": "on" },
+          { "label": "不减少", "value": "off" }
+        ],
+        "description": "减少时直接呈现终态并显示提示，不播放时间线。"
+      },
+      {
+        "key": "ariaLabel",
+        "label": "无障碍标签",
+        "type": "text",
+        "default": "Finder 风格文件窗口",
+        "group": "无障碍",
+        "editable": true,
+        "description": "文件窗口整体的 aria-label；装饰性图标不参与朗读。"
+      }
+    ]
+  },
+  "states": [
+    { "key": "enter", "label": "进入", "description": "窗口淡入并上移到位" },
+    { "key": "browse", "label": "浏览", "description": "文件卡片出现悬停反馈" },
+    { "key": "select", "label": "选中", "description": "列表目标行显示选中态" },
+    { "key": "done", "label": "完成", "description": "停在最终组合状态" }
+  ],
+  "timeline": {
+    "kind": "state-machine",
+    "description": "四步：进入 → 浏览卡片 → 选中文件 → 完成停留；各段时间由参数推导，可暂停、单步与定位。",
+    "steps": [
+      { "key": "enter", "label": "进入画布", "description": "窗口从透明淡入并上移到位" },
+      { "key": "browse", "label": "浏览卡片", "description": "指定卡片出现悬停高亮" },
+      { "key": "select", "label": "选中文件", "description": "指定列表行出现选中态" },
+      { "key": "hold", "label": "完成停留", "description": "停在最终状态" }
+    ]
+  },
+  "dependencies": ["react", "无第三方运行时依赖", "图标为内联 Lucide SVG"],
+  "license": {
+    "status": "self",
+    "label": "项目自有组件",
+    "note": "基于 07-Demos/finder/preview.html 参数化重写；风格为项目自拟练习，非 Apple 官方规范。"
+  },
+  "source": { "project": "AIVisualDesignSystem", "path": "07-Demos/asset-workbench/src/assets/finder/" },
+  "restrictions": [
+    "状态 Draft，未通过视觉 QA，不得标为 Approved",
+    "非 Apple 官方规范，不复制商标，不得用于暗示官方关联",
+    "图标使用 Lucide 内联 SVG，保持原始路径不改造"
+  ],
+  "knownIssues": [
+    "原静态示例 preview.html 仍保留，演示入口与组件实现共用同一视觉规则但代码不共享",
+    "窄屏适配使用视口媒体查询；画廊的窄屏按钮通过整体缩放模拟 390px 视口"
+  ],
+  "variantsDir": "data/variants/component.finder"
+}

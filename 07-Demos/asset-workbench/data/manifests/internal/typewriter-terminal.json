@@ -1,0 +1,141 @@
+{
+  "id": "motion.ui-typewriter-terminal",
+  "legacyId": "ui-typewriter-terminal",
+  "name": "终端打字",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "终端窗口按行打印命令与输出，带块状光标，模拟构建、测试或 AI 流式输出。",
+  "tags": [
+    "UI 动效",
+    "文字",
+    "生长描画",
+    "逐条落位"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-typewriter-terminal.md",
+    "title": "终端打字 · Typewriter Terminal",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "lines",
+        "label": "逐行内容",
+        "type": "textarea",
+        "default": "pnpm build\n> vite build\n✓ built in 1.42s\nDONE",
+        "description": "第一行会加提示符，其余按普通输出行打印。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "cps",
+        "label": "每秒字数",
+        "type": "range",
+        "default": 36,
+        "description": "每秒打印字符数，30–45 接近真实终端。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 6,
+        "max": 120,
+        "step": 2,
+        "unit": "cps",
+        "constraints": "取值 6–120 cps，步长 2"
+      },
+      {
+        "key": "prompt",
+        "label": "提示符",
+        "type": "text",
+        "default": "› ",
+        "description": "提示符；默认值取自第三方组件的公开 props。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "size",
+        "label": "字号",
+        "type": "range",
+        "default": 20,
+        "description": "字号；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 14,
+        "max": 30,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 14–30 px，步长 2"
+      }
+    ],
+    "defaults": {
+      "lines": "pnpm build\n> vite build\n✓ built in 1.42s\nDONE",
+      "cps": 36,
+      "prompt": "› ",
+      "size": 20
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "进入视口播放一次"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "CYBR//UI 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "verified",
+    "label": "CYBR//UI · MIT",
+    "url": "https://github.com/JLTDigital/cybr-ui",
+    "note": "MIT，可随仓库保存并再分发，保留版权与许可声明。"
+  },
+  "source": {
+    "project": "CYBR//UI",
+    "url": "https://cybr-ui.com/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-typewriter-terminal",
+  "recommendedUse": "开发者工具演示、构建/测试日志、AI Agent 执行命令的过程展示。",
+  "knownIssues": []
+}

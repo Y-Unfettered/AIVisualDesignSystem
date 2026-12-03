@@ -1,8 +1,9 @@
 // AI署名: 豆包 | 2026-12-02 | 资产卡片：缩略预览、许可与变体标识、详情与画廊入口
+// AI署名: WorkBuddy | 2026-12-02 | 预览按组件注册表渲染；移除临时 demo 分支
 import React, { useEffect, useRef, useState } from "react";
-import { AiChatDialog } from "../assets/ai-chat-dialog/AiChatDialog";
 import { MotionStage } from "./MotionStage";
 import { assetFileUrl } from "../lib/store";
+import { resolveComponent } from "../lib/componentRegistry";
 import { defaultParams } from "../lib/params";
 import { ASSET_TYPE_LABEL } from "../lib/assets";
 import { LICENSE_LABEL, STATUS_LABEL, type AssetManifest } from "../lib/types";
@@ -81,10 +82,11 @@ function Preview({ asset }: { asset: AssetManifest }) {
 
   if (asset.type === "component") {
     const params = { ...defaultParams(asset), reduceMotion: "on" };
+    const { Component } = resolveComponent(asset);
     return (
       <div className="aw-preview-dialog">
         <div className="aw-preview-dialog-scale">
-          <AiChatDialog params={params} />
+          <Component params={params} />
         </div>
       </div>
     );

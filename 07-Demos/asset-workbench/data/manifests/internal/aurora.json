@@ -1,0 +1,151 @@
+{
+  "id": "motion.ui-aurora",
+  "legacyId": "ui-aurora",
+  "name": "极光背景",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "大面积柔和色带缓慢漂移，像北极光铺在深色底上；只做氛围，不承担信息。",
+  "tags": [
+    "UI 动效",
+    "背景",
+    "玻璃虚化",
+    "扫过点亮"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-aurora.md",
+    "title": "极光背景 · Aurora Background",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "title",
+        "label": "主标题",
+        "type": "text",
+        "default": "让界面先有气氛",
+        "description": "主标题；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "subtitle",
+        "label": "副标题",
+        "type": "text",
+        "default": "极光只做背景，信息仍然要压在最高对比层。",
+        "description": "副标题；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "titleColor",
+        "label": "标题色",
+        "type": "color",
+        "default": "#ffffff",
+        "description": "标题色；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "opacity",
+        "label": "整体强度",
+        "type": "range",
+        "default": 1,
+        "description": "整体透明度，0.6 以下更适合放正文。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0.2,
+        "max": 1,
+        "step": 0.05,
+        "constraints": "取值 0.2–1，步长 0.05"
+      },
+      {
+        "key": "titleSize",
+        "label": "标题字号",
+        "type": "range",
+        "default": 96,
+        "description": "样张标题字号，进页面时按容器宽度重算。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 48,
+        "max": 140,
+        "step": 4,
+        "unit": "px",
+        "constraints": "取值 48–140 px，步长 4"
+      }
+    ],
+    "defaults": {
+      "title": "让界面先有气氛",
+      "subtitle": "极光只做背景，信息仍然要压在最高对比层。",
+      "titleColor": "#ffffff",
+      "opacity": 1,
+      "titleSize": 96
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "自动循环"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "Aceternity UI 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "Aceternity UI · Aceternity License",
+    "url": "https://ui.aceternity.com/licence",
+    "note": "允许用于自用与客户项目，禁止再分发源文件、禁止做成模板在市场售卖。"
+  },
+  "source": {
+    "project": "Aceternity UI",
+    "url": "https://ui.aceternity.com/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-aurora",
+  "recommendedUse": "深色首屏、发布页、AI 产品落地页的底层氛围；上方压一个高对比标题。",
+  "knownIssues": []
+}

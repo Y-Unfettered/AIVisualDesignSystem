@@ -1,0 +1,377 @@
+{
+  "ui-aurora": {
+    "category": "背景",
+    "en": "Aurora Background",
+    "aliases": ["极光", "极光背景", "aurora", "氛围渐变", "彩色雾"],
+    "trigger": "自动循环",
+    "source": "aceternity",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
+    "appearance": "深色底上浮着青绿、靛蓝、玫红三团大面积色雾，边缘很软，整体以约 60 秒的周期缓慢横移。",
+    "use": "深色首屏、发布页、AI 产品落地页的底层氛围；上方压一个高对比标题。",
+    "avoid": "信息密集的后台、浅色页面；极光会和图表颜色打架。",
+    "impl": "两层 repeating-linear-gradient 叠加 radial-gradient 形成色带，`animate-aurora` 平移背景位置；`opacity` 由包装层整体压暗。",
+    "a11y": "纯装饰，不承载信息；减少动态时色带静止。",
+    "paramHelp": {
+      "opacity": "整体透明度，0.6 以下更适合放正文。",
+      "titleSize": "样张标题字号，进页面时按容器宽度重算。"
+    }
+  },
+  "ui-spotlight": {
+    "category": "背景",
+    "en": "Spotlight",
+    "aliases": ["顶部聚光", "聚光灯", "spotlight", "斜射光", "一束光"],
+    "trigger": "进场播放一次（约 2 秒）",
+    "source": "aceternity",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
+    "appearance": "一束椭圆柔光从左上斜射下来，进场时由小放大到满幅，最终停在标题上方。",
+    "use": "深色 hero 标题上方，给视线一个落点；发布会、SaaS 首屏。",
+    "avoid": "浅色背景（光看不见）、正文区域（干扰阅读）。",
+    "impl": "SVG 椭圆 + feGaussianBlur 做柔光，`animate-spotlight` 从 -72%/-62% 放大到 -50%/-40% 并淡入。",
+    "a11y": "装饰层 aria-hidden；减少动态时直接显示最终位置。",
+    "paramHelp": {
+      "fill": "光的颜色，暖白最自然，品牌色会更有立场。"
+    }
+  },
+  "ui-beams": {
+    "category": "背景",
+    "en": "Background Beams",
+    "aliases": ["光束", "背景光束", "beams", "斜线光", "光线路径"],
+    "trigger": "进场逐条描画一次",
+    "source": "aceternity",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
+    "appearance": "几十条平行斜线从左上向右下依次亮起，像光线被逐条画出；完成后保留细线纹理。",
+    "use": "深色技术型首屏、架构图背景、发布页。",
+    "avoid": "文字密集区域；线条会穿透正文。",
+    "impl": "一组 SVG path 用 motion 的 pathLength 从 0 描到 1，按索引错峰启动。",
+    "a11y": "装饰；减少动态时静态显示路径。",
+    "paramHelp": {
+      "opacity": "线条整体强度，0.5 左右更克制。"
+    }
+  },
+  "ui-meteors": {
+    "category": "背景",
+    "en": "Meteors",
+    "aliases": ["流星", "流星雨", "meteors", "划过光点"],
+    "trigger": "循环",
+    "source": "aceternity",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
+    "appearance": "十几个小光点以 45° 斜向划过，每个后面拖一条渐隐的细尾，出现位置和时长各不相同。",
+    "use": "星空、倒计时、活动页的氛围；数量 12–30 较稳。",
+    "avoid": "浅色底、需要严肃阅读的页面。",
+    "impl": "绝对定位的小圆点 + before 拖尾渐变，`animate-meteor-effect` 5 秒线性循环，随机延迟与时长。",
+    "a11y": "装饰；减少动态时隐藏或静止。",
+    "paramHelp": {
+      "count": "流星数量，超过 40 会显得杂乱。"
+    }
+  },
+  "ui-dot-grid": {
+    "category": "背景",
+    "en": "Dot Grid",
+    "aliases": ["点阵", "呼吸点阵", "dot grid", "互动点阵", "鼠标推开点"],
+    "trigger": "指针交互 + 点击冲击",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
+    "appearance": "均匀点阵铺满画面，指针靠近时附近的点被推开并变成强调色，离开后带弹性回到原位；点击有一次环形冲击波。",
+    "use": "技术感 hero 背景、可交互展示区；适合演示“有生命”的界面。",
+    "avoid": "移动端（没有 hover，只剩静态点）、低性能设备上大面积使用。",
+    "impl": "Canvas 逐点绘制，指针距离决定位移与颜色，弹簧回位；点击产生环形冲击波。",
+    "a11y": "纯装饰；减少动态时关闭鼠标交互。",
+    "paramHelp": {
+      "proximity": "多大范围内的点会响应指针。",
+      "shockStrength": "点击冲击的强度，过大像爆炸。"
+    }
+  },
+  "ui-data-rain": {
+    "category": "背景",
+    "en": "Data Rain",
+    "aliases": ["数据雨", "字符雨", "matrix", "代码雨", "黑客背景"],
+    "trigger": "循环",
+    "source": "cybr",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
+    "appearance": "二十多列等宽字符从顶部匀速下落，亮度分层，其中一列用强调色；底部渐隐进背景。",
+    "use": "赛博/安全主题、AI 终端风首屏。",
+    "avoid": "正文背景、浅色页面；会显著降低可读性。",
+    "impl": "按列生成等宽字符，CSS 动画 translateY 循环；其中一列用强调色，其余降低透明度。",
+    "a11y": "整体 aria-hidden；减少动态时字符停在顶部。",
+    "paramHelp": {
+      "columns": "字符列数，和容器宽度一起决定密度。",
+      "signal": "哪一列用强调色，换位置可以避开标题。"
+    }
+  },
+  "ui-spotlight-card": {
+    "category": "卡片与按钮",
+    "en": "Spotlight Card",
+    "aliases": ["聚光卡片", "鼠标光斑卡片", "spotlight card", "跟随光", "卡片高光"],
+    "trigger": "指针悬停跟随",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "appearance": "深色卡片表面有一团柔光跟着指针移动，卡片描边同时被照亮；离开后光斑在 0.3 秒内回落。",
+    "use": "功能卡、价格卡、作品卡；深色底最明显。",
+    "avoid": "列表里每张都开（视觉噪音）；触屏页面（看不到效果）。",
+    "impl": "监听 pointermove 写入 CSS 变量，两层 radial-gradient 分别画光斑与描边高光，离开时过渡回落。",
+    "a11y": "不承载信息；键盘聚焦时用静态描边替代。",
+    "paramHelp": {
+      "intensity": "光斑亮度，0.6–0.9 之间最像材质反光。",
+      "borderGlow": "描边被照亮的程度，过高会像发光边框。"
+    }
+  },
+  "ui-star-border": {
+    "category": "卡片与按钮",
+    "en": "Star Border",
+    "aliases": ["星轨描边", "星点边框", "star border", "跑马边框", "流光按钮"],
+    "trigger": "自动循环 + 悬停增亮",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "appearance": "按钮边框上有一段带星点的光轨沿边循环跑动，其余边框保持暗色；悬停时整圈变亮。",
+    "use": "主 CTA、订阅按钮、卡片外框；一个页面最多一个。",
+    "avoid": "小尺寸图标按钮；多个同时跑会分散注意力。",
+    "impl": "边框用 SVG stroke-dasharray 画一段光轨并沿路径旋转，星点是额外的小圆。",
+    "a11y": "装饰；减少动态时静态描边。",
+    "paramHelp": {
+      "duration": "光轨跑完一圈的时间，4–6 秒比较从容。",
+      "stars": "星点数量，3–5 个足够。"
+    }
+  },
+  "ui-glare-hover": {
+    "category": "卡片与按钮",
+    "en": "Glare Hover",
+    "aliases": ["光泽掠过", "扫光卡片", "glare hover", "反光", "高光扫过"],
+    "trigger": "悬停触发一次",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "appearance": "悬停时一道斜向白色高光从卡片左侧扫到右侧，约 0.8 秒完成，随后表面恢复干净。",
+    "use": "会员卡、价格卡、实物感卡片；静态时保持干净。",
+    "avoid": "文本很多的卡片；光扫过会短暂降低对比。",
+    "impl": "一个倾斜的半透明白色渐变层，悬停时从 -120% 平移到 120%，过渡 800ms。",
+    "a11y": "只做增强；减少动态时直接跳过。",
+    "paramHelp": {
+      "angle": "光带倾斜角度，-30° 最像塑料反光。",
+      "opacity": "高光强度，0.25–0.4 比较克制。"
+    }
+  },
+  "ui-magnet": {
+    "category": "卡片与按钮",
+    "en": "Magnet",
+    "aliases": ["磁吸按钮", "磁铁按钮", "magnet", "吸附按钮", "跟手按钮"],
+    "trigger": "指针进入吸附范围",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "appearance": "指针靠近按钮时，按钮向指针方向偏移最多几十像素并轻微倾斜，离开后弹回原位。",
+    "use": "落地页主 CTA、作品集入口；适合强调“可点”。",
+    "avoid": "表单里的普通按钮（会误触）；小屏触控。",
+    "impl": "监听指针位置，按距离衰减计算 translate 与 rotate，spring 回位。",
+    "a11y": "键盘聚焦时保持原位；减少动态时关闭吸附。",
+    "paramHelp": {
+      "padding": "按钮周围多大的隐形区域会触发吸附。",
+      "strength": "跟随强度，0.3–0.5 不会太晃。"
+    }
+  },
+  "ui-moving-border": {
+    "category": "卡片与按钮",
+    "en": "Moving Border",
+    "aliases": ["流光描边", "流动边框", "moving border", "跑马灯边框", "轮廓光"],
+    "trigger": "自动循环",
+    "source": "aceternity",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "appearance": "一粒橙色高光沿按钮的圆角矩形边框匀速绕行，边框其余部分是暗色，形成“电流在走”的感觉。",
+    "use": "深色底主按钮、订阅卡；和星轨描边二选一。",
+    "avoid": "浅色底（光带不明显）、多个按钮同时使用。",
+    "impl": "SVG rect 路径 + motion 的 offsetDistance 沿路径运动，外层 mask 只保留边框。",
+    "a11y": "装饰；减少动态时静态渐变边框。",
+    "paramHelp": {
+      "duration": "绕一圈的毫秒数，3000–4000 比较平稳。"
+    }
+  },
+  "ui-tilt-card": {
+    "category": "卡片与按钮",
+    "en": "3D Card",
+    "aliases": ["3D 倾斜卡片", "倾斜卡片", "3d card", "跟随鼠标倾斜", "立体卡片"],
+    "trigger": "指针悬停",
+    "source": "aceternity",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "appearance": "卡片随指针做小角度 rotateX/rotateY，标题、正文、封面按不同 Z 轴深度轻微错位，离开后回正。",
+    "use": "产品展示、作品封面、硬件/潮玩卡片。",
+    "avoid": "长文卡片（倾斜时阅读不适）、移动端。",
+    "impl": "根据指针相对中心的位置计算 rotateX/rotateY（除以 25 做阻尼），内部元素用 translateZ 分层。",
+    "a11y": "键盘聚焦时不倾斜；减少动态时保持正面。",
+    "paramHelp": {
+      "depth": "封面层浮起的距离，60–90px 立体感明显但不飘。"
+    }
+  },
+  "ui-card-hover-group": {
+    "category": "卡片与按钮",
+    "en": "Card Hover Effect",
+    "aliases": ["悬停卡片组", "卡片网格高亮", "card hover", "跟随高亮"],
+    "trigger": "指针悬停",
+    "source": "aceternity",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "appearance": "三列卡片共享一个跟随指针的高亮背景层，指针停在哪张，哪张的边框和底色被点亮。",
+    "use": "功能矩阵、案例列表、导航卡片。",
+    "avoid": "超过 9 张（光斑移动路径太长）。",
+    "impl": "网格容器监听 pointerenter，按索引切换一个绝对定位的高亮背景层。",
+    "a11y": "焦点态同样触发高亮。",
+    "paramHelp": {
+      "items": "每行一个卡片标题，描述按位置自动配对。"
+    }
+  },
+  "ui-hard-offset-button": {
+    "category": "卡片与按钮",
+    "en": "Hard Offset Button",
+    "aliases": ["硬偏移按钮", "实心阴影按钮", "hard offset", "赛博按钮", "按下感"],
+    "trigger": "悬停 / 按下",
+    "source": "cybr",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "appearance": "亮橙底、黑色文字、4px 实心黑阴影；悬停时整体右下位移 4px 并去掉阴影，像被按进纸面。",
+    "use": "工业/赛博风 CTA、终端风工具按钮。",
+    "avoid": "柔和的 SaaS 界面；硬阴影会显得突兀。",
+    "impl": "按钮带实心 box-shadow，hover 时 translate(4px,4px) 并移除阴影，active 再深一格。",
+    "a11y": "焦点可见；减少动态时只改颜色。",
+    "paramHelp": {
+      "size": "字号，14–18px 比较像终端按钮。"
+    }
+  },
+  "ui-infinite-cards": {
+    "category": "列表",
+    "en": "Infinite Moving Cards",
+    "aliases": ["无限卡片", "卡片循环", "infinite cards", "口碑滚动", "自动横滑"],
+    "trigger": "循环",
+    "source": "aceternity",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
+    "appearance": "一排卡片首尾相接向左匀速移动，卡片之间有小间隙，悬停时整排暂停。",
+    "use": "用户评价、更新日志、功能条；4–8 张最佳。",
+    "avoid": "需要用户逐条阅读的长内容；卡片会被截断。",
+    "impl": "复制一份列表拼在尾部，CSS 动画 translateX(-50%) 线性循环；悬停暂停。",
+    "a11y": "悬停暂停；减少动态时改为横向滚动容器。",
+    "paramHelp": {
+      "speed": "慢/正常/快三档，评价类内容建议慢。"
+    }
+  },
+  "ui-logo-loop": {
+    "category": "列表",
+    "en": "Logo Loop",
+    "aliases": ["无缝跑马灯", "logo 墙", "logo loop", "客户 logo 滚动", "循环滚动"],
+    "trigger": "循环",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
+    "appearance": "一排名称/logo 水平匀速滚动，两端用渐隐遮罩收口，看起来没有起点也没有终点。",
+    "use": "客户 logo、合作伙伴、关键词带。",
+    "avoid": "需要点击的链接太多（移动中难点击）。",
+    "impl": "双份列表 + translateX 动画，两端 mask 渐隐；速度按 px/s 计算。",
+    "a11y": "悬停暂停；减少动态时静态换行。",
+    "paramHelp": {
+      "speed": "每秒移动像素，80–120 比较稳。",
+      "fadeOut": "组件内置两端渐隐，保持开启更像品牌墙。"
+    }
+  },
+  "ui-animated-list": {
+    "category": "列表",
+    "en": "Animated List",
+    "aliases": ["列表逐条进入", "列表弹入", "animated list", "条目动画", "消息列表"],
+    "trigger": "进场 + 悬停 / 方向键",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
+    "appearance": "条目按 70ms 间隔依次弹入，当前项有一块高亮底板；上下有渐隐遮罩，方向键可切换。",
+    "use": "通知中心、功能清单、步骤列表。",
+    "avoid": "超过 12 条（等待时间长）。",
+    "impl": "每条按 stagger 依次 pop/slide/fade，选中项用 layout 动画移动到高亮位置。",
+    "a11y": "方向键可切换；减少动态时直接显示。",
+    "paramHelp": {
+      "stagger": "条目之间的间隔，60–80ms 比较轻快。"
+    }
+  },
+  "ui-dock": {
+    "category": "列表",
+    "en": "Dock",
+    "aliases": ["dock", "底部 dock", "图标放大", "mac dock", "磁吸图标栏"],
+    "trigger": "指针靠近",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
+    "appearance": "底部一条半透明底板，指针靠近某个图标时它按距离放大并上浮，两侧图标依次减弱；当前项下方有强调色小点。",
+    "use": "工具入口、桌面式 Web 应用底栏。",
+    "avoid": "移动端（触控没有 hover）、入口超过 8 个。",
+    "impl": "按指针与每个图标的距离计算放大倍数与上浮，spring 回弹。",
+    "a11y": "键盘可聚焦；减少动态时关闭放大。",
+    "paramHelp": {
+      "magnification": "最大放大尺寸，70–90px 比较明显。",
+      "distance": "影响半径，越大联动范围越宽。"
+    }
+  },
+  "ui-ticker-marquee": {
+    "category": "列表",
+    "en": "Ticker Marquee",
+    "aliases": ["滚动条", "跑马灯", "ticker", "公告滚动", "循环字幕"],
+    "trigger": "循环，悬停暂停",
+    "source": "cybr",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
+    "appearance": "一行大字横向循环滚动，条目之间用菱形分隔，悬停时暂停；颜色在白色与强调色之间交替。",
+    "use": "公告、活动信息、关键词带。",
+    "avoid": "长句（滚动时读不完）；需要精确点击的内容。",
+    "impl": "两份列表并排，translateX 动画；条目之间插入菱形分隔符。",
+    "a11y": "悬停暂停；减少动态时静态展示。",
+    "paramHelp": {
+      "duration": "跑完一轮的秒数，20–30 秒读起来不慌。"
+    }
+  },
+  "ui-keyboard": {
+    "category": "交互",
+    "en": "Keyboard",
+    "aliases": ["键盘", "按键键盘", "键帽", "敲键盘", "keyboard"],
+    "trigger": "点击键帽或按实体键盘，按下与抬起各触发一次",
+    "source": "aceternity",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/keyboard.tsx",
+    "manual": true,
+    "experience": {
+      "note": "本条由人工维护：manifest 与文档里有大量实测适配结论，生成器只把它纳入 index.json 与 README，不要覆盖这两个文件。",
+      "items": [
+        {
+          "topic": "第三方源码不可改",
+          "symptom": "想直接改 keycap 的工具类或音效逻辑",
+          "cause": "Aceternity License 禁止再分发源文件，源码在 gitignore 的 08-Third-Party/UI-Motion/ 里，重跑 ui:fetch 会被还原",
+          "fix": "所有改动只写在包装层 src/assets/ui-motion/keyboard.tsx 与 ui-motion.css 的 .keyboard-scope 里"
+        },
+        {
+          "topic": "音效缺失",
+          "symptom": "enableSound=true 但没有声音",
+          "cause": "sound.ogg 不在 registry 的 files 里，且浏览器要求用户手势解锁音频",
+          "fix": "catalog.json 的 binaryAssets 下载 public/sounds/sound.ogg；首次点击/按键后才发声，自动预览默认静音是正常现象"
+        },
+        {
+          "topic": "观感偏小发虚",
+          "symptom": "画廊预览里键盘只占三分之一宽、边缘发糊",
+          "cause": "工作台把 1920×1080 舞台整体缩到小预览",
+          "fix": "默认浅底 #fafafa、提示留空、scale 参数默认 1.75×；要对照官方演示用 #/keyboard-demo 原尺寸页"
+        },
+        {
+          "topic": "键帽深色描边",
+          "symptom": "键帽出现浏览器默认的深色边框",
+          "cause": "工作台关闭了 Tailwind preflight，button 保留 UA 边框",
+          "fix": "示范容器加 ui-motion-scope class，由 @layer base 重置 border"
+        },
+        {
+          "topic": "标签对齐解析",
+          "symptom": "esc/tab/caps/shift 与左右修饰键标签居中，长英文溢出键帽",
+          "cause": "当前 Edge 把源码 items-start/items-end 算成 flow-start/flow-end 并落到居中",
+          "fix": ".keyboard-scope 按行序用 flex-start/flex-end !important；修饰键字号 4px、nowrap、margin-left -8px"
+        },
+        {
+          "topic": "左右竖线与等距",
+          "symptom": "左侧长键与 fn 字母左边缘不齐；右侧 delete/return/shift 右留白不等",
+          "cause": "仅靠 padding 无法与 fn 的位移基准对齐",
+          "fix": "以 fn 字母左边缘为基准：左侧长键 margin-left -8px，右侧长键 margin-right -8px；实测两侧留白同为 8px"
+        },
+        {
+          "topic": "减少动态",
+          "symptom": "系统开启减少动态后预览动画仍在动",
+          "cause": "源码未声明 Motion 的 reduced-motion 处理",
+          "fix": "包装层套 MotionConfig reducedMotion=user；CSS 过渡由 .uim-stage 兜底"
+        },
+        {
+          "topic": "验收方法",
+          "symptom": "肉眼判断对齐容易漏",
+          "cause": "预览缩放会放大或掩盖 1–2px 偏差",
+          "fix": "跑 .qa/keyboard-qa.mjs：断言左侧竖线与右侧留白差值 ≤1px、修饰键零溢出，再跑 typecheck/build"
+        }
+      ]
+    }
+  }
+}

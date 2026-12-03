@@ -1,0 +1,510 @@
+/* AI署名: 豆包 | 2026-12-03 | UI 动效工具类入口与演示舞台样式（Tailwind 仅工具类，不引 preflight） */
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* CYBR//UI 的 token 与效果工具类，官方要求紧跟 tailwindcss 之后导入 */
+@import "../../../08-Third-Party/UI-Motion/cybr/styles/tokens.css";
+@import "../../../08-Third-Party/UI-Motion/cybr/styles/effects.css";
+
+/* 第三方源码在 .gitignore 中，缺失时 Tailwind 只告警不报错；拉取命令见 README */
+/* 只扫第三方具体子目录：UI-Motion 根下有 node_modules junction，整目录扫描会拖死 dev server */
+@source "../../../08-Third-Party/UI-Motion/reactbits";
+@source "../../../08-Third-Party/UI-Motion/aceternity";
+@source "../../../08-Third-Party/UI-Motion/cybr";
+@source "./assets/ui-motion";
+
+/* 舞台是深色界面：让第三方组件的 dark: 变体按容器生效，而不是跟随系统主题 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Aceternity 的 aurora 依赖官方配置里的 keyframes，registry 不含该段，这里按官方参数补齐 */
+@theme {
+  --animate-aurora: aurora 60s linear infinite;
+  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
+  --animate-meteor-effect: meteor 5s linear infinite;
+}
+
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+@keyframes meteor {
+  0% {
+    transform: rotate(215deg) translateX(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(215deg) translateX(-500px);
+    opacity: 0;
+  }
+}
+
+@keyframes aurora {
+  from {
+    background-position: 50% 50%, 50% 50%;
+  }
+  to {
+    background-position: 350% 50%, 350% 50%;
+  }
+}
+
+@layer base {
+  .ui-motion-scope :where(*, *::before, *::after) {
+    box-sizing: border-box;
+  }
+
+  .ui-motion-scope :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  /* 关闭 preflight 后补回边线默认值；工具类的 border-* 在 utilities 层会覆盖它 */
+  .ui-motion-scope :where(*, *::before, *::after) {
+    border: 0 solid currentColor;
+  }
+
+  .ui-motion-scope :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) {
+    margin: 0;
+  }
+
+  .ui-motion-scope :where(ul, ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-motion-scope :where(svg) {
+    vertical-align: middle;
+  }
+}
+
+/* ---------- 演示舞台：1920×1080 内的浏览器式样张 ---------- */
+
+.uim-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 64px 96px 56px;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(90, 110, 140, 0.14), transparent 70%),
+    #0a0c0f;
+  color: #e8eaed;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.uim-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.uim-head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex: none;
+}
+
+.uim-eyebrow {
+  display: block;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7d8794;
+}
+
+.uim-title {
+  margin-top: 10px;
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.uim-title small {
+  margin-left: 12px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #8d97a4;
+  letter-spacing: 0;
+}
+
+.uim-id {
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+  font-size: 13px;
+  color: #9aa5b1;
+  white-space: nowrap;
+}
+
+.uim-panel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+  background: #11151a;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.uim-panel--plain {
+  background: #0d1014;
+}
+
+.uim-panel-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px;
+}
+
+.uim-panel-inner--flush {
+  padding: 0;
+}
+
+/* 舞台内的直接子级默认撑满：部分第三方组件（网格、跑马灯）在 flex 居中里会收缩到 0 宽 */
+.uim-panel-inner > div {
+  width: 100%;
+  min-width: 0;
+}
+
+.uim-foot {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex: none;
+  margin-top: 22px;
+  font-size: 14px;
+  color: #707a87;
+}
+
+.uim-foot code {
+  font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+  color: #97a1ad;
+}
+
+/* 排版样张 */
+.uim-type {
+  font-size: 128px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.uim-live-type {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-align: center;
+}
+
+.uim-flip-word {
+  margin-left: 14px;
+}
+
+.uim-generate {
+  color: inherit;
+}
+
+.uim-type--sm {
+  font-size: 92px;
+}
+
+.uim-type-sub {
+  margin-top: 26px;
+  font-size: 22px;
+  line-height: 1.5;
+  color: #8c96a3;
+  text-align: center;
+}
+
+/* 光束样张：原组件描边 0.5px，在小尺寸舞台上几乎看不见，按舞台等比加粗 */
+.uim-beams path {
+  stroke-width: 1.1;
+}
+
+/* 极光样张：组件根节点写死 h-[100vh]，在舞台里会溢出并被裁成一条色带，这里压回容器高度 */
+.uim-aurora > div {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+/* 背景样张上的前景文案 */
+.uim-hero {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  text-align: center;
+}
+
+.uim-hero h3 {
+  font-size: 96px;
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.uim-hero p {
+  margin-top: 24px;
+  font-size: 22px;
+  line-height: 1.6;
+  color: rgba(232, 234, 237, 0.66);
+}
+
+/* 卡片样张 */
+.uim-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 360px);
+  gap: 32px;
+}
+
+.uim-card {
+  position: relative;
+  width: 360px;
+  min-height: 300px;
+  padding: 30px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, #181d24, #101419);
+  color: #e8eaed;
+}
+
+.uim-card h4 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.uim-card p {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #8b95a2;
+}
+
+.uim-card-tag {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a6b0bc;
+}
+
+.uim-list {
+  width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.uim-list-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 19px;
+}
+
+.uim-list-row b {
+  font-weight: 600;
+}
+
+.uim-list-row span {
+  color: #7e8894;
+  font-size: 15px;
+}
+
+.uim-note {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  z-index: 2;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.34);
+  letter-spacing: 0.02em;
+}
+
+/* 键盘样张：包装层只切换展台底色，不覆盖第三方组件的工具类 */
+.uim-keyboard-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: #11151a;
+  color: #9aa5b1;
+}
+
+.uim-keyboard-stage.is-light {
+  background: #fafafa;
+  color: #525a66;
+}
+
+.uim-keyboard-hint {
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.uim-keyboard-full {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 2;
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  opacity: 0.45;
+  cursor: pointer;
+}
+
+.uim-keyboard-full:hover {
+  opacity: 1;
+}
+
+/* 键帽标签对齐适配：源码的 items-start/items-end 在当前 Edge 下解析成 flow-start/flow-end，
+   实测落到居中；包装层用 flex-start/flex-end 显式纠正，不修改第三方源码。 */
+.keyboard-scope [class*="mb-[2px]"] > div button > div {
+  text-align: center;
+}
+
+/* 左侧 esc / tab / caps lock / shift：靠左下 */
+.keyboard-scope [class*="mb-[2px]"]:nth-child(1) > div:first-child button > div,
+.keyboard-scope [class*="mb-[2px]"]:nth-child(3) > div:first-child button > div,
+.keyboard-scope [class*="mb-[2px]"]:nth-child(4) > div:first-child button > div,
+.keyboard-scope [class*="mb-[2px]"]:nth-child(5) > div:first-child button > div {
+  align-items: flex-start !important;
+  justify-content: flex-end !important;
+  text-align: left !important;
+  padding-left: 2px !important;
+  padding-bottom: 1px !important;
+  margin-left: -8px !important;
+}
+
+/* 右侧 delete / return / shift：靠右下 */
+.keyboard-scope [class*="mb-[2px]"]:nth-child(2) > div:last-child button > div,
+.keyboard-scope [class*="mb-[2px]"]:nth-child(4) > div:last-child button > div,
+.keyboard-scope [class*="mb-[2px]"]:nth-child(5) > div:last-child button > div {
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  text-align: right !important;
+  padding-right: 2px !important;
+  padding-bottom: 1px !important;
+  margin-right: -8px !important;
+}
+
+/* 修饰键行：fn / control / option / command 全部靠左，长英文不换行、不溢出 */
+.keyboard-scope [class*="mb-[2px]"]:nth-child(6) > div:nth-child(-n+4) button > div,
+.keyboard-scope [class*="mb-[2px]"]:nth-child(6) > div:nth-child(6) button > div,
+.keyboard-scope [class*="mb-[2px]"]:nth-child(6) > div:nth-child(7) button > div {
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  text-align: left !important;
+  padding: 2px !important;
+  margin-left: -8px !important;
+}
+
+.keyboard-scope [class*="mb-[2px]"]:nth-child(6) > div:not(:nth-child(5)):not(:nth-child(8)) button > div span {
+  white-space: nowrap !important;
+  font-size: 4px !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* 键盘原尺寸示范：独立白底页面，不套 1920×1080 舞台，避免小预览的二次缩放 */
+.kb-full {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+  color: #374151;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.kb-full-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 28px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.kb-full-bar button {
+  border: 0;
+  background: transparent;
+  color: #4b5563;
+  font: inherit;
+  cursor: pointer;
+}
+
+.kb-full-bar button:hover {
+  color: #111827;
+}
+
+.kb-full-stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 32px;
+  overflow: auto;
+}
+
+/* 减少动态：平台级兜底，具体效果仍需各自实现静态态 */
+@media (prefers-reduced-motion: reduce) {
+  .uim-stage *,
+  .uim-stage *::before,
+  .uim-stage *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

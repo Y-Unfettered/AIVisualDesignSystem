@@ -1,16 +1,17 @@
 {
   "schemaVersion": "0.1.0",
-  "updatedAt": "2026-12-02T10:07:22.816Z",
+  "updatedAt": "2026-12-02T12:13:48.531Z",
   "entries": [
     {
       "id": "image.bg-02-1dir85",
-      "name": "BG_02",
+      "name": "QA 蓝色封面",
       "type": "image",
       "group": "素材库",
       "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "description": "验收用纯色封面图",
       "tags": [
-        "素材库"
+        "测试",
+        "封面"
       ],
       "status": "draft",
       "preview": {
@@ -39,9 +40,9 @@
         "note": "对外发布前请确认该文件的来源与使用权。"
       },
       "source": {
-        "path": "素材库/_试单_太极/BG_02.png"
-      },
-      "notes": ""
+        "path": "素材库/_试单_太极/BG_02.png",
+        "project": "素材库/_试单_太极/BG_02.png"
+      }
     },
     {
       "id": "image.pr-01-vsnl83",
@@ -444,14 +445,14 @@
         "importedAt": "2026-12-02T10:07:07.841Z"
       },
       "license": {
-        "status": "unclear",
-        "label": "未核实 · 本地个人素材",
+        "status": "self",
+        "label": "自有素材",
         "note": "对外发布前请确认该文件的来源与使用权。"
       },
       "source": {
-        "path": "素材库/_缩略图/BG_05.jpg"
-      },
-      "notes": ""
+        "path": "素材库/_缩略图/BG_05.jpg",
+        "project": "素材库/_缩略图/BG_05.jpg"
+      }
     },
     {
       "id": "image.bg-06-t7ww99",
@@ -7051,6 +7052,88 @@
       },
       "source": {
         "path": "素材库/00_参考图/道具_手机_彩漫.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.generated-p-main-01-w58lcu",
+      "name": "P_MAIN_01_站立插兜",
+      "type": "image",
+      "group": "generated",
+      "category": "generated",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "generated"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "generated/P_MAIN_01_站立插兜.png",
+      "technical": {
+        "fileName": "P_MAIN_01_站立插兜.png",
+        "ext": "png",
+        "mime": "image/png",
+        "width": 1920,
+        "height": 1080,
+        "ratio": 1.7778,
+        "bytes": 291745,
+        "hash": "sha1:6306a4f3f78222bea2b40a630ae259b9b71ef60a",
+        "modifiedAt": "2026-11-30T12:09:19.522Z",
+        "importedAt": "2026-12-02T10:13:35.436Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "generated/P_MAIN_01_站立插兜.png"
+      },
+      "notes": ""
+    },
+    {
+      "id": "image.generated-702273749-r1xbzc",
+      "name": "摄图网_702273749_晴朗天气下湖光山色宝塔水_(非企业商用)",
+      "type": "image",
+      "group": "generated",
+      "category": "generated",
+      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "tags": [
+        "generated"
+      ],
+      "status": "draft",
+      "preview": {
+        "kind": "image"
+      },
+      "parameters": {
+        "version": "0.1.0",
+        "params": []
+      },
+      "relPath": "generated/摄图网_702273749_晴朗天气下湖光山色宝塔水_(非企业商用).jpg",
+      "technical": {
+        "fileName": "摄图网_702273749_晴朗天气下湖光山色宝塔水_(非企业商用).jpg",
+        "ext": "jpg",
+        "mime": "image/jpeg",
+        "width": 6048,
+        "height": 2007,
+        "ratio": 3.0135,
+        "bytes": 6955043,
+        "hash": "sha1:5c7a126a7b3c467638e2fb27f46b1c041f04e4f5",
+        "modifiedAt": "2026-12-02T09:58:14.360Z",
+        "importedAt": "2026-12-02T10:13:35.528Z"
+      },
+      "license": {
+        "status": "unclear",
+        "label": "未核实 · 本地个人素材",
+        "note": "对外发布前请确认该文件的来源与使用权。"
+      },
+      "source": {
+        "path": "generated/摄图网_702273749_晴朗天气下湖光山色宝塔水_(非企业商用).jpg"
       },
       "notes": ""
     }

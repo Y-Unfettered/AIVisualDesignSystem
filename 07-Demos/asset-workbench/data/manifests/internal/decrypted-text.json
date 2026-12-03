@@ -1,0 +1,236 @@
+{
+  "id": "motion.ui-decrypted-text",
+  "legacyId": "ui-decrypted-text",
+  "name": "解码文字",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "乱码从左到右逐位落定成真实文案，带终端/密码气质；HUD 类全屏动效首屏常用。",
+  "tags": [
+    "UI 动效",
+    "文字",
+    "扫过点亮",
+    "逐条落位"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-decrypted-text.md",
+    "title": "解码文字 · Decrypted Text",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "text",
+        "label": "文案",
+        "type": "textarea",
+        "default": "SYSTEM READY",
+        "description": "文案；默认值取自第三方组件的公开 props。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "size",
+        "label": "字号",
+        "type": "range",
+        "default": 96,
+        "description": "字号；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 40,
+        "max": 170,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 40–170 px，步长 2"
+      },
+      {
+        "key": "speed",
+        "label": "每步间隔",
+        "type": "range",
+        "default": 45,
+        "description": "每一步的间隔毫秒数，40–60 比较像终端。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 10,
+        "max": 150,
+        "step": 5,
+        "unit": "ms",
+        "constraints": "取值 10–150 ms，步长 5"
+      },
+      {
+        "key": "iterations",
+        "label": "每字迭代",
+        "type": "range",
+        "default": 18,
+        "description": "每个字符在落定前切换多少次乱码。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 4,
+        "max": 40,
+        "step": 2,
+        "constraints": "取值 4–40，步长 2"
+      },
+      {
+        "key": "reveal",
+        "label": "落定顺序",
+        "type": "select",
+        "default": "start",
+        "description": "落定顺序；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "从左",
+            "value": "start"
+          },
+          {
+            "label": "从右",
+            "value": "end"
+          },
+          {
+            "label": "从中间",
+            "value": "center"
+          },
+          {
+            "label": "随机",
+            "value": "random"
+          }
+        ],
+        "constraints": "可选：start / end / center / random"
+      },
+      {
+        "key": "characters",
+        "label": "乱码字符池",
+        "type": "text",
+        "default": "01#%&@$*<>/|=+ABCDEFG",
+        "description": "乱码字符池，用 0/1 和符号更“技术感”，用字母更像密码。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "effect",
+        "label": "乱码样式",
+        "type": "select",
+        "default": "scramble",
+        "description": "乱码样式；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "乱码替换",
+            "value": "scramble"
+          },
+          {
+            "label": "翻牌",
+            "value": "flip"
+          },
+          {
+            "label": "淡入",
+            "value": "fade"
+          }
+        ],
+        "constraints": "可选：scramble / flip / fade"
+      },
+      {
+        "key": "scrambleColor",
+        "label": "乱码颜色",
+        "type": "color",
+        "default": "#ff8a3d",
+        "description": "乱码颜色；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "color",
+        "label": "落定颜色",
+        "type": "color",
+        "default": "#f2f4f7",
+        "description": "落定颜色；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "text": "SYSTEM READY",
+      "size": 96,
+      "speed": 45,
+      "iterations": 18,
+      "reveal": "start",
+      "characters": "01#%&@$*<>/|=+ABCDEFG",
+      "effect": "scramble",
+      "scrambleColor": "#ff8a3d",
+      "color": "#f2f4f7"
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "进入视口播放一次，悬停可再次触发"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "React Bits 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "React Bits · MIT + Commons Clause",
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
+    "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+  },
+  "source": {
+    "project": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-decrypted-text",
+  "recommendedUse": "科技、安全、AI 主题的首屏标题，HUD 状态字，视频里的系统启动字样。",
+  "knownIssues": [
+    "中文字符的乱码宽度与原字不一致，落定瞬间会有轻微跳动。"
+  ]
+}
