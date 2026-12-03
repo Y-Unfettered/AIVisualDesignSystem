@@ -1,0 +1,213 @@
+{
+  "id": "motion.ui-magnet",
+  "legacyId": "ui-magnet",
+  "name": "磁吸按钮",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "指针进入按钮周边的引力场时，按钮向指针方向偏移并轻微倾斜，离开后弹回。",
+  "tags": [
+    "UI 动效",
+    "卡片与按钮",
+    "聚散飞行",
+    "3D 浮屏"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-magnet.md",
+    "title": "磁吸按钮 · Magnet",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "label",
+        "label": "按钮文案",
+        "type": "text",
+        "default": "靠近我",
+        "description": "按钮文案；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "color",
+        "label": "按钮底色",
+        "type": "color",
+        "default": "#ff8a3d",
+        "description": "按钮底色；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "padding",
+        "label": "吸附范围",
+        "type": "range",
+        "default": 110,
+        "description": "按钮周围多大的隐形区域会触发吸附。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 20,
+        "max": 240,
+        "step": 10,
+        "unit": "px",
+        "constraints": "取值 20–240 px，步长 10"
+      },
+      {
+        "key": "strength",
+        "label": "磁力强度",
+        "type": "range",
+        "default": 0.45,
+        "description": "跟随强度，0.3–0.5 不会太晃。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0.05,
+        "max": 1,
+        "step": 0.05,
+        "constraints": "取值 0.05–1，步长 0.05"
+      },
+      {
+        "key": "maxOffset",
+        "label": "最大位移",
+        "type": "range",
+        "default": 44,
+        "description": "最大位移；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 4,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 4–80 px，步长 2"
+      },
+      {
+        "key": "tilt",
+        "label": "倾斜角度",
+        "type": "range",
+        "default": 10,
+        "description": "倾斜角度；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "°",
+        "constraints": "取值 0–30 °，步长 1"
+      },
+      {
+        "key": "scale",
+        "label": "悬停缩放",
+        "type": "range",
+        "default": 1.06,
+        "description": "悬停缩放；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 1,
+        "max": 1.2,
+        "step": 0.01,
+        "constraints": "取值 1–1.2，步长 0.01"
+      },
+      {
+        "key": "axis",
+        "label": "吸附轴",
+        "type": "select",
+        "default": "both",
+        "description": "吸附轴；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "双向",
+            "value": "both"
+          },
+          {
+            "label": "仅水平",
+            "value": "x"
+          },
+          {
+            "label": "仅垂直",
+            "value": "y"
+          }
+        ],
+        "constraints": "可选：both / x / y"
+      }
+    ],
+    "defaults": {
+      "label": "靠近我",
+      "color": "#ff8a3d",
+      "padding": 110,
+      "strength": 0.45,
+      "maxOffset": 44,
+      "tilt": 10,
+      "scale": 1.06,
+      "axis": "both"
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "指针进入吸附范围"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "React Bits 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "React Bits · MIT + Commons Clause",
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
+    "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+  },
+  "source": {
+    "project": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-magnet",
+  "recommendedUse": "落地页主 CTA、作品集入口；适合强调“可点”。",
+  "knownIssues": []
+}

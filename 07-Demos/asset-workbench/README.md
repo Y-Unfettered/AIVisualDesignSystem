@@ -1,6 +1,8 @@
 # 统一视觉资产工作台
 
 > AI署名: 豆包 | 2026-12-02 | 建立工作台说明、依赖、启动与验收记录
+> AI署名: WorkBuddy | 2026-12-02 | 补记 Finder 演示资产、启动入口与第五轮验收
+> AI署名: WorkBuddy | 2026-12-02 | Finder 升级为参数化组件，补记注册表与第六轮验收
 
 本地优先的视觉资产工作台：把组件、第三方动效卡和本地图片素材放在同一个检索入口里，能看详情、进参数化画廊、拖拽调参、保存可恢复的命名变体，并按 manifest 约定把每个资产交给 AI 使用。
 
@@ -16,6 +18,9 @@
 | `data/assets.json` | 资产总索引（动效 25 + 组件 1 + 素材运行时合并） |
 | `data/manifests/motion/*.json` | 由脚本从第三方 registry 生成的动效 manifest（25 份） |
 | `data/manifests/component/ai-chat-dialog.json` | 组件 manifest（参数 schema、状态、时间线、许可） |
+| `data/manifests/component/finder.json` | Finder 文件窗口 manifest（43 项参数、四步时间线、Draft 状态） |
+| `src/assets/finder/` | Finder 参数化组件实现与样式 |
+| `src/lib/componentRegistry.ts` | 组件注册表：按资产 id 选择实现与时间线构建器 |
 | `data/variants/<assetId>/<variantId>.json` | 命名变体，按资产分目录 |
 | `data/library/images.json` | 图片素材索引（二进制仍在 `08-Assets/personal/`） |
 | `data/asset-overrides.json` | 第三方许可标记的人工覆盖记录，不改第三方 LICENSE |
@@ -65,6 +70,13 @@ npm run preview    # 预览构建产物（此时本地文件 API 不可用）
 - 内容参数（提示词、回复、角色名、欢迎语）替换后时间线按文本长度重算，不需要改代码。
 - 预设变体：`data/variants/component.ai-chat-dialog/dark-support.json`（深色客服版）与 `minimal-quiet.json`（极简静默版）。
 
+## Finder 文件窗口组件
+
+- `component.finder` 是 `07-Demos/finder/preview.html` 的参数化实现：43 项参数分布局、内容、样式、动效、无障碍五组，四步时间线为进入 → 浏览卡片 → 选中文件 → 完成停留；状态 `Draft`，许可 `self`，不代表 Apple 官方规范。
+- 注册表 `src/lib/componentRegistry.ts` 按资产 id 选择实现；资产卡缩略图、详情抽屉、开发画廊与场景卡都通过它渲染，新增组件需同时登记 manifest 与注册表。
+- 内容与配色完全可换：侧栏导航、文件卡片与列表行均为 `标签|图标` 或 `名称|日期|大小|状态|图标` 的多行文本；主题切换时保留用户手动改过的颜色。
+- 静态示例 `preview.html` 与服务端的 `/__wb/demo/*` 临时路由已移除；旧的演示资产 `demo.finder-preview` 被本组件取代，不再单独出现在侧栏。
+
 ## 素材库
 
 - 素材根目录 `08-Assets/personal/`，按分类子目录存放；索引记录相对路径、格式、像素宽高、比例、大小、mtime、sha1。
@@ -83,7 +95,7 @@ npm run preview    # 预览构建产物（此时本地文件 API 不可用）
 
 ## 已知限制
 
-- 本地文件 API 是开发期中间件，`npm run build` 产物没有它；构建后素材缩略、目录扫描、文件导入不可用。
+- 本地文件 API 是开发期中间件，`npm run build` 产物没有它；构建后素材缩略、目录扫描、文件导入不可用。组件预览不依赖该 API，构建产物中仍可正常渲染。
 - 第三方动效卡的暂停依赖虚拟时钟（`window.__fxExportMs`）与 CSS 动画暂停，纯 CSS 时间轴的卡可能有少量残留动画。
 - 卡片缩略图按 16:9 原比例缩小展示，密集信息需要进开发画廊看。窄屏（390）画廊的工具栏与时间线是横向滚动的。
 - 25 张第三方卡首帧可能与旧画廊一样出现一次 `NaN` opacity 警告，来源在第三方源码，未修改。
@@ -106,6 +118,8 @@ npm run preview    # 预览构建产物（此时本地文件 API 不可用）
 - 回归（2026-12-02 第二轮）：画廊整页高度锁定视口，滚动不再出现空白区；文件选择器导入、导入后编辑名称/标签并搜索命中；桌面 1440×900 复验。
 - 回归（2026-12-02 第三轮）：画廊改为桌面固定视口（`position:fixed` + html/body 锁滚），`window.scrollTo` 也无法带动整页；1440×900 与 1280×720 下时间线与检查器最后字段均在视口内；许可标记可改并写入覆盖文件，回归后恢复为空。
 - 回归（2026-12-02 第四轮）：动效列表滚到底后仅 4/25 张卡挂载（优化前 25/25），回顶部恢复 6 张可见卡；25/25 动效均可进入开发画廊并播放、暂停、重播。场景用临时变体与非默认动效参数保存，刷新后组件宽度恢复 300px、动效主题恢复 light；空组件空动效场景显示双占位。临时场景与临时变体已清理，用户素材索引未改写。
+- 回归（2026-12-02 第五轮）：`start.bat` 改为启动工作台并检查端口就绪；Finder 登记为 `demo.finder-preview`，侧栏「演示」计数 1，卡片内嵌 iframe 成功渲染 Finder 窗口，1440×900 无横向溢出、无控制台错误，`npm run typecheck` 通过。
+- 回归（2026-12-02 第六轮）：Finder 升级为 `component.finder`，组件库计数 2、缩略图正确渲染；开发画廊 43 项参数、5 个分组、4 步时间线，改标题即时生效、深色主题切换生效；保存变体后刷新可恢复参数，删除后目录清空；场景页组件下拉包含 Finder；无控制台错误。截图在 `.qa/finder-component-*.png`。
 - 构建：`npm run build` 通过（JS 约 827 KB、CSS 约 70 KB，单块超过 500 KB 仅有体积警告）。
 - 截图与报告在 `.qa/`，属于临时产物，不提交。
 

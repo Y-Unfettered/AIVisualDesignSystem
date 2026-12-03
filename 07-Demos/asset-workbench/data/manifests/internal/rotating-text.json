@@ -1,0 +1,243 @@
+{
+  "id": "motion.ui-rotating-text",
+  "legacyId": "ui-rotating-text",
+  "name": "词轮换",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "固定前缀后跟一个不断替换的词，可高亮、可换进场方式，适合标题里轮换卖点。",
+  "tags": [
+    "UI 动效",
+    "文字",
+    "翻转轮换",
+    "扫过点亮"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-rotating-text.md",
+    "title": "词轮换 · Rotating Text",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "prefix",
+        "label": "固定前缀",
+        "type": "text",
+        "default": "我们让它",
+        "description": "固定前缀；默认值取自第三方组件的公开 props。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "texts",
+        "label": "轮换词（一行一个）",
+        "type": "textarea",
+        "default": "更快\n更稳\n更省心",
+        "description": "轮换词（一行一个）；默认值取自第三方组件的公开 props。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "size",
+        "label": "字号",
+        "type": "range",
+        "default": 96,
+        "description": "字号；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 40,
+        "max": 170,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 40–170 px，步长 2"
+      },
+      {
+        "key": "interval",
+        "label": "停留时长",
+        "type": "range",
+        "default": 2200,
+        "description": "每个词停留的时间，低于 1200ms 会显得急躁。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 800,
+        "max": 6000,
+        "step": 100,
+        "unit": "ms",
+        "constraints": "取值 800–6000 ms，步长 100"
+      },
+      {
+        "key": "effect",
+        "label": "替换方式",
+        "type": "select",
+        "default": "slide",
+        "description": "替换方式；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "上滑",
+            "value": "slide"
+          },
+          {
+            "label": "翻转",
+            "value": "flip"
+          },
+          {
+            "label": "模糊",
+            "value": "blur"
+          },
+          {
+            "label": "缩放",
+            "value": "scale"
+          },
+          {
+            "label": "下落",
+            "value": "drop"
+          }
+        ],
+        "constraints": "可选：slide / flip / blur / scale / drop"
+      },
+      {
+        "key": "direction",
+        "label": "方向",
+        "type": "select",
+        "default": "up",
+        "description": "方向；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "向上",
+            "value": "up"
+          },
+          {
+            "label": "向下",
+            "value": "down"
+          }
+        ],
+        "constraints": "可选：up / down"
+      },
+      {
+        "key": "highlight",
+        "label": "强调底色",
+        "type": "boolean",
+        "default": true,
+        "description": "给当前词加一块强调色底，弱化时关掉。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "accent",
+        "label": "强调色",
+        "type": "color",
+        "default": "#ff8a3d",
+        "description": "强调色；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "color",
+        "label": "文字色",
+        "type": "color",
+        "default": "#f2f4f7",
+        "description": "文字色；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "prefixColor",
+        "label": "前缀色",
+        "type": "color",
+        "default": "#f2f4f7",
+        "description": "前缀色；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "prefix": "我们让它",
+      "texts": "更快\n更稳\n更省心",
+      "size": 96,
+      "interval": 2200,
+      "effect": "slide",
+      "direction": "up",
+      "highlight": true,
+      "accent": "#ff8a3d",
+      "color": "#f2f4f7",
+      "prefixColor": "#f2f4f7"
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "自动循环"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "React Bits 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "React Bits · MIT + Commons Clause",
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
+    "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+  },
+  "source": {
+    "project": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-rotating-text",
+  "recommendedUse": "标题里轮换 3–5 个卖点，如“更快 / 更稳 / 更省心”，前面配一句固定前缀。",
+  "knownIssues": [
+    "英文长词在窄容器里可能换行，需要限制词长。"
+  ]
+}

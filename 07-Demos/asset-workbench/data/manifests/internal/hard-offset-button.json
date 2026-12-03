@@ -1,0 +1,113 @@
+{
+  "id": "motion.ui-hard-offset-button",
+  "legacyId": "ui-hard-offset-button",
+  "name": "硬偏移按钮",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "悬停时按钮整体右下位移、实心阴影消失，像被按进纸面；工业/赛博风。",
+  "tags": [
+    "UI 动效",
+    "卡片与按钮",
+    "对撞并置"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-hard-offset-button.md",
+    "title": "硬偏移按钮 · Hard Offset Button",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "label",
+        "label": "文案",
+        "type": "text",
+        "default": "立即执行",
+        "description": "文案；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "size",
+        "label": "字号",
+        "type": "range",
+        "default": 17,
+        "description": "字号，14–18px 比较像终端按钮。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 12,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "constraints": "取值 12–24 px，步长 1"
+      }
+    ],
+    "defaults": {
+      "label": "立即执行",
+      "size": 17
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "悬停 / 按下"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "CYBR//UI 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "verified",
+    "label": "CYBR//UI · MIT",
+    "url": "https://github.com/JLTDigital/cybr-ui",
+    "note": "MIT，可随仓库保存并再分发，保留版权与许可声明。"
+  },
+  "source": {
+    "project": "CYBR//UI",
+    "url": "https://cybr-ui.com/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-hard-offset-button",
+  "recommendedUse": "工业/赛博风 CTA、终端风工具按钮。",
+  "knownIssues": []
+}

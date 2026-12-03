@@ -1,0 +1,151 @@
+{
+  "id": "motion.ui-flip-words",
+  "legacyId": "ui-flip-words",
+  "name": "词翻转",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "标题里的关键词按节奏替换，旧词上移淡出、新词从下方进入，适合轮换卖点。",
+  "tags": [
+    "UI 动效",
+    "文字",
+    "翻转轮换"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-flip-words.md",
+    "title": "词翻转 · Flip Words",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "prefix",
+        "label": "固定前缀",
+        "type": "text",
+        "default": "我们做",
+        "description": "固定前缀；默认值取自第三方组件的公开 props。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "words",
+        "label": "轮换词（一行一个）",
+        "type": "textarea",
+        "default": "设计\n工程\n动效",
+        "description": "轮换词（一行一个）；默认值取自第三方组件的公开 props。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "size",
+        "label": "字号",
+        "type": "range",
+        "default": 104,
+        "description": "字号；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 40,
+        "max": 170,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 40–170 px，步长 2"
+      },
+      {
+        "key": "duration",
+        "label": "每个词停留",
+        "type": "range",
+        "default": 2600,
+        "description": "每个词停留多久，2000–3000ms 比较从容。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 800,
+        "max": 6000,
+        "step": 100,
+        "unit": "ms",
+        "constraints": "取值 800–6000 ms，步长 100"
+      },
+      {
+        "key": "color",
+        "label": "文字色",
+        "type": "color",
+        "default": "#f2f4f7",
+        "description": "文字色；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "prefix": "我们做",
+      "words": "设计\n工程\n动效",
+      "size": 104,
+      "duration": 2600,
+      "color": "#f2f4f7"
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "自动循环"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "Aceternity UI 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "Aceternity UI · Aceternity License",
+    "url": "https://ui.aceternity.com/licence",
+    "note": "允许用于自用与客户项目，禁止再分发源文件、禁止做成模板在市场售卖。"
+  },
+  "source": {
+    "project": "Aceternity UI",
+    "url": "https://ui.aceternity.com/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-flip-words",
+  "recommendedUse": "SaaS/工具类首屏的“我们做 ___”，3–4 个短词最稳。",
+  "knownIssues": []
+}

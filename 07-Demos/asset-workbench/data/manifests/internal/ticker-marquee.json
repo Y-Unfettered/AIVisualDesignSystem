@@ -1,0 +1,140 @@
+{
+  "id": "motion.ui-ticker-marquee",
+  "legacyId": "ui-ticker-marquee",
+  "name": "滚动条",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "横向循环滚动，条目之间用菱形分隔，悬停可暂停；用于公告与关键词带。",
+  "tags": [
+    "UI 动效",
+    "列表",
+    "翻转轮换"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-ticker-marquee.md",
+    "title": "滚动条 · Ticker Marquee",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "items",
+        "label": "条目（一行一个）",
+        "type": "textarea",
+        "default": "AI 视觉资源库\n动效可回放\n参数可调\n复制即用",
+        "description": "条目（一行一个）；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "duration",
+        "label": "一圈时长",
+        "type": "range",
+        "default": 26,
+        "description": "跑完一轮的秒数，20–30 秒读起来不慌。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 6,
+        "max": 60,
+        "step": 2,
+        "unit": "s",
+        "constraints": "取值 6–60 s，步长 2"
+      },
+      {
+        "key": "size",
+        "label": "字号",
+        "type": "range",
+        "default": 30,
+        "description": "字号；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 16,
+        "max": 52,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 16–52 px，步长 2"
+      },
+      {
+        "key": "reverse",
+        "label": "反向滚动",
+        "type": "boolean",
+        "default": false,
+        "description": "反向滚动；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "items": "AI 视觉资源库\n动效可回放\n参数可调\n复制即用",
+      "duration": 26,
+      "reverse": false,
+      "size": 30
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "循环，悬停暂停"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "CYBR//UI 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "verified",
+    "label": "CYBR//UI · MIT",
+    "url": "https://github.com/JLTDigital/cybr-ui",
+    "note": "MIT，可随仓库保存并再分发，保留版权与许可声明。"
+  },
+  "source": {
+    "project": "CYBR//UI",
+    "url": "https://cybr-ui.com/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-ticker-marquee",
+  "recommendedUse": "公告、活动信息、关键词带。",
+  "knownIssues": []
+}

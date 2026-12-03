@@ -4,6 +4,8 @@
 > AI署名: WorkBuddy | 2026-12-02 | 补记启动入口修复与 Finder 演示资产登记
 > AI署名: WorkBuddy | 2026-12-02 | 补记 Finder 参数化组件与组件注册表
 > AI署名: Claude | 2026-12-02 | 加入纸艺定格风格、立体书动效与成片
+> AI署名: WorkBuddy | 2026-12-03 | 登记 UI 动效库机械键盘接入
+> AI署名: 豆包 | 2026-12-03 | 登记 28 条网页 UI 动效、口令表与许可边界
 
 ## 0.1.0 — 2026-12-01
 - 建立核心规则、Finder 风格草案、组件展示和静态预览。
@@ -69,3 +71,23 @@
 - 实测：dev 与 `vite preview` 均通过——搜索「立体书」命中唯一卡片、iframe 内 API 存活（38.2s、播放中、零错误）、`fps 12→24` 与字幕开关真实改变画面、变体写入 `data/variants/motion.popup-book/`、详情抽屉 6 项参数与时间线完整。
 
 
+
+## 后续更新 — 2026-12-03（UI 动效库 · 机械键盘）
+- 新增 `motion.ui-keyboard`（机械键盘）：按官方 registry `keyboard-demo` 引入 Aceternity 双文件源码到 gitignore 隔离目录，工作台包装层提供按键音效、按键预览、展台底色与提示四项参数；键帽可点击，实体键盘在组件可见时联动。
+- 键盘音效精灵不在 registry 的 files 内：拉取脚本新增 `binaryAssets`，从官方地址下载 `sound.ogg` 到 `public/sounds/` 并加入 gitignore；`npm run ui:fetch` 现在也会拉二进制资源，缺文件时动画照常运行。
+- 工作台补 `ui:fetch` 脚本命令，安装 `@tabler/icons-react`，新增 `ui-keyboard` 的动效数据、组件注册、manifest、资产索引与口令表条目；包装层用 `MotionConfig reducedMotion="user"` 让预览动画在系统减少动态时降级。
+- 新增 `03-Motion-Design/ui-motion/ui-keyboard.md`：记录别名、参数、状态、减少动态、来源许可与已知问题；受限第三方源码不标为项目自有资产或 Approved。
+- 机械键盘观感调整：默认改为近白底、去掉默认提示文字，包装层新增「键盘大小」参数（默认 1.75×）让键盘在画廊里占约三分之二宽度；新增 `#/keyboard-demo` 原尺寸白底示范页与展台入口，避免 1920×1080 舞台二次缩放导致边缘发虚；示范容器补 `ui-motion-scope`，消除关闭 preflight 后键帽多出的深色描边。
+- 机械键盘标签对齐修正：当前 Edge 把源码的 `items-start/items-end` 解析成 `flow-start/flow-end` 并落到居中，长英文溢出键帽；包装层 `.keyboard-scope` 按行序显式改成 `flex-start/flex-end`，修饰键字号 4px 并左移 8px。现在 esc/tab/caps lock/左 shift 靠左下、delete/return/右 shift 靠右下、左右 command/option/control 靠左且文字完整；第三方源码未改。
+- 键盘对齐再精修：以 fn 字母左边缘为基准，左侧四个长键再左移同一距离形成一条竖线；右侧 delete/return/shift 的文字右边缘各向右移同一距离，与键帽右边缘留白相等且与 fn 左侧留白对称。QA 断言实测左侧竖线 8/8/8/8/8px、右侧留白 8/8/8px。
+- 机械键盘库条目新增 `经验` 参数：以「现象 → 原因 → 做法」记录八条实测踩坑（源码不可改、音效、观感缩放、描边、对齐解析、左右竖线、减少动态、验收方法），同步写入 manifest、条目文档、总索引 `index.json` 与 `meta-extra.json`；AI 调用说明补第 3 步「先读 经验 字段」。
+- 修复 UI 动效文档生成器：键盘条目因缺 meta 被排除在总索引和口令表外，现补 `ui-keyboard` 元数据；生成器对 `manual: true` 的人工维护条目跳过覆盖 manifest/文档，只纳入索引与口令表，避免手写经验被冲掉。
+
+## 后续更新 — 2026-12-03（UI 动效库 · 28 条网页动效）
+- 新增 28 条网页 UI 动效：文字 9（流光、逐字上浮、模糊聚焦、词轮换、解码、故障标题、词翻转、逐词淡入、终端打字）、背景 6（极光、顶部聚光、光束、流星、点阵、数据雨）、卡片与按钮 8（聚光卡片、星轨描边、光泽掠过、磁吸按钮、流光描边、3D 倾斜卡片、悬停卡片组、硬偏移按钮）、列表 5（无限卡片、无缝跑马灯、列表逐条、Dock、滚动条）。源码来自 Aceternity（9）、React Bits（14）、CYBR//UI（5），包装层只在工作台内做参数映射，不重写实现。
+- 引入 Tailwind v4（只引 theme + utilities，不引 preflight）承载第三方 className；`@custom-variant dark` 让 `dark:` 跟随舞台容器；补齐 registry 缺失的 `aurora`、`spotlight`、`meteor` keyframes。
+- 许可：Aceternity 与 React Bits 禁止再分发源码，第三方目录 `08-Third-Party/UI-Motion/` 整体 gitignore，改由 `npm run ui:fetch` 从官方 registry 还原；仓库只提交适配层、manifest、文档与许可说明。CYBR 为 MIT，可随仓库分发。shadcn.io 的 Terminal 走账号 token，公开端点 404，首批用 CYBR 的 `ui-typewriter-terminal` 补位并在文档注明。
+- 修复第三方在 React 19 类型下的不兼容：`useRef<T>()` 补 `null`；Hugeicons 整包预构建产出 8MB 且解析失败，改由 `@/lib/ui-motion-icons` 提供 12 个线性图标的最小替身。两处都由拉取脚本的 `patches` 保证，重新 fetch 不会退回。
+- 生成 `data/manifests/internal/*.json`（28 份）、`03-Motion-Design/ui-motion/*.md`（每条含长什么样、何时用、何时别用、参数表、实现要点、给 AI 的说法、无障碍）、`index.json` 与中文口令表 README；`npm run manifests` 同步总索引。
+- 工作台修复：`ui-motion.css` 的 `@source` 只扫第三方具体子目录（根目录有 node_modules junction，整目录扫描会拖死 dev server）；舞台新增 `.uim-panel-inner > div` 撑满规则，修网格类动效在 flex 居中被压成 0 宽；光束样张按舞台加粗描边（原 0.5px 几乎不可见）；悬停卡片组改用唯一 link 作为 key，消除 492 条重复 key 告警。
+- 验收：`npm run typecheck` 通过，`npm run build` 通过；`scripts/qa-ui-motion.mjs` 覆盖 28 条，全部渲染、无报错、无横向溢出（跑马灯类溢出为滚动本身，属预期）。

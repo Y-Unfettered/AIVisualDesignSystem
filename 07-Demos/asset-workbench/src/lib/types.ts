@@ -1,4 +1,5 @@
 // AI署名: 豆包 | 2026-12-02 | 定义资产 manifest、参数 schema 与变体类型
+// AI署名: WorkBuddy | 2026-12-02 | Finder 升级为组件后移除临时 demo 资产类型
 export type AssetType = "component" | "motion" | "image" | "video" | "audio" | "scene";
 
 export type AssetStatus = "third-party" | "internal" | "draft" | "approved";

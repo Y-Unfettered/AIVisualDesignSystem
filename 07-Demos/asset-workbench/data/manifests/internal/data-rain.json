@@ -1,0 +1,150 @@
+{
+  "id": "motion.ui-data-rain",
+  "legacyId": "ui-data-rain",
+  "name": "数据雨",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "字符列垂直下落，其中一列用强调色；纯装饰，屏幕阅读器完全跳过。",
+  "tags": [
+    "UI 动效",
+    "背景",
+    "生长描画",
+    "对撞并置"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-data-rain.md",
+    "title": "数据雨 · Data Rain",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "title",
+        "label": "主标题",
+        "type": "text",
+        "default": "信号正在写入",
+        "description": "主标题；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "subtitle",
+        "label": "副标题",
+        "type": "text",
+        "default": "雨是背景，标题必须完全不透明。",
+        "description": "副标题；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "columns",
+        "label": "字符列数",
+        "type": "range",
+        "default": 26,
+        "description": "字符列数，和容器宽度一起决定密度。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 8,
+        "max": 48,
+        "step": 2,
+        "constraints": "取值 8–48，步长 2"
+      },
+      {
+        "key": "signal",
+        "label": "强调列位置",
+        "type": "range",
+        "default": 9,
+        "description": "哪一列用强调色，换位置可以避开标题。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "constraints": "取值 0–40，步长 1"
+      },
+      {
+        "key": "titleColor",
+        "label": "标题色",
+        "type": "color",
+        "default": "#f8f9fa",
+        "description": "标题色；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "title": "信号正在写入",
+      "subtitle": "雨是背景，标题必须完全不透明。",
+      "columns": 26,
+      "signal": 9,
+      "titleColor": "#f8f9fa"
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "循环"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "CYBR//UI 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "verified",
+    "label": "CYBR//UI · MIT",
+    "url": "https://github.com/JLTDigital/cybr-ui",
+    "note": "MIT，可随仓库保存并再分发，保留版权与许可声明。"
+  },
+  "source": {
+    "project": "CYBR//UI",
+    "url": "https://cybr-ui.com/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-data-rain",
+  "recommendedUse": "赛博/安全主题、AI 终端风首屏。",
+  "knownIssues": []
+}

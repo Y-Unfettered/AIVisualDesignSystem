@@ -1,0 +1,245 @@
+{
+  "id": "motion.ui-split-text",
+  "legacyId": "ui-split-text",
+  "name": "逐字上浮",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "文字按字符拆开，逐字从下方浮入，可选遮罩与强调色，适合大标题开场。",
+  "tags": [
+    "UI 动效",
+    "文字",
+    "逐条落位",
+    "取景重构"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-split-text.md",
+    "title": "逐字上浮 · Split Text",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "text",
+        "label": "文案",
+        "type": "textarea",
+        "default": "每一个字都自己走上来",
+        "description": "文案；默认值取自第三方组件的公开 props。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "size",
+        "label": "字号",
+        "type": "range",
+        "default": 108,
+        "description": "字号；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 40,
+        "max": 170,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 40–170 px，步长 2"
+      },
+      {
+        "key": "effect",
+        "label": "进场方式",
+        "type": "select",
+        "default": "rise",
+        "description": "进场方式；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "上浮",
+            "value": "rise"
+          },
+          {
+            "label": "淡入",
+            "value": "fade"
+          },
+          {
+            "label": "去模糊",
+            "value": "blur"
+          },
+          {
+            "label": "翻转",
+            "value": "flip"
+          },
+          {
+            "label": "弹出",
+            "value": "pop"
+          },
+          {
+            "label": "斜切",
+            "value": "skew"
+          },
+          {
+            "label": "波浪",
+            "value": "wave"
+          }
+        ],
+        "constraints": "可选：rise / fade / blur / flip / pop / skew / wave"
+      },
+      {
+        "key": "splitType",
+        "label": "拆分单位",
+        "type": "select",
+        "default": "chars",
+        "description": "拆分单位；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "按字",
+            "value": "chars"
+          },
+          {
+            "label": "按词",
+            "value": "words"
+          }
+        ],
+        "constraints": "可选：chars / words"
+      },
+      {
+        "key": "delay",
+        "label": "字间延迟",
+        "type": "range",
+        "default": 45,
+        "description": "相邻两个字的启动间隔，40–60ms 比较自然。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 10,
+        "max": 140,
+        "step": 5,
+        "unit": "ms",
+        "constraints": "取值 10–140 ms，步长 5"
+      },
+      {
+        "key": "duration",
+        "label": "单字时长",
+        "type": "range",
+        "default": 1.1,
+        "description": "单字时长；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 0.2,
+        "max": 2,
+        "step": 0.1,
+        "unit": "s",
+        "constraints": "取值 0.2–2 s，步长 0.1"
+      },
+      {
+        "key": "mask",
+        "label": "遮罩裁切",
+        "type": "boolean",
+        "default": true,
+        "description": "开启后每个字在独立遮罩里上浮，关闭则是整行直接位移。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "color",
+        "label": "文字色",
+        "type": "color",
+        "default": "#f2f4f7",
+        "description": "文字色；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "accent",
+        "label": "强调色",
+        "type": "color",
+        "default": "#ff8a3d",
+        "description": "强调色；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "text": "每一个字都自己走上来",
+      "size": 108,
+      "effect": "rise",
+      "splitType": "chars",
+      "delay": 45,
+      "duration": 1.1,
+      "mask": true,
+      "color": "#f2f4f7",
+      "accent": "#ff8a3d"
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "进入视口或重播时播放一次"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "React Bits 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "React Bits · MIT + Commons Clause",
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
+    "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+  },
+  "source": {
+    "project": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-split-text",
+  "recommendedUse": "首屏大标题、章节标题、发布会口号；4–14 个字最稳。",
+  "knownIssues": [
+    "依赖 GSAP，首帧在字体未加载完时可能按回退字体计算宽度。"
+  ]
+}

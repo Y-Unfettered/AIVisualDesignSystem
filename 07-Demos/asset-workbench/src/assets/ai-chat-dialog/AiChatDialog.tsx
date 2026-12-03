@@ -1,6 +1,8 @@
 // AI署名: 豆包 | 2026-12-02 | 参数化 AI 对话组件与七步时间线引擎
+// AI署名: WorkBuddy | 2026-12-02 | 控制器类型改为共享契约，供组件注册表统一调用
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import manifest from "../../../data/manifests/component/ai-chat-dialog.json";
+import type { ComponentController, ComponentControllerRef, ComponentPhase } from "../../lib/componentTypes";
 
 type Params = Record<string, unknown>;
 
@@ -10,23 +12,12 @@ interface Props {
   paused?: boolean;
   speed?: number;
   onTick?: (state: { time: number; total: number; playing: boolean; phase: string }) => void;
-  controllerRef?: React.MutableRefObject<DialogController | null>;
+  controllerRef?: ComponentControllerRef;
 }
 
-export interface DialogController {
-  play: () => void;
-  pause: () => void;
-  replay: () => void;
-  step: () => void;
-  seek: (time: number) => void;
-}
+export type DialogController = ComponentController;
 
-export interface PlanPhase {
-  key: string;
-  label: string;
-  start: number;
-  end: number;
-}
+export type PlanPhase = ComponentPhase;
 
 export interface Plan {
   phases: PlanPhase[];

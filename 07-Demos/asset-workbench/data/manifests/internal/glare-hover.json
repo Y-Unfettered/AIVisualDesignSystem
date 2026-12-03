@@ -1,0 +1,194 @@
+{
+  "id": "motion.ui-glare-hover",
+  "legacyId": "ui-glare-hover",
+  "name": "光泽掠过",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "悬停时一道斜向高光扫过卡片表面，像塑料或金属反光；只出现一次，不循环。",
+  "tags": [
+    "UI 动效",
+    "卡片与按钮",
+    "扫过点亮",
+    "玻璃虚化"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-glare-hover.md",
+    "title": "光泽掠过 · Glare Hover",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "tag",
+        "label": "角标",
+        "type": "text",
+        "default": "Premium",
+        "description": "角标；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "一道光扫过表面",
+        "description": "标题；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "body",
+        "label": "正文",
+        "type": "textarea",
+        "default": "适合按钮、价格卡、会员卡；只在悬停时出现一次，不循环打扰。",
+        "description": "正文；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "glareColor",
+        "label": "高光色",
+        "type": "color",
+        "default": "#ffffff",
+        "description": "高光色；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "opacity",
+        "label": "高光强度",
+        "type": "range",
+        "default": 0.35,
+        "description": "高光强度，0.25–0.4 比较克制。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "constraints": "取值 0–1，步长 0.05"
+      },
+      {
+        "key": "angle",
+        "label": "扫光角度",
+        "type": "range",
+        "default": -30,
+        "description": "光带倾斜角度，-30° 最像塑料反光。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": -80,
+        "max": 80,
+        "step": 5,
+        "unit": "°",
+        "constraints": "取值 -80–80 °，步长 5"
+      },
+      {
+        "key": "glareSize",
+        "label": "光带宽度",
+        "type": "range",
+        "default": 220,
+        "description": "光带宽度；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 80,
+        "max": 400,
+        "step": 10,
+        "unit": "px",
+        "constraints": "取值 80–400 px，步长 10"
+      },
+      {
+        "key": "duration",
+        "label": "扫过时长",
+        "type": "range",
+        "default": 800,
+        "description": "扫过时长；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 300,
+        "max": 2000,
+        "step": 100,
+        "unit": "ms",
+        "constraints": "取值 300–2000 ms，步长 100"
+      }
+    ],
+    "defaults": {
+      "tag": "Premium",
+      "title": "一道光扫过表面",
+      "body": "适合按钮、价格卡、会员卡；只在悬停时出现一次，不循环打扰。",
+      "glareColor": "#ffffff",
+      "opacity": 0.35,
+      "angle": -30,
+      "glareSize": 220,
+      "duration": 800
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "悬停触发一次"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "React Bits 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "React Bits · MIT + Commons Clause",
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
+    "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+  },
+  "source": {
+    "project": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-glare-hover",
+  "recommendedUse": "会员卡、价格卡、实物感卡片；静态时保持干净。",
+  "knownIssues": []
+}

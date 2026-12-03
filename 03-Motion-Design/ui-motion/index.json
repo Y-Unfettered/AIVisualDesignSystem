@@ -1,0 +1,806 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03",
+  "note": "UI 动效口令表：id 是唯一标识，aliases 是用户可能说的中文/英文口语。先按 aliases 或 keywords 命中，再读对应 manifest 的参数。",
+  "library": "03-Motion-Design/ui-motion/",
+  "workbench": "07-Demos/asset-workbench/#/motion",
+  "effects": [
+    {
+      "id": "ui-shiny-text",
+      "name": "流光文字",
+      "en": "Shiny Text",
+      "category": "文字",
+      "aliases": [
+        "流光字",
+        "扫光文字",
+        "金属扫光",
+        "shiny text",
+        "扫光"
+      ],
+      "trigger": "自动循环，悬停可暂停",
+      "summary": "一条柔光从左到右扫过文字表面，暗底上的金属/玻璃质感；悬停可暂停。",
+      "params": [
+        "text",
+        "size",
+        "color",
+        "shineColor",
+        "speed",
+        "angle",
+        "shineWidth",
+        "softness",
+        "glow",
+        "direction",
+        "pauseOnHover"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-shiny-text.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/shiny-text.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-split-text",
+      "name": "逐字上浮",
+      "en": "Split Text",
+      "category": "文字",
+      "aliases": [
+        "逐字上浮",
+        "文字上浮",
+        "split text",
+        "字一个个出来"
+      ],
+      "trigger": "进入视口或重播时播放一次",
+      "summary": "文字按字符拆开，逐字从下方浮入，可选遮罩与强调色，适合大标题开场。",
+      "params": [
+        "text",
+        "size",
+        "effect",
+        "splitType",
+        "delay",
+        "duration",
+        "mask",
+        "color",
+        "accent"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-split-text.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/split-text.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-blur-text",
+      "name": "模糊聚焦",
+      "en": "Blur Text",
+      "category": "文字",
+      "aliases": [
+        "模糊聚焦",
+        "对焦文字",
+        "blur text",
+        "从模糊变清楚"
+      ],
+      "trigger": "进入视口或重播时播放一次",
+      "summary": "按词或按字从模糊、位移状态收紧到清晰，像镜头对焦；适合副标题和段落开场。",
+      "params": [
+        "text",
+        "size",
+        "effect",
+        "animateBy",
+        "direction",
+        "delay",
+        "blur",
+        "distance",
+        "color"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-blur-text.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/blur-text.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-rotating-text",
+      "name": "词轮换",
+      "en": "Rotating Text",
+      "category": "文字",
+      "aliases": [
+        "词轮换",
+        "轮播词",
+        "rotating text",
+        "卖点轮换"
+      ],
+      "trigger": "自动循环",
+      "summary": "固定前缀后跟一个不断替换的词，可高亮、可换进场方式，适合标题里轮换卖点。",
+      "params": [
+        "prefix",
+        "texts",
+        "size",
+        "interval",
+        "effect",
+        "direction",
+        "highlight",
+        "accent",
+        "color",
+        "prefixColor"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-rotating-text.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/rotating-text.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-decrypted-text",
+      "name": "解码文字",
+      "en": "Decrypted Text",
+      "category": "文字",
+      "aliases": [
+        "解码文字",
+        "乱码落定",
+        "黑客文字",
+        "decrypted text",
+        "字符解码"
+      ],
+      "trigger": "进入视口播放一次，悬停可再次触发",
+      "summary": "乱码从左到右逐位落定成真实文案，带终端/密码气质；HUD 类全屏动效首屏常用。",
+      "params": [
+        "text",
+        "size",
+        "speed",
+        "iterations",
+        "reveal",
+        "characters",
+        "effect",
+        "scrambleColor",
+        "color"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-decrypted-text.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/decrypted-text.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-glitch-heading",
+      "name": "故障标题",
+      "en": "Glitch Heading",
+      "category": "文字",
+      "aliases": [
+        "故障标题",
+        "故障字",
+        "glitch heading",
+        "赛博朋克标题",
+        "撕裂字"
+      ],
+      "trigger": "每 3.2 秒一次短促爆发",
+      "summary": "标题每 3.2 秒撕裂成红青两色错位切片，短促爆发而非持续闪烁；赛博朋克风。",
+      "params": [
+        "text",
+        "size",
+        "color"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-glitch-heading.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/glitch-heading.json",
+      "source": "cybr"
+    },
+    {
+      "id": "ui-flip-words",
+      "name": "词翻转",
+      "en": "Flip Words",
+      "category": "文字",
+      "aliases": [
+        "词翻转",
+        "翻转词",
+        "flip words",
+        "关键词轮换"
+      ],
+      "trigger": "自动循环",
+      "summary": "标题里的关键词按节奏替换，旧词上移淡出、新词从下方进入，适合轮换卖点。",
+      "params": [
+        "prefix",
+        "words",
+        "size",
+        "duration",
+        "color"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-flip-words.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/flip-words.json",
+      "source": "aceternity"
+    },
+    {
+      "id": "ui-text-generate",
+      "name": "逐词淡入",
+      "en": "Text Generate",
+      "category": "文字",
+      "aliases": [
+        "逐词淡入",
+        "文字生成",
+        "text generate",
+        "ai 打字感"
+      ],
+      "trigger": "进入视口播放一次",
+      "summary": "段落按词依次从模糊和低透明度进入，像 AI 正在生成回答；适合正文开场。",
+      "params": [
+        "text",
+        "size",
+        "duration",
+        "filter",
+        "color"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-text-generate.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/text-generate.json",
+      "source": "aceternity"
+    },
+    {
+      "id": "ui-typewriter-terminal",
+      "name": "终端打字",
+      "en": "Typewriter Terminal",
+      "category": "文字",
+      "aliases": [
+        "终端打字",
+        "命令行打字",
+        "terminal",
+        "终端输出",
+        "构建日志"
+      ],
+      "trigger": "进入视口播放一次",
+      "summary": "终端窗口按行打印命令与输出，带块状光标，模拟构建、测试或 AI 流式输出。",
+      "params": [
+        "lines",
+        "cps",
+        "prompt",
+        "size"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-typewriter-terminal.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/typewriter-terminal.json",
+      "source": "cybr"
+    },
+    {
+      "id": "ui-keyboard",
+      "name": "机械键盘",
+      "en": "Keyboard",
+      "category": "交互",
+      "aliases": [
+        "键盘",
+        "按键键盘",
+        "键帽",
+        "敲键盘",
+        "keyboard"
+      ],
+      "trigger": "点击键帽或按实体键盘，按下与抬起各触发一次",
+      "summary": "可点击的键帽与实体键盘联动，按下/抬起分段发声，并显示最近一次按键。",
+      "params": [
+        "enableSound",
+        "showPreview",
+        "stageTheme",
+        "scale",
+        "caption"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-keyboard.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/keyboard.json",
+      "source": "aceternity",
+      "经验": {
+        "note": "本条由人工维护：manifest 与文档里有大量实测适配结论，生成器只把它纳入 index.json 与 README，不要覆盖这两个文件。",
+        "items": [
+          {
+            "topic": "第三方源码不可改",
+            "symptom": "想直接改 keycap 的工具类或音效逻辑",
+            "cause": "Aceternity License 禁止再分发源文件，源码在 gitignore 的 08-Third-Party/UI-Motion/ 里，重跑 ui:fetch 会被还原",
+            "fix": "所有改动只写在包装层 src/assets/ui-motion/keyboard.tsx 与 ui-motion.css 的 .keyboard-scope 里"
+          },
+          {
+            "topic": "音效缺失",
+            "symptom": "enableSound=true 但没有声音",
+            "cause": "sound.ogg 不在 registry 的 files 里，且浏览器要求用户手势解锁音频",
+            "fix": "catalog.json 的 binaryAssets 下载 public/sounds/sound.ogg；首次点击/按键后才发声，自动预览默认静音是正常现象"
+          },
+          {
+            "topic": "观感偏小发虚",
+            "symptom": "画廊预览里键盘只占三分之一宽、边缘发糊",
+            "cause": "工作台把 1920×1080 舞台整体缩到小预览",
+            "fix": "默认浅底 #fafafa、提示留空、scale 参数默认 1.75×；要对照官方演示用 #/keyboard-demo 原尺寸页"
+          },
+          {
+            "topic": "键帽深色描边",
+            "symptom": "键帽出现浏览器默认的深色边框",
+            "cause": "工作台关闭了 Tailwind preflight，button 保留 UA 边框",
+            "fix": "示范容器加 ui-motion-scope class，由 @layer base 重置 border"
+          },
+          {
+            "topic": "标签对齐解析",
+            "symptom": "esc/tab/caps/shift 与左右修饰键标签居中，长英文溢出键帽",
+            "cause": "当前 Edge 把源码 items-start/items-end 算成 flow-start/flow-end 并落到居中",
+            "fix": ".keyboard-scope 按行序用 flex-start/flex-end !important；修饰键字号 4px、nowrap、margin-left -8px"
+          },
+          {
+            "topic": "左右竖线与等距",
+            "symptom": "左侧长键与 fn 字母左边缘不齐；右侧 delete/return/shift 右留白不等",
+            "cause": "仅靠 padding 无法与 fn 的位移基准对齐",
+            "fix": "以 fn 字母左边缘为基准：左侧长键 margin-left -8px，右侧长键 margin-right -8px；实测两侧留白同为 8px"
+          },
+          {
+            "topic": "减少动态",
+            "symptom": "系统开启减少动态后预览动画仍在动",
+            "cause": "源码未声明 Motion 的 reduced-motion 处理",
+            "fix": "包装层套 MotionConfig reducedMotion=user；CSS 过渡由 .uim-stage 兜底"
+          },
+          {
+            "topic": "验收方法",
+            "symptom": "肉眼判断对齐容易漏",
+            "cause": "预览缩放会放大或掩盖 1–2px 偏差",
+            "fix": "跑 .qa/keyboard-qa.mjs：断言左侧竖线与右侧留白差值 ≤1px、修饰键零溢出，再跑 typecheck/build"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-aurora",
+      "name": "极光背景",
+      "en": "Aurora Background",
+      "category": "背景",
+      "aliases": [
+        "极光",
+        "极光背景",
+        "aurora",
+        "氛围渐变",
+        "彩色雾"
+      ],
+      "trigger": "自动循环",
+      "summary": "大面积柔和色带缓慢漂移，像北极光铺在深色底上；只做氛围，不承担信息。",
+      "params": [
+        "title",
+        "subtitle",
+        "titleColor",
+        "opacity",
+        "titleSize"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-aurora.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/aurora.json",
+      "source": "aceternity"
+    },
+    {
+      "id": "ui-spotlight",
+      "name": "顶部聚光",
+      "en": "Spotlight",
+      "category": "背景",
+      "aliases": [
+        "顶部聚光",
+        "聚光灯",
+        "spotlight",
+        "斜射光",
+        "一束光"
+      ],
+      "trigger": "进场播放一次（约 2 秒）",
+      "summary": "一束椭圆柔光从左上斜射下来，进场时放大淡入；给标题压一个明确光源。",
+      "params": [
+        "title",
+        "subtitle",
+        "fill",
+        "titleColor"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-spotlight.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/spotlight.json",
+      "source": "aceternity"
+    },
+    {
+      "id": "ui-beams",
+      "name": "光束",
+      "en": "Background Beams",
+      "category": "背景",
+      "aliases": [
+        "光束",
+        "背景光束",
+        "beams",
+        "斜线光",
+        "光线路径"
+      ],
+      "trigger": "进场逐条描画一次",
+      "summary": "一组斜向光线依次描画，静态时留下细线纹理；深色首屏的结构感来源。",
+      "params": [
+        "title",
+        "subtitle",
+        "titleColor",
+        "opacity"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-beams.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/beams.json",
+      "source": "aceternity"
+    },
+    {
+      "id": "ui-meteors",
+      "name": "流星",
+      "en": "Meteors",
+      "category": "背景",
+      "aliases": [
+        "流星",
+        "流星雨",
+        "meteors",
+        "划过光点"
+      ],
+      "trigger": "循环",
+      "summary": "若干短光点斜向划过并拖尾，适合星空、发布倒计时或“正在发生”的氛围。",
+      "params": [
+        "title",
+        "subtitle",
+        "count",
+        "titleColor"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-meteors.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/meteors.json",
+      "source": "aceternity"
+    },
+    {
+      "id": "ui-dot-grid",
+      "name": "呼吸点阵",
+      "en": "Dot Grid",
+      "category": "背景",
+      "aliases": [
+        "点阵",
+        "呼吸点阵",
+        "dot grid",
+        "互动点阵",
+        "鼠标推开点"
+      ],
+      "trigger": "指针交互 + 点击冲击",
+      "summary": "指针靠近时附近的点被推开再弹回，点击产生一次冲击波；交互式背景。",
+      "params": [
+        "title",
+        "subtitle",
+        "dotSize",
+        "gap",
+        "baseColor",
+        "activeColor",
+        "proximity",
+        "shockRadius",
+        "shockStrength",
+        "returnDuration",
+        "titleColor"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-dot-grid.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/dot-grid.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-data-rain",
+      "name": "数据雨",
+      "en": "Data Rain",
+      "category": "背景",
+      "aliases": [
+        "数据雨",
+        "字符雨",
+        "matrix",
+        "代码雨",
+        "黑客背景"
+      ],
+      "trigger": "循环",
+      "summary": "字符列垂直下落，其中一列用强调色；纯装饰，屏幕阅读器完全跳过。",
+      "params": [
+        "title",
+        "subtitle",
+        "columns",
+        "signal",
+        "titleColor"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-data-rain.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/data-rain.json",
+      "source": "cybr"
+    },
+    {
+      "id": "ui-spotlight-card",
+      "name": "聚光卡片",
+      "en": "Spotlight Card",
+      "category": "卡片与按钮",
+      "aliases": [
+        "聚光卡片",
+        "鼠标光斑卡片",
+        "spotlight card",
+        "跟随光",
+        "卡片高光"
+      ],
+      "trigger": "指针悬停跟随",
+      "summary": "指针在卡片上移动时，一片柔光跟着走并带亮描边；离开后缓慢回落。",
+      "params": [
+        "tag",
+        "title",
+        "body",
+        "spotlightColor",
+        "intensity",
+        "size",
+        "softness",
+        "borderGlow"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-spotlight-card.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/spotlight-card.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-star-border",
+      "name": "星轨描边",
+      "en": "Star Border",
+      "category": "卡片与按钮",
+      "aliases": [
+        "星轨描边",
+        "星点边框",
+        "star border",
+        "跑马边框",
+        "流光按钮"
+      ],
+      "trigger": "自动循环 + 悬停增亮",
+      "summary": "一条带星点的光轨沿按钮边框循环跑动，悬停时变亮；适合主行动按钮。",
+      "params": [
+        "label",
+        "color",
+        "trailColor",
+        "duration",
+        "thickness",
+        "radius",
+        "stars",
+        "glow"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-star-border.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/star-border.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-glare-hover",
+      "name": "光泽掠过",
+      "en": "Glare Hover",
+      "category": "卡片与按钮",
+      "aliases": [
+        "光泽掠过",
+        "扫光卡片",
+        "glare hover",
+        "反光",
+        "高光扫过"
+      ],
+      "trigger": "悬停触发一次",
+      "summary": "悬停时一道斜向高光扫过卡片表面，像塑料或金属反光；只出现一次，不循环。",
+      "params": [
+        "tag",
+        "title",
+        "body",
+        "glareColor",
+        "opacity",
+        "angle",
+        "glareSize",
+        "duration"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-glare-hover.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/glare-hover.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-magnet",
+      "name": "磁吸按钮",
+      "en": "Magnet",
+      "category": "卡片与按钮",
+      "aliases": [
+        "磁吸按钮",
+        "磁铁按钮",
+        "magnet",
+        "吸附按钮",
+        "跟手按钮"
+      ],
+      "trigger": "指针进入吸附范围",
+      "summary": "指针进入按钮周边的引力场时，按钮向指针方向偏移并轻微倾斜，离开后弹回。",
+      "params": [
+        "label",
+        "color",
+        "padding",
+        "strength",
+        "maxOffset",
+        "tilt",
+        "scale",
+        "axis"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-magnet.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/magnet.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-moving-border",
+      "name": "流光描边",
+      "en": "Moving Border",
+      "category": "卡片与按钮",
+      "aliases": [
+        "流光描边",
+        "流动边框",
+        "moving border",
+        "跑马灯边框",
+        "轮廓光"
+      ],
+      "trigger": "自动循环",
+      "summary": "一粒高光沿圆角矩形边框匀速绕行，形成流动的轮廓光；适合深色主按钮。",
+      "params": [
+        "label",
+        "color",
+        "duration",
+        "radius"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-moving-border.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/moving-border.json",
+      "source": "aceternity"
+    },
+    {
+      "id": "ui-tilt-card",
+      "name": "3D 倾斜卡片",
+      "en": "3D Card",
+      "category": "卡片与按钮",
+      "aliases": [
+        "3D 倾斜卡片",
+        "倾斜卡片",
+        "3d card",
+        "跟随鼠标倾斜",
+        "立体卡片"
+      ],
+      "trigger": "指针悬停",
+      "summary": "卡片跟随指针做 rotateX/rotateY，内部元素按 Z 轴分层浮起；离开后归位。",
+      "params": [
+        "title",
+        "body",
+        "color",
+        "depth"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-tilt-card.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/tilt-card.json",
+      "source": "aceternity"
+    },
+    {
+      "id": "ui-card-hover-group",
+      "name": "悬停卡片组",
+      "en": "Card Hover Effect",
+      "category": "卡片与按钮",
+      "aliases": [
+        "悬停卡片组",
+        "卡片网格高亮",
+        "card hover",
+        "跟随高亮"
+      ],
+      "trigger": "指针悬停",
+      "summary": "多列卡片共享一个跟随指针的柔光背景，悬停时当前卡片的边框与背景被点亮。",
+      "params": [
+        "items"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-card-hover-group.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/card-hover-group.json",
+      "source": "aceternity"
+    },
+    {
+      "id": "ui-hard-offset-button",
+      "name": "硬偏移按钮",
+      "en": "Hard Offset Button",
+      "category": "卡片与按钮",
+      "aliases": [
+        "硬偏移按钮",
+        "实心阴影按钮",
+        "hard offset",
+        "赛博按钮",
+        "按下感"
+      ],
+      "trigger": "悬停 / 按下",
+      "summary": "悬停时按钮整体右下位移、实心阴影消失，像被按进纸面；工业/赛博风。",
+      "params": [
+        "label",
+        "size"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-hard-offset-button.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/hard-offset-button.json",
+      "source": "cybr"
+    },
+    {
+      "id": "ui-infinite-cards",
+      "name": "无限卡片",
+      "en": "Infinite Moving Cards",
+      "category": "列表",
+      "aliases": [
+        "无限卡片",
+        "卡片循环",
+        "infinite cards",
+        "口碑滚动",
+        "自动横滑"
+      ],
+      "trigger": "循环",
+      "summary": "一排卡片首尾相接横向循环，悬停暂停；适合口碑、日志、功能条。",
+      "params": [
+        "items",
+        "direction",
+        "speed",
+        "pause"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-infinite-cards.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/infinite-cards.json",
+      "source": "aceternity"
+    },
+    {
+      "id": "ui-logo-loop",
+      "name": "无缝跑马灯",
+      "en": "Logo Loop",
+      "category": "列表",
+      "aliases": [
+        "无缝跑马灯",
+        "logo 墙",
+        "logo loop",
+        "客户 logo 滚动",
+        "循环滚动"
+      ],
+      "trigger": "循环",
+      "summary": "内容首尾相接循环滚动，两端渐隐；适合客户 logo、关键词带。",
+      "params": [
+        "items",
+        "speed",
+        "direction",
+        "gap",
+        "height",
+        "pause"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-logo-loop.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/logo-loop.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-animated-list",
+      "name": "列表逐条进入",
+      "en": "Animated List",
+      "category": "列表",
+      "aliases": [
+        "列表逐条进入",
+        "列表弹入",
+        "animated list",
+        "条目动画",
+        "消息列表"
+      ],
+      "trigger": "进场 + 悬停 / 方向键",
+      "summary": "条目依次弹入，悬停或方向键切换时高亮当前项，上下有渐隐遮罩。",
+      "params": [
+        "items",
+        "animation",
+        "stagger",
+        "selectOnHover"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-animated-list.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/animated-list.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-dock",
+      "name": "Dock 放大",
+      "en": "Dock",
+      "category": "列表",
+      "aliases": [
+        "dock",
+        "底部 dock",
+        "图标放大",
+        "mac dock",
+        "磁吸图标栏"
+      ],
+      "trigger": "指针靠近",
+      "summary": "指针靠近时图标按距离放大并上浮，离开后回弹；适合工具入口。",
+      "params": [
+        "items",
+        "baseSize",
+        "magnification",
+        "distance",
+        "panelHeight",
+        "gap",
+        "accent"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-dock.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/dock.json",
+      "source": "reactbits"
+    },
+    {
+      "id": "ui-ticker-marquee",
+      "name": "滚动条",
+      "en": "Ticker Marquee",
+      "category": "列表",
+      "aliases": [
+        "滚动条",
+        "跑马灯",
+        "ticker",
+        "公告滚动",
+        "循环字幕"
+      ],
+      "trigger": "循环，悬停暂停",
+      "summary": "横向循环滚动，条目之间用菱形分隔，悬停可暂停；用于公告与关键词带。",
+      "params": [
+        "items",
+        "duration",
+        "size",
+        "reverse"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-ticker-marquee.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/ticker-marquee.json",
+      "source": "cybr"
+    }
+  ]
+}

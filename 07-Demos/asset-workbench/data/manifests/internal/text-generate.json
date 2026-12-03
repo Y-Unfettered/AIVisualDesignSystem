@@ -1,0 +1,154 @@
+{
+  "id": "motion.ui-text-generate",
+  "legacyId": "ui-text-generate",
+  "name": "逐词淡入",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "段落按词依次从模糊和低透明度进入，像 AI 正在生成回答；适合正文开场。",
+  "tags": [
+    "UI 动效",
+    "文字",
+    "逐条落位",
+    "玻璃虚化"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-text-generate.md",
+    "title": "逐词淡入 · Text Generate",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "text",
+        "label": "文案",
+        "type": "textarea",
+        "default": "一段话，一个字一个字地醒过来。",
+        "description": "文案；默认值取自第三方组件的公开 props。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "size",
+        "label": "字号",
+        "type": "range",
+        "default": 56,
+        "description": "字号；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 24,
+        "max": 90,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 24–90 px，步长 2"
+      },
+      {
+        "key": "duration",
+        "label": "单词时长",
+        "type": "range",
+        "default": 0.6,
+        "description": "单个词的淡入时长，0.4–0.8 秒比较稳。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "s",
+        "constraints": "取值 0.1–2 s，步长 0.1"
+      },
+      {
+        "key": "filter",
+        "label": "去模糊",
+        "type": "boolean",
+        "default": true,
+        "description": "是否同时去模糊，关掉只剩透明度变化。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "color",
+        "label": "文字色",
+        "type": "color",
+        "default": "#f2f4f7",
+        "description": "文字色；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "text": "一段话，一个字一个字地醒过来。",
+      "size": 56,
+      "duration": 0.6,
+      "filter": true,
+      "color": "#f2f4f7"
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "进入视口播放一次"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "Aceternity UI 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "Aceternity UI · Aceternity License",
+    "url": "https://ui.aceternity.com/licence",
+    "note": "允许用于自用与客户项目，禁止再分发源文件、禁止做成模板在市场售卖。"
+  },
+  "source": {
+    "project": "Aceternity UI",
+    "url": "https://ui.aceternity.com/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-text-generate",
+  "recommendedUse": "AI 产品的回答展示、功能介绍段落、需要“正在生成”的叙事。",
+  "knownIssues": [
+    "中文按字拆开后，标点也会单独成为一节，长段落建议按句使用。"
+  ]
+}

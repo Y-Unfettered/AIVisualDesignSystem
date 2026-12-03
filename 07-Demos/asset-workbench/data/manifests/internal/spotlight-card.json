@@ -1,0 +1,192 @@
+{
+  "id": "motion.ui-spotlight-card",
+  "legacyId": "ui-spotlight-card",
+  "name": "聚光卡片",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "指针在卡片上移动时，一片柔光跟着走并带亮描边；离开后缓慢回落。",
+  "tags": [
+    "UI 动效",
+    "卡片与按钮",
+    "扫过点亮",
+    "玻璃虚化"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-spotlight-card.md",
+    "title": "聚光卡片 · Spotlight Card",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "tag",
+        "label": "角标",
+        "type": "text",
+        "default": "Workspace",
+        "description": "角标；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "鼠标到哪里，光跟到哪里",
+        "description": "标题；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "body",
+        "label": "正文",
+        "type": "textarea",
+        "default": "光斑只加亮卡片表层和描边，不改变内容颜色；离开后柔和回落。",
+        "description": "正文；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "spotlightColor",
+        "label": "光斑色",
+        "type": "color",
+        "default": "#ff8a3d",
+        "description": "光斑色；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "intensity",
+        "label": "强度",
+        "type": "range",
+        "default": 0.9,
+        "description": "光斑亮度，0.6–0.9 之间最像材质反光。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0.2,
+        "max": 1,
+        "step": 0.05,
+        "constraints": "取值 0.2–1，步长 0.05"
+      },
+      {
+        "key": "size",
+        "label": "光斑大小",
+        "type": "range",
+        "default": 55,
+        "description": "光斑大小；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 20,
+        "max": 90,
+        "step": 5,
+        "unit": "%",
+        "constraints": "取值 20–90 %，步长 5"
+      },
+      {
+        "key": "softness",
+        "label": "边缘柔和",
+        "type": "range",
+        "default": 0.7,
+        "description": "边缘柔和；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "constraints": "取值 0–1，步长 0.05"
+      },
+      {
+        "key": "borderGlow",
+        "label": "描边发光",
+        "type": "range",
+        "default": 0.55,
+        "description": "描边被照亮的程度，过高会像发光边框。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "constraints": "取值 0–1，步长 0.05"
+      }
+    ],
+    "defaults": {
+      "tag": "Workspace",
+      "title": "鼠标到哪里，光跟到哪里",
+      "body": "光斑只加亮卡片表层和描边，不改变内容颜色；离开后柔和回落。",
+      "spotlightColor": "#ff8a3d",
+      "intensity": 0.9,
+      "size": 55,
+      "softness": 0.7,
+      "borderGlow": 0.55
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "指针悬停跟随"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "React Bits 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "React Bits · MIT + Commons Clause",
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
+    "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+  },
+  "source": {
+    "project": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-spotlight-card",
+  "recommendedUse": "功能卡、价格卡、作品卡；深色底最明显。",
+  "knownIssues": []
+}

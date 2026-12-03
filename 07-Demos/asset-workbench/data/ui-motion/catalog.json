@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03",
+  "note": "UI 动效源目录。registry 字段是官方 registry 的条目名，改名前先跑 npm run ui:fetch 验证。",
+  "sources": {
+    "reactbits": {
+      "label": "React Bits",
+      "homepage": "https://www.reactbits.dev/",
+      "endpoint": "https://reactbits.dev/r/{registry}.json",
+      "license": "MIT + Commons Clause",
+      "licenseUrl": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
+      "redistribute": false,
+      "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+    },
+    "aceternity": {
+      "label": "Aceternity UI",
+      "homepage": "https://ui.aceternity.com/",
+      "endpoint": "https://ui.aceternity.com/registry/{registry}.json",
+      "license": "Aceternity License",
+      "licenseUrl": "https://ui.aceternity.com/licence",
+      "redistribute": false,
+      "note": "允许用于自用与客户项目，禁止再分发源文件、禁止做成模板在市场售卖。"
+    },
+    "cybr": {
+      "label": "CYBR//UI",
+      "homepage": "https://cybr-ui.com/",
+      "endpoint": "https://cybr-ui.com/r/{registry}.json",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/JLTDigital/cybr-ui",
+      "redistribute": true,
+      "note": "MIT，可随仓库保存并再分发，保留版权与许可声明。"
+    }
+  },
+  "effects": [
+    { "id": "ui-shiny-text", "source": "reactbits", "registry": "ShinyText-TS-CSS" },
+    { "id": "ui-split-text", "source": "reactbits", "registry": "SplitText-TS-CSS" },
+    { "id": "ui-blur-text", "source": "reactbits", "registry": "BlurText-TS-CSS" },
+    { "id": "ui-rotating-text", "source": "reactbits", "registry": "RotatingText-TS-CSS" },
+    { "id": "ui-decrypted-text", "source": "reactbits", "registry": "DecryptedText-TS-CSS" },
+    { "id": "ui-glitch-heading", "source": "cybr", "registry": "glitch-heading" },
+    { "id": "ui-flip-words", "source": "aceternity", "registry": "flip-words" },
+    { "id": "ui-text-generate", "source": "aceternity", "registry": "text-generate-effect" },
+    { "id": "ui-typewriter-terminal", "source": "cybr", "registry": "typewriter-terminal" },
+    { "id": "ui-aurora", "source": "aceternity", "registry": "aurora-background" },
+    { "id": "ui-spotlight", "source": "aceternity", "registry": "spotlight" },
+    { "id": "ui-beams", "source": "aceternity", "registry": "background-beams" },
+    { "id": "ui-meteors", "source": "aceternity", "registry": "meteors" },
+    { "id": "ui-dot-grid", "source": "reactbits", "registry": "DotGrid-TS-CSS" },
+    { "id": "ui-data-rain", "source": "cybr", "registry": "data-rain" },
+    { "id": "ui-spotlight-card", "source": "reactbits", "registry": "SpotlightCard-TS-CSS" },
+    { "id": "ui-star-border", "source": "reactbits", "registry": "StarBorder-TS-CSS" },
+    { "id": "ui-glare-hover", "source": "reactbits", "registry": "GlareHover-TS-CSS" },
+    { "id": "ui-magnet", "source": "reactbits", "registry": "Magnet-TS-CSS" },
+    { "id": "ui-moving-border", "source": "aceternity", "registry": "moving-border" },
+    { "id": "ui-tilt-card", "source": "aceternity", "registry": "3d-card" },
+    { "id": "ui-card-hover-group", "source": "aceternity", "registry": "card-hover-effect" },
+    { "id": "ui-hard-offset-button", "source": "cybr", "registry": "hard-offset-button" },
+    { "id": "ui-infinite-cards", "source": "aceternity", "registry": "infinite-moving-cards" },
+    { "id": "ui-logo-loop", "source": "reactbits", "registry": "LogoLoop-TS-CSS" },
+    { "id": "ui-animated-list", "source": "reactbits", "registry": "AnimatedList-TS-CSS" },
+    { "id": "ui-dock", "source": "reactbits", "registry": "Dock-TS-CSS" },
+    { "id": "ui-ticker-marquee", "source": "cybr", "registry": "ticker-marquee" },
+    { "id": "ui-keyboard", "source": "aceternity", "registry": "keyboard-demo" }
+  ],
+  "binaryAssets": [
+    {
+      "effect": "ui-keyboard",
+      "url": "https://ui.aceternity.com/sounds/sound.ogg",
+      "target": "public/sounds/sound.ogg",
+      "note": "键盘按下/抬起音效精灵；Aceternity 受限资源，仅本地保存，不进公开仓库。"
+    }
+  ],
+  "cybrShared": [
+    { "registry": "tokens", "target": "cybr/styles/tokens.css" },
+    { "registry": "effects", "target": "cybr/styles/effects.css" }
+  ]
+}

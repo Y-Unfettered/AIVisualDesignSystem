@@ -1,4 +1,6 @@
 // AI署名: 豆包 | 2026-12-02 | 工作台外壳：导航、检索筛选、详情与开发画廊路由
+// AI署名: WorkBuddy | 2026-12-02 | Finder 升级为组件后移除临时演示导航项
+// AI署名: WorkBuddy | 2026-12-03 | 新增键盘原尺寸示范路由
 import React, { useEffect, useMemo, useState } from "react";
 import { AssetCard } from "./components/AssetCard";
 import { DetailDrawer } from "./components/DetailDrawer";
@@ -8,9 +10,10 @@ import { Scenes } from "./components/Scenes";
 import { allTags, applyAssetOverride, mergeAssets, searchAssets, SEEDED_OVERRIDES, type OverrideMap } from "./lib/assets";
 import { initStore, modeLabel, store, type StorageMode } from "./lib/store";
 import { EFFECT_COUNT } from "./lib/motion";
+import { KeyboardFullDemo } from "./assets/ui-motion/KeyboardFullDemo";
 import type { AssetManifest, AssetType, SceneRecord, Variant } from "./lib/types";
 
-type View = "all" | "component" | "motion" | "library" | "scenes" | "gallery";
+type View = "all" | "component" | "motion" | "library" | "scenes" | "gallery" | "keyboard-demo";
 
 interface Route {
   view: View;
@@ -64,6 +67,7 @@ function ToastCard({ message, onClose }: { message: string; onClose: () => void 
 
 function parseHash(hash: string): Route {
   const value = hash.replace(/^#\//, "") || "all";
+  if (value === "keyboard-demo") return { view: "keyboard-demo" };
   if (value.startsWith("gallery/")) return { view: "gallery", assetId: decodeURIComponent(value.slice("gallery/".length)) };
   if (value === "component" || value === "motion" || value === "library" || value === "scenes") return { view: value };
   return { view: "all" };
@@ -179,6 +183,10 @@ export function App() {
   const refreshCounts = (assetId: string, count: number) => {
     setCounts((prev) => ({ ...prev, [assetId]: count }));
   };
+
+  if (route.view === "keyboard-demo") {
+    return <KeyboardFullDemo onBack={() => navigate("motion")} />;
+  }
 
   if (route.view === "gallery" && galleryAsset) {
     return (

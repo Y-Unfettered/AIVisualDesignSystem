@@ -1,6 +1,8 @@
 // AI署名: 豆包 | 2026-12-02 | 开发画廊：画布、参数检查器、时间线与变体保存
+// AI署名: WorkBuddy | 2026-12-02 | 通过组件注册表渲染不同组件，支持 Finder 文件窗口
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { AiChatDialog, buildPlan, type DialogController } from "../assets/ai-chat-dialog/AiChatDialog";
+import { resolveComponent } from "../lib/componentRegistry";
+import type { ComponentController } from "../lib/componentTypes";
 import { MotionStage } from "./MotionStage";
 import { Inspector } from "./Inspector";
 import { applyOverrides, coerceParam, defaultParams, migrateVariant, paramsEqual } from "../lib/params";
@@ -35,6 +37,7 @@ function makeId(prefix: string) {
 }
 
 export function Gallery({ asset, storageMode, onBack, onToast, onVariantsChanged }: Props) {
+  const { Component: PreviewComponent, buildPlan } = useMemo(() => resolveComponent(asset), [asset]);
   const defaults = useMemo(() => defaultParams(asset), [asset]);
   const [params, setParams] = useState<Record<string, unknown>>(() => defaultParams(asset));
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -52,14 +55,14 @@ export function Gallery({ asset, storageMode, onBack, onToast, onVariantsChanged
   const [migrationNotice, setMigrationNotice] = useState<{ dropped: string[]; schemaChanged: boolean } | null>(null);
   const [compare, setCompare] = useState(false);
 
-  const controllerRef = useRef<DialogController | null>(null);
+  const controllerRef = useRef<ComponentController | null>(null);
   const artboardRef = useRef<HTMLDivElement | null>(null);
   const [fitScale, setFitScale] = useState(1);
   const isComponent = asset.type === "component";
   const isMotion = asset.type === "motion";
   const legacyId: string = (asset as AssetManifest & { legacyId?: string }).legacyId || "";
 
-  const plan = useMemo(() => (isComponent ? buildPlan(params) : null), [isComponent, params]);
+  const plan = useMemo(() => (isComponent ? buildPlan(params) : null), [isComponent, buildPlan, params]);
 
   useLayoutEffect(() => {
     if (!isComponent) return;
@@ -83,6 +86,17 @@ export function Gallery({ asset, storageMode, onBack, onToast, onVariantsChanged
     document.documentElement.classList.add("aw-gallery-open");
     return () => document.documentElement.classList.remove("aw-gallery-open");
   }, []);
+
+  // AI署名: 豆包 | 2026-12-03 | 切换资产时重置参数，避免上一条的文案/颜色串到下一条
+  const assetId = asset.id;
+  useEffect(() => {
+    setParams(defaultParams(asset));
+    setErrors({});
+    setCurrentVariantId(null);
+    setDirty(false);
+    setCompare(false);
+    setPlayToken((token) => token + 1);
+  }, [assetId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -298,7 +312,7 @@ export function Gallery({ asset, storageMode, onBack, onToast, onVariantsChanged
         <span className="aw-compare-label">默认版本</span>
         {isComponent ? (
           <div className="aw-compare-dialog">
-            <AiChatDialog params={{ ...defaults, reduceMotion: "on" }} />
+            <PreviewComponent params={{ ...defaults, reduceMotion: "on" }} />
           </div>
         ) : (
           <div className="aw-compare-motion">
@@ -310,7 +324,7 @@ export function Gallery({ asset, storageMode, onBack, onToast, onVariantsChanged
         <span className="aw-compare-label">当前修改</span>
         {isComponent ? (
           <div className="aw-compare-dialog">
-            <AiChatDialog params={{ ...params, reduceMotion: "on" }} />
+            <PreviewComponent params={{ ...params, reduceMotion: "on" }} />
           </div>
         ) : (
           <div className="aw-compare-motion">
@@ -402,7 +416,7 @@ export function Gallery({ asset, storageMode, onBack, onToast, onVariantsChanged
                   className="aw-artboard-dialog"
                   style={{ transform: `translate(-50%, -50%) scale(${fitScale})`, transformOrigin: "center center" }}
                 >
-                  <AiChatDialog
+                  <PreviewComponent
                     params={params}
                     playToken={playToken}
                     speed={speed}
@@ -453,9 +467,13 @@ export function Gallery({ asset, storageMode, onBack, onToast, onVariantsChanged
                   className="aw-seek"
                   type="range"
                   min={0}
-                  max={Math.max(1, tick.total)}
+                  max={Math.max(1, Number.isFinite(tick.total) ? tick.total : 1)}
                   step={10}
-                  value={Math.min(tick.time, tick.total)}
+                  value={
+                    Number.isFinite(tick.time) && Number.isFinite(tick.total)
+                      ? Math.max(0, Math.min(tick.time, tick.total))
+                      : 0
+                  }
                   onChange={(event) => {
                     controllerRef.current?.seek(Number(event.target.value));
                     setPlaying(false);

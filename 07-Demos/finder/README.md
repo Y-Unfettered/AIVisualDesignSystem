@@ -1,5 +1,9 @@
 # Finder 示例
 
 > AI署名: Codex | 2026-12-01 | 添加演示入口
+> AI署名: WorkBuddy | 2026-12-02 | 补记演示已登记进资产工作台
+> AI署名: WorkBuddy | 2026-12-02 | 补记参数化组件实现与工作台入口
 
-打开 `preview.html` 查看静态预览。风格规范位于 `../../01-Design-Systems/macOS-Style/`，组件和动效说明分别位于 `../../02-Components/` 与 `../../03-Motion-Design/`。示例版本 0.1.0，状态 Draft，未进行跨浏览器验收。
+打开 `preview.html` 查看静态预览。双击仓库根目录 `start.bat` 启动统一视觉资产工作台后，可在「组件库」找到参数化的「Finder 文件窗口」：43 项参数、四步浏览时间线、变体保存与场景接入。本页静态示例与组件实现共用同一视觉规则，但代码不共享。
+
+风格规范位于 `../../01-Design-Systems/macOS-Style/`，组件和动效说明分别位于 `../../02-Components/` 与 `../../03-Motion-Design/`。示例版本 0.1.0，状态 Draft，未进行跨浏览器验收。

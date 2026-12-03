@@ -1,0 +1,237 @@
+{
+  "id": "motion.ui-dot-grid",
+  "legacyId": "ui-dot-grid",
+  "name": "呼吸点阵",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "指针靠近时附近的点被推开再弹回，点击产生一次冲击波；交互式背景。",
+  "tags": [
+    "UI 动效",
+    "背景",
+    "聚散飞行",
+    "逐条落位"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-dot-grid.md",
+    "title": "呼吸点阵 · Dot Grid",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "title",
+        "label": "主标题",
+        "type": "text",
+        "default": "靠近，点会动",
+        "description": "主标题；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "subtitle",
+        "label": "副标题",
+        "type": "text",
+        "default": "点阵只回应指针，不打断阅读。",
+        "description": "副标题；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "dotSize",
+        "label": "点大小",
+        "type": "range",
+        "default": 5,
+        "description": "点大小；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 2,
+        "max": 10,
+        "step": 1,
+        "unit": "px",
+        "constraints": "取值 2–10 px，步长 1"
+      },
+      {
+        "key": "gap",
+        "label": "点间距",
+        "type": "range",
+        "default": 22,
+        "description": "点间距；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 12,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 12–40 px，步长 2"
+      },
+      {
+        "key": "baseColor",
+        "label": "静息色",
+        "type": "color",
+        "default": "#262b32",
+        "description": "静息色；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "activeColor",
+        "label": "响应色",
+        "type": "color",
+        "default": "#ff8a3d",
+        "description": "响应色；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "proximity",
+        "label": "响应半径",
+        "type": "range",
+        "default": 120,
+        "description": "多大范围内的点会响应指针。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 60,
+        "max": 240,
+        "step": 10,
+        "unit": "px",
+        "constraints": "取值 60–240 px，步长 10"
+      },
+      {
+        "key": "shockRadius",
+        "label": "点击冲击范围",
+        "type": "range",
+        "default": 220,
+        "description": "点击冲击范围；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 80,
+        "max": 420,
+        "step": 20,
+        "unit": "px",
+        "constraints": "取值 80–420 px，步长 20"
+      },
+      {
+        "key": "shockStrength",
+        "label": "冲击强度",
+        "type": "range",
+        "default": 4,
+        "description": "点击冲击的强度，过大像爆炸。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 1,
+        "max": 8,
+        "step": 0.5,
+        "constraints": "取值 1–8，步长 0.5"
+      },
+      {
+        "key": "returnDuration",
+        "label": "回弹时长",
+        "type": "range",
+        "default": 1.2,
+        "description": "回弹时长；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0.4,
+        "max": 2.4,
+        "step": 0.1,
+        "unit": "s",
+        "constraints": "取值 0.4–2.4 s，步长 0.1"
+      },
+      {
+        "key": "titleColor",
+        "label": "标题色",
+        "type": "color",
+        "default": "#f2f4f7",
+        "description": "标题色；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "title": "靠近，点会动",
+      "subtitle": "点阵只回应指针，不打断阅读。",
+      "dotSize": 5,
+      "gap": 22,
+      "baseColor": "#262b32",
+      "activeColor": "#ff8a3d",
+      "proximity": 120,
+      "shockRadius": 220,
+      "shockStrength": 4,
+      "returnDuration": 1.2,
+      "titleColor": "#f2f4f7"
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "指针交互 + 点击冲击"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "React Bits 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "React Bits · MIT + Commons Clause",
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
+    "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+  },
+  "source": {
+    "project": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-dot-grid",
+  "recommendedUse": "技术感 hero 背景、可交互展示区；适合演示“有生命”的界面。",
+  "knownIssues": []
+}

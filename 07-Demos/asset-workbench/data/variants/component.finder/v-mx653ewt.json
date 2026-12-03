@@ -1,0 +1,12 @@
+{
+  "id": "v-mx653ewt",
+  "assetId": "component.finder",
+  "name": "Finder 文件窗口 变体",
+  "overrides": {
+    "offsetX": 6,
+    "offsetY": -106
+  },
+  "schemaVersion": "0.1.0",
+  "createdAt": "2026-12-02T13:06:21.629Z",
+  "updatedAt": "2026-12-02T13:06:56.631Z"
+}

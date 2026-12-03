@@ -1,0 +1,156 @@
+{
+  "id": "motion.ui-keyboard",
+  "legacyId": "ui-keyboard",
+  "name": "机械键盘",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "可点击的键帽与实体键盘联动，按下/抬起分段发声，并显示最近一次按键。",
+  "tags": [
+    "UI 动效",
+    "交互",
+    "对撞并置"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/keyboard.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-keyboard.md",
+    "title": "机械键盘 · Keyboard",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "enableSound",
+        "label": "按键音效",
+        "type": "boolean",
+        "default": true,
+        "description": "按键音效；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "showPreview",
+        "label": "显示按键预览",
+        "type": "boolean",
+        "default": true,
+        "description": "显示按键预览；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "stageTheme",
+        "label": "展台底色",
+        "type": "select",
+        "default": "light",
+        "description": "展台底色；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "浅色",
+            "value": "light"
+          },
+          {
+            "label": "深色",
+            "value": "dark"
+          }
+        ],
+        "constraints": "可选：light / dark"
+      },
+      {
+        "key": "scale",
+        "label": "键盘大小",
+        "type": "range",
+        "default": 1.75,
+        "description": "键盘大小；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 1,
+        "max": 2.5,
+        "step": 0.05,
+        "unit": "×",
+        "constraints": "取值 1–2.5 ×，步长 0.05"
+      },
+      {
+        "key": "caption",
+        "label": "展台提示",
+        "type": "text",
+        "default": "",
+        "description": "展台提示；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "enableSound": true,
+      "showPreview": true,
+      "stageTheme": "light",
+      "caption": "",
+      "scale": 1.75
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "点击键帽或按实体键盘，按下与抬起各触发一次"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "Aceternity UI 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "Aceternity UI · Aceternity License",
+    "url": "https://ui.aceternity.com/licence",
+    "note": "允许用于自用与客户项目，禁止再分发源文件、禁止做成模板在市场售卖。"
+  },
+  "source": {
+    "project": "Aceternity UI",
+    "url": "https://ui.aceternity.com/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-keyboard",
+  "knownIssues": []
+}

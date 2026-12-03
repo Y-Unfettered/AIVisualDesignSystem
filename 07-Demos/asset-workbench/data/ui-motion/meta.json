@@ -1,0 +1,161 @@
+{
+  "ui-shiny-text": {
+    "category": "文字",
+    "en": "Shiny Text",
+    "aliases": ["流光字", "扫光文字", "金属扫光", "shiny text", "扫光"],
+    "trigger": "自动循环，悬停可暂停",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "appearance": "底色是低对比灰，一条窄高光沿 120° 斜向匀速扫过；光带边缘柔和，文字会短暂亮到接近白色再回落。",
+    "use": "深色底的产品首屏大标题、价格数字、按钮文案；需要材质感但不希望文字一直闪。",
+    "avoid": "正文段落与需要长时间阅读的文本；浅色底上高光会糊成一片，必须调深底色字并降低发光。",
+    "impl": "background-clip:text + 移动的 linear-gradient 画高光，外层叠一份模糊副本做发光。`speed` 是一轮扫光时长，`angle` 改渐变角度，`shineWidth` 改高光占比。",
+    "a11y": "文字全程可读，动画不改变布局；减少动态时应停在无高光的底色状态。",
+    "paramHelp": {
+      "speed": "一轮完整扫光所需秒数，越小越快。",
+      "shineWidth": "高光带占文字宽度的比例，越大越像整块金属反光。",
+      "softness": "高光边缘的羽化程度，0 是硬边。",
+      "glow": "字符外发光半径，暗底上 4–8px 最自然。"
+    },
+    "knownIssues": ["浅色背景下需要手动加深底色字，否则对比度不足。"]
+  },
+  "ui-split-text": {
+    "category": "文字",
+    "en": "Split Text",
+    "aliases": ["逐字上浮", "文字上浮", "split text", "字一个个出来"],
+    "trigger": "进入视口或重播时播放一次",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "appearance": "整行字拆成独立字符，每个字从下方约 40px 处向上就位，外层遮罩裁掉超出部分，像从字槽里推上来。",
+    "use": "首屏大标题、章节标题、发布会口号；4–14 个字最稳。",
+    "avoid": "长段落（节点过多）；需要稳定可复制的文本节点时不要用图片替代。",
+    "impl": "GSAP SplitText 拆字后逐字 tween。`delay` 是字间间隔（毫秒），`duration` 是单字时长（秒），`mask` 打开时用 overflow:hidden 裁切。",
+    "a11y": "保留完整文本节点；减少动态时一次性显示全部文字。",
+    "paramHelp": {
+      "delay": "相邻两个字的启动间隔，40–60ms 比较自然。",
+      "mask": "开启后每个字在独立遮罩里上浮，关闭则是整行直接位移。"
+    },
+    "knownIssues": ["依赖 GSAP，首帧在字体未加载完时可能按回退字体计算宽度。"]
+  },
+  "ui-blur-text": {
+    "category": "文字",
+    "en": "Blur Text",
+    "aliases": ["模糊聚焦", "对焦文字", "blur text", "从模糊变清楚"],
+    "trigger": "进入视口或重播时播放一次",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "appearance": "每个词先以 12px 模糊和轻微位移出现，随后约 0.5 秒收紧到清晰，像镜头对焦。",
+    "use": "副标题、段落开场、需要“正在生成”氛围但不想用打字机。",
+    "avoid": "需要立刻阅读的说明文字；模糊阶段会短暂降低可读性。",
+    "impl": "motion/react 逐词 stagger，同时改 opacity、filter: blur() 与 translate；`animateBy` 可切换按字。",
+    "a11y": "最终状态为完全清晰的文本；减少动态时直接显示清晰态。",
+    "paramHelp": {
+      "blur": "起始模糊半径，8–16px 之间比较像镜头。",
+      "distance": "起始位移距离，越大越像从远处推近。"
+    }
+  },
+  "ui-rotating-text": {
+    "category": "文字",
+    "en": "Rotating Text",
+    "aliases": ["词轮换", "轮播词", "rotating text", "卖点轮换"],
+    "trigger": "自动循环",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "appearance": "固定前缀不动，右侧词槽每隔 2.2 秒换词：旧词上滑离开、新词从下方进入，当前词带一块强调色底。",
+    "use": "标题里轮换 3–5 个卖点，如“更快 / 更稳 / 更省心”，前面配一句固定前缀。",
+    "avoid": "超过 8 个字的词会撑开词槽；同一屏多处使用会互相抢注意力。",
+    "impl": "motion/react 的 AnimatePresence + layout；`interval` 控制停留时长，`effect` 切换 slide/flip/blur/scale/drop。",
+    "a11y": "减少动态时只显示第一个词，不自动轮换。",
+    "paramHelp": {
+      "interval": "每个词停留的时间，低于 1200ms 会显得急躁。",
+      "highlight": "给当前词加一块强调色底，弱化时关掉。"
+    },
+    "knownIssues": ["英文长词在窄容器里可能换行，需要限制词长。"]
+  },
+  "ui-decrypted-text": {
+    "category": "文字",
+    "en": "Decrypted Text",
+    "aliases": ["解码文字", "乱码落定", "黑客文字", "decrypted text", "字符解码"],
+    "trigger": "进入视口播放一次，悬停可再次触发",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "appearance": "每个字符先在字符池里随机跳动，再从左到右逐位定格成真实文字；未落定的字符用强调色。",
+    "use": "科技、安全、AI 主题的首屏标题，HUD 状态字，视频里的系统启动字样。",
+    "avoid": "中文长句（乱码期几乎不可读）；正式文档标题。",
+    "impl": "定时器按 `speed` 毫秒推进并逐位替换字符；`characters` 决定乱码长相，`reveal` 决定落定顺序。",
+    "a11y": "屏幕阅读器读最终文本；减少动态时直接显示结果。",
+    "paramHelp": {
+      "speed": "每一步的间隔毫秒数，40–60 比较像终端。",
+      "iterations": "每个字符在落定前切换多少次乱码。",
+      "characters": "乱码字符池，用 0/1 和符号更“技术感”，用字母更像密码。"
+    },
+    "knownIssues": ["中文字符的乱码宽度与原字不一致，落定瞬间会有轻微跳动。"]
+  },
+  "ui-glitch-heading": {
+    "category": "文字",
+    "en": "Glitch Heading",
+    "aliases": ["故障标题", "故障字", "glitch heading", "赛博朋克标题", "撕裂字"],
+    "trigger": "每 3.2 秒一次短促爆发",
+    "source": "cybr",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "appearance": "标题主体为白色，每隔 3.2 秒出现约 300ms 的红/青错位切片，切片只覆盖局部行高，随后恢复。",
+    "use": "赛博朋克与故障艺术主视觉、活动页标题、视频里的信号中断画面。",
+    "avoid": "需要严肃可信的金融/医疗正文；同一屏不要超过一个故障元素。",
+    "impl": "两份 aria-hidden 副本叠在主体上，用 clip-path 切条带 + translate 抖动；动画只在 no-preference 下运行。",
+    "a11y": "闪烁频率低于每秒 3 次；减少动态时完全静止，只留纯文字。",
+    "paramHelp": {
+      "text": "建议 2–3 个英文单词或 4–8 个汉字，太长切片不明显。"
+    }
+  },
+  "ui-flip-words": {
+    "category": "文字",
+    "en": "Flip Words",
+    "aliases": ["词翻转", "翻转词", "flip words", "关键词轮换"],
+    "trigger": "自动循环",
+    "source": "aceternity",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "appearance": "前缀不动，后面的词每 2.6 秒换一次：旧词向上淡出并轻微旋转，新词从下方淡入。",
+    "use": "SaaS/工具类首屏的“我们做 ___”，3–4 个短词最稳。",
+    "avoid": "长词导致换行；与「词轮换」同时使用，两者视觉语言太接近。",
+    "impl": "AnimatePresence + motion.span，`duration` 是每个词的停留时长。",
+    "a11y": "减少动态时停留在第一个词。",
+    "paramHelp": {
+      "duration": "每个词停留多久，2000–3000ms 比较从容。"
+    }
+  },
+  "ui-text-generate": {
+    "category": "文字",
+    "en": "Text Generate",
+    "aliases": ["逐词淡入", "文字生成", "text generate", "ai 打字感"],
+    "trigger": "进入视口播放一次",
+    "source": "aceternity",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "appearance": "整段话按词依次从透明加模糊进入，词间约 0.2 秒错开，最后全部清晰。",
+    "use": "AI 产品的回答展示、功能介绍段落、需要“正在生成”的叙事。",
+    "avoid": "长文正文（全部出现要等很久）；需要用户立刻读的内容。",
+    "impl": "motion 的 useAnimate + stagger；中文没有空格，包装层会把字符用空格连接后再交给组件。",
+    "a11y": "减少动态时直接显示全文。",
+    "paramHelp": {
+      "duration": "单个词的淡入时长，0.4–0.8 秒比较稳。",
+      "filter": "是否同时去模糊，关掉只剩透明度变化。"
+    },
+    "knownIssues": ["中文按字拆开后，标点也会单独成为一节，长段落建议按句使用。"]
+  },
+  "ui-typewriter-terminal": {
+    "category": "文字",
+    "en": "Typewriter Terminal",
+    "aliases": ["终端打字", "命令行打字", "terminal", "终端输出", "构建日志"],
+    "trigger": "进入视口播放一次",
+    "source": "cybr",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "appearance": "终端窗口顶部三个圆点，下面按行打印命令和输出，行末有块状光标；打印完成后光标停在最后一行继续闪。",
+    "use": "开发者工具演示、构建/测试日志、AI Agent 执行命令的过程展示。",
+    "avoid": "需要真实滚动的长日志；移动端小屏字号低于 14px 会难读。",
+    "impl": "按 charsPerSecond 把字符预算分配到多行；光标用 CYBR 的 cursor-blink 工具类，减少动态时一次性显示。",
+    "a11y": "屏幕阅读器读完整行；减少动态时直接显示全部内容。",
+    "paramHelp": {
+      "cps": "每秒打印字符数，30–45 接近真实终端。",
+      "lines": "第一行会加提示符，其余按普通输出行打印。"
+    }
+  }
+}

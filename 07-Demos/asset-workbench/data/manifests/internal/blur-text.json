@@ -1,0 +1,259 @@
+{
+  "id": "motion.ui-blur-text",
+  "legacyId": "ui-blur-text",
+  "name": "模糊聚焦",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "按词或按字从模糊、位移状态收紧到清晰，像镜头对焦；适合副标题和段落开场。",
+  "tags": [
+    "UI 动效",
+    "文字",
+    "玻璃虚化",
+    "逐条落位"
+  ],
+  "status": "third-party",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/text.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-blur-text.md",
+    "title": "模糊聚焦 · Blur Text",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "text",
+        "label": "文案",
+        "type": "textarea",
+        "default": "先模糊，再对准焦",
+        "description": "文案；默认值取自第三方组件的公开 props。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "size",
+        "label": "字号",
+        "type": "range",
+        "default": 104,
+        "description": "字号；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 40,
+        "max": 170,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 40–170 px，步长 2"
+      },
+      {
+        "key": "effect",
+        "label": "聚焦方式",
+        "type": "select",
+        "default": "blur",
+        "description": "聚焦方式；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "去模糊",
+            "value": "blur"
+          },
+          {
+            "label": "推近",
+            "value": "zoom"
+          },
+          {
+            "label": "倾斜",
+            "value": "tilt"
+          },
+          {
+            "label": "对焦",
+            "value": "focus"
+          },
+          {
+            "label": "漂移",
+            "value": "drift"
+          }
+        ],
+        "constraints": "可选：blur / zoom / tilt / focus / drift"
+      },
+      {
+        "key": "animateBy",
+        "label": "拆分单位",
+        "type": "select",
+        "default": "words",
+        "description": "拆分单位；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "按词",
+            "value": "words"
+          },
+          {
+            "label": "按字",
+            "value": "letters"
+          }
+        ],
+        "constraints": "可选：words / letters"
+      },
+      {
+        "key": "direction",
+        "label": "来向",
+        "type": "select",
+        "default": "top",
+        "description": "来向；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "options": [
+          {
+            "label": "从上",
+            "value": "top"
+          },
+          {
+            "label": "从下",
+            "value": "bottom"
+          },
+          {
+            "label": "从左",
+            "value": "left"
+          },
+          {
+            "label": "从右",
+            "value": "right"
+          }
+        ],
+        "constraints": "可选：top / bottom / left / right"
+      },
+      {
+        "key": "delay",
+        "label": "词间延迟",
+        "type": "range",
+        "default": 120,
+        "description": "词间延迟；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 20,
+        "max": 400,
+        "step": 10,
+        "unit": "ms",
+        "constraints": "取值 20–400 ms，步长 10"
+      },
+      {
+        "key": "blur",
+        "label": "起始模糊",
+        "type": "range",
+        "default": 12,
+        "description": "起始模糊半径，8–16px 之间比较像镜头。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "constraints": "取值 0–30 px，步长 1"
+      },
+      {
+        "key": "distance",
+        "label": "起始位移",
+        "type": "range",
+        "default": 24,
+        "description": "起始位移距离，越大越像从远处推近。",
+        "group": "外观",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 0–80 px，步长 2"
+      },
+      {
+        "key": "color",
+        "label": "文字色",
+        "type": "color",
+        "default": "#f2f4f7",
+        "description": "文字色；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "text": "先模糊，再对准焦",
+      "size": 104,
+      "effect": "blur",
+      "animateBy": "words",
+      "direction": "top",
+      "delay": 120,
+      "blur": 12,
+      "distance": 24,
+      "color": "#f2f4f7"
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "进入视口或重播时播放一次"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "React Bits 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "restricted",
+    "label": "React Bits · MIT + Commons Clause",
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
+    "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+  },
+  "source": {
+    "project": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/undefined"
+  },
+  "restrictions": [
+    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
+    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
+    "不得移除组件内的版权与许可声明。"
+  ],
+  "variantsDir": "data/variants/motion.ui-blur-text",
+  "recommendedUse": "副标题、段落开场、需要“正在生成”氛围但不想用打字机。",
+  "knownIssues": []
+}
