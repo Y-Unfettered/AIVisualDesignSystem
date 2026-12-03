@@ -1,5 +1,5 @@
-// AI署名: 豆包 | 2026-12-02 | 工作台外壳：导航、检索筛选、详情与开发画廊路由
-import React, { useEffect, useMemo, useState } from "react";
+// AI署名: 豆包 | 2026-12-03 | 工作台外壳：导航、检索筛选、详情与开发画廊路由，进出画廊保留列表滚动位置
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AssetCard } from "./components/AssetCard";
 import { DetailDrawer } from "./components/DetailDrawer";
 import { Gallery } from "./components/Gallery";
@@ -93,13 +93,33 @@ export function App() {
   const [detailVariants, setDetailVariants] = useState<Variant[]>([]);
   const [toast, setToast] = useState<string | null>(null);
 
+  // 滚动记忆：每个列表视图各记一份位置；画廊单独记住来源视图
+  const scrollMemo = useRef<Record<string, number>>({});
+  const galleryOrigin = useRef<View>("all");
+  const lastView = useRef<View | null>(null);
+  const routeRef = useRef<Route>(route);
+  routeRef.current = route;
+
+  // 只有列表视图需要记录位置，画廊本身的滚动交给画廊内部容器
+  const rememberScroll = () => {
+    const current = routeRef.current.view;
+    if (current !== "gallery") scrollMemo.current[current] = window.scrollY;
+  };
+
   const notify = (message: string) => {
     setToast(message);
     window.setTimeout(() => setToast((current) => (current === message ? null : current)), 3600);
   };
 
   useEffect(() => {
-    const onHash = () => setRoute(parseHash(window.location.hash));
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+  }, []);
+
+  useEffect(() => {
+    const onHash = () => {
+      rememberScroll();
+      setRoute(parseHash(window.location.hash));
+    };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
@@ -157,12 +177,50 @@ export function App() {
   );
 
   const galleryAsset = route.view === "gallery" ? assets.find((asset) => asset.id === route.assetId) : null;
+  const galleryOpen = route.view === "gallery" && Boolean(galleryAsset);
 
   const navigate = (view: View, assetId?: string) => {
+    rememberScroll();
     const target = assetId ? `#/gallery/${encodeURIComponent(assetId)}` : view === "all" ? "#/all" : `#/${view}`;
     window.location.hash = target;
     setRoute({ view, assetId });
   };
+
+  // 进画廊前记下来源视图，返回时回到原处而不是固定跳组件库/动效库
+  const openGallery = (asset: AssetManifest) => {
+    const origin = routeRef.current.view;
+    if (origin !== "gallery") galleryOrigin.current = origin;
+    navigate("gallery", asset.id);
+  };
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (galleryOpen) {
+      // 画廊独占一屏，锁住页面滚动避免背后列表跟着动
+      root.classList.add("aw-gallery-open");
+      lastView.current = "gallery";
+      return;
+    }
+    root.classList.remove("aw-gallery-open");
+    if (lastView.current === route.view) return;
+    lastView.current = route.view;
+
+    const target = Math.max(0, scrollMemo.current[route.view] ?? 0);
+    let frames = 0;
+    let raf = 0;
+    // 列表可能还没撑开高度，逐帧重试几次，避免恢复被浏览器夹到 0
+    const apply = () => {
+      const max = Math.max(0, root.scrollHeight - window.innerHeight);
+      const y = Math.min(target, max);
+      window.scrollTo({ top: y, left: 0, behavior: "auto" });
+      frames += 1;
+      if (frames < 12 && Math.abs(window.scrollY - y) > 1) raf = window.requestAnimationFrame(apply);
+    };
+    apply();
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, [route.view, ready, galleryOpen]);
 
   const openDetail = async (asset: AssetManifest) => {
     setDetail(asset);
@@ -186,7 +244,7 @@ export function App() {
         <Gallery
           asset={galleryAsset}
           storageMode={mode}
-          onBack={() => navigate(galleryAsset.type === "component" ? "component" : "motion")}
+          onBack={() => navigate(galleryOrigin.current)}
           onToast={notify}
           onVariantsChanged={refreshCounts}
         />
@@ -326,7 +384,7 @@ export function App() {
                     asset={asset}
                     variantCount={counts[asset.id] || 0}
                     onOpenDetail={openDetail}
-                    onOpenGallery={(item) => navigate("gallery", item.id)}
+                    onOpenGallery={openGallery}
                   />
                 ))}
               </section>
@@ -362,7 +420,7 @@ export function App() {
           }}
           onOpenGallery={(asset) => {
             setDetail(null);
-            navigate("gallery", asset.id);
+            openGallery(asset);
           }}
         />
       ) : null}

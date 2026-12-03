@@ -79,10 +79,7 @@ export function Gallery({ asset, storageMode, onBack, onToast, onVariantsChanged
     return () => observer.disconnect();
   }, [isComponent, params.width, params.height]);
 
-  useEffect(() => {
-    document.documentElement.classList.add("aw-gallery-open");
-    return () => document.documentElement.classList.remove("aw-gallery-open");
-  }, []);
+  // 页面级滚动锁由 App 统一管理（见 aw-gallery-open），画廊不再自己接管 html 类名
 
   useEffect(() => {
     let cancelled = false;

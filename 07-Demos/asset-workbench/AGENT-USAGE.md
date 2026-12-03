@@ -94,3 +94,4 @@
 - 校验类型：`npm run typecheck`。
 - 交互回归：`node scripts/qa-flows.mjs`（变体）与 `node scripts/qa-library.mjs`（素材），需要本机 Edge 以 `--remote-debugging-port=9222` 启动。
 - 动效与场景回归：`node scripts/qa-round4.mjs`，检查缩略图挂载数、25 张画廊、场景边界和窄屏溢出；脚本只读，不改素材与场景数据。
+- 滚动记忆回归：`node scripts/qa-scroll-memory.mjs`，检查进出开发画廊、侧边栏切换视图、浏览器后退和窄屏下的列表滚动恢复；脚本只读。
