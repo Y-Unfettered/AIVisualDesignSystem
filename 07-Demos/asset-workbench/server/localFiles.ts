@@ -527,28 +527,38 @@ export function workbenchFiles(): Plugin {
           if (route === "/asset-overrides/save" && method === "POST") {
             const body = await readBody(req);
             const assetId = sanitizeId(body?.assetId);
-            if (!body?.license && !Array.isArray(body?.restrictions)) {
-              return sendJson(res, 400, { ok: false, error: "没有可保存的许可或限制字段" });
+            const allowedStatus = new Set(["internal", "draft", "approved"]);
+            if (
+              !body?.status &&
+              !body?.source &&
+              !body?.note &&
+              !body?.reason
+            ) {
+              return sendJson(res, 400, { ok: false, error: "没有可保存的状态或来源字段" });
+            }
+            if (body?.status && !allowedStatus.has(String(body.status))) {
+              return sendJson(res, 400, { ok: false, error: "状态值无效" });
             }
             const file = path.join(ctx.dataDir, "asset-overrides.json");
-            let parsed: any = { schemaVersion: "0.1.0", updatedAt: null, assets: {} };
+            let parsed: any = { schemaVersion: "0.2.0", updatedAt: null, assets: {} };
             try {
               parsed = JSON.parse(await fs.readFile(file, "utf8"));
             } catch {
               /* 首次写入 */
             }
             parsed.assets = parsed.assets || {};
-            const license = body?.license && typeof body.license === "object" ? body.license : {};
+            const source = body?.source && typeof body.source === "object" ? body.source : {};
             const previous = parsed.assets[assetId] || {};
             parsed.assets[assetId] = {
               ...previous,
-              license: { ...(previous.license || {}), ...license },
-              restrictions: Array.isArray(body.restrictions) ? body.restrictions.map(String).slice(0, 12) : previous.restrictions,
+              status: body?.status ? String(body.status) : previous.status,
+              source: Object.keys(source).length ? { ...(previous.source || {}), ...source } : previous.source,
+              note: String(body?.note || previous.note || "").slice(0, 300),
               reason: String(body?.reason || previous.reason || "").slice(0, 300),
               updatedAt: new Date().toISOString(),
             };
             parsed.updatedAt = new Date().toISOString();
-            parsed.schemaVersion = parsed.schemaVersion || "0.1.0";
+            parsed.schemaVersion = "0.2.0";
             await fs.writeFile(file, `${JSON.stringify(parsed, null, 2)}\n`, "utf8");
             return sendJson(res, 200, { ok: true, overrides: parsed.assets });
           }

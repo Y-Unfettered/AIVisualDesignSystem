@@ -1,8 +1,9 @@
 // AI署名: 豆包 | 2026-12-02 | 定义资产 manifest、参数 schema 与变体类型
 // AI署名: WorkBuddy | 2026-12-02 | Finder 升级为组件后移除临时 demo 资产类型
+// AI署名: WorkBuddy | 2026-12-04 | 移除第三方受限状态，统一为项目自有 / 草稿 / 已验收
 export type AssetType = "component" | "motion" | "image" | "video" | "audio" | "scene";
 
-export type AssetStatus = "third-party" | "internal" | "draft" | "approved";
+export type AssetStatus = "internal" | "draft" | "approved";
 
 export type ParamType =
   | "text"
@@ -109,8 +110,8 @@ export interface AssetManifest {
   variantsDir?: string;
   /** 第三方动效 registry 的 legacy id；进入 MotionStage 时使用 */
   legacyId?: string;
-  /** 是否使用了 data/asset-overrides.json 的自定义许可标记 */
-  licenseOverridden?: boolean;
+  /** 是否使用了 data/asset-overrides.json 的自定义状态 / 来源标记 */
+  assetMarked?: boolean;
   /** 素材库专用 */
   relPath?: string;
   technical?: ImageTechnical;
@@ -153,15 +154,7 @@ export interface SceneRecord {
 }
 
 export const STATUS_LABEL: Record<AssetStatus, string> = {
-  "third-party": "第三方受限",
   internal: "项目自有",
   draft: "草稿",
   approved: "已验收",
-};
-
-export const LICENSE_LABEL: Record<string, string> = {
-  self: "自有资产",
-  verified: "已核实许可",
-  restricted: "受限使用",
-  unclear: "许可未核实",
 };

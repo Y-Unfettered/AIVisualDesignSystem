@@ -2,6 +2,7 @@
 // AI署名: WorkBuddy | 2026-12-02 | Finder 升级为组件后移除临时演示导航项
 // AI署名: WorkBuddy | 2026-12-03 | 新增键盘原尺寸示范路由
 // AI署名: 豆包 | 2026-12-03 | 进出开发画廊、切换视图时保留列表滚动位置
+// AI署名: WorkBuddy | 2026-12-04 | 移除许可筛选与第三方表述，动效数量改为动态展示
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AssetCard } from "./components/AssetCard";
 import { DetailDrawer } from "./components/DetailDrawer";
@@ -77,7 +78,7 @@ function parseHash(hash: string): Route {
 const NAV: Array<{ key: View; label: string; sub: string; types?: AssetType[] }> = [
   { key: "all", label: "全部资产", sub: "统一检索与筛选" },
   { key: "component", label: "组件库", sub: "可参数化界面部件", types: ["component"] },
-  { key: "motion", label: "动效库", sub: "第三方与自有动效", types: ["motion"] },
+  { key: "motion", label: "动效库", sub: "本地动效与来源登记", types: ["motion"] },
   { key: "library", label: "素材库", sub: "本地图片与文件索引" },
   { key: "scenes", label: "场景 / 组合", sub: "组件 + 动效的简单组合" },
 ];
@@ -92,7 +93,6 @@ export function App() {
   const [ready, setReady] = useState(false);
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState("");
-  const [license, setLicense] = useState("");
   const [status, setStatus] = useState("");
   const [detail, setDetail] = useState<AssetManifest | null>(null);
   const [detailVariants, setDetailVariants] = useState<Variant[]>([]);
@@ -175,10 +175,9 @@ export function App() {
         query,
         type: typeFilter as AssetType | "all",
         tag,
-        license,
         status,
       }),
-    [assets, query, tag, license, status, typeFilter],
+    [assets, query, tag, status, typeFilter],
   );
 
   const galleryAsset = route.view === "gallery" ? assets.find((asset) => asset.id === route.assetId) : null;
@@ -307,7 +306,7 @@ export function App() {
             动效实现 {EFFECT_COUNT} 张 · manifest {assets.filter((asset) => asset.type !== "image").length} 份
           </p>
           <p className="aw-storage-note">{modeLabel(mode)}</p>
-          <p className="aw-muted">第三方卡受 Overlay Studio Free 许可限制，仅本地使用。</p>
+          <p className="aw-muted">动效均由项目本地登记，来源与版本可在详情查看。</p>
         </div>
       </aside>
 
@@ -334,8 +333,8 @@ export function App() {
                 </h1>
                 <p className="aw-muted">
                   {route.view === "motion"
-                    ? "25 张第三方动效卡从隔离目录读取，可播放、调参与保存变体；许可与来源保持独立登记。"
-                    : "浏览组件、动效与素材，进详情看参数与许可，进开发画廊调参与保存变体。"}
+                    ? `${EFFECT_COUNT} 张动效可播放、调参与保存变体；来源与版本随卡片登记。`
+                    : "浏览组件、动效与素材，进详情看参数与来源，进开发画廊调参与保存变体。"}
                 </p>
               </div>
               <div className="aw-head-actions">
@@ -363,20 +362,9 @@ export function App() {
                 </select>
               </div>
               <div className="aw-filter-group">
-                <span className="aw-filter-label">许可</span>
-                <select className="aw-filter-select" value={license} onChange={(event) => setLicense(event.target.value)}>
-                  <option value="">全部</option>
-                  <option value="self">自有</option>
-                  <option value="verified">已核实</option>
-                  <option value="restricted">受限使用</option>
-                  <option value="unclear">未核实</option>
-                </select>
-              </div>
-              <div className="aw-filter-group">
                 <span className="aw-filter-label">状态</span>
                 <select className="aw-filter-select" value={status} onChange={(event) => setStatus(event.target.value)}>
                   <option value="">全部</option>
-                  <option value="third-party">第三方受限</option>
                   <option value="internal">项目自有</option>
                   <option value="draft">草稿</option>
                   <option value="approved">已验收</option>
@@ -400,7 +388,7 @@ export function App() {
             ) : ready ? (
               <div className="aw-empty-state">
                 <h2>没有匹配的资产</h2>
-                <p>试试清空搜索或切换标签、许可与状态筛选。</p>
+                <p>试试清空搜索或切换标签与状态筛选。</p>
               </div>
             ) : (
               <div className="aw-empty-state">
@@ -417,14 +405,29 @@ export function App() {
           asset={detail}
           variants={detailVariants}
           onClose={() => setDetail(null)}
-          onLicenseSave={async (assetId, payload) => {
+          onMarkSave={async (assetId, payload) => {
             try {
               const next = await store.saveAssetOverride(assetId, payload);
               setOverrides({ ...SEEDED_OVERRIDES, ...next });
               setDetail((previous) => (previous && previous.id === assetId ? applyAssetOverride(previous, next[assetId]) : previous));
-              notify("许可标记已更新，写入 data/asset-overrides.json");
+              notify("资产标记已更新，写入 data/asset-overrides.json");
             } catch (error) {
-              notify(`许可标记保存失败：${String((error as Error).message)}`);
+              notify(`资产标记保存失败：${String((error as Error).message)}`);
+            }
+          }}
+          onImageStatusSave={async (asset, payload) => {
+            try {
+              const entry: AssetManifest = {
+                ...asset,
+                status: payload.status,
+                source: { ...(asset.source || {}), ...(payload.source || {}) },
+              };
+              const next = await store.saveImage(entry);
+              setImages(next);
+              setDetail((previous) => (previous && previous.id === asset.id ? entry : previous));
+              notify(`素材状态已更新为「${payload.status === "approved" ? "已验收" : payload.status === "internal" ? "项目自有" : "草稿"}」`);
+            } catch (error) {
+              notify(`素材状态保存失败：${String((error as Error).message)}`);
             }
           }}
           onOpenGallery={(asset) => {

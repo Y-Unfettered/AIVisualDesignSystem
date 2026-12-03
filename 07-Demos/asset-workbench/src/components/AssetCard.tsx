@@ -6,7 +6,7 @@ import { assetFileUrl } from "../lib/store";
 import { resolveComponent } from "../lib/componentRegistry";
 import { defaultParams } from "../lib/params";
 import { ASSET_TYPE_LABEL } from "../lib/assets";
-import { LICENSE_LABEL, STATUS_LABEL, type AssetManifest } from "../lib/types";
+import { STATUS_LABEL, type AssetManifest } from "../lib/types";
 
 interface Props {
   asset: AssetManifest;
@@ -110,7 +110,6 @@ function Preview({ asset }: { asset: AssetManifest }) {
 }
 
 export function AssetCard({ asset, variantCount, onOpenDetail, onOpenGallery }: Props) {
-  const licenseStatus = asset.license?.status || "unclear";
   const canOpenGallery = asset.type === "component" || asset.type === "motion";
 
   return (
@@ -136,7 +135,7 @@ export function AssetCard({ asset, variantCount, onOpenDetail, onOpenGallery }: 
           ))}
         </div>
         <div className="aw-card-meta">
-          <span className={`aw-license is-${licenseStatus}`}>{LICENSE_LABEL[licenseStatus]}</span>
+          {asset.source?.project ? <span className="aw-meta-path">来源：{asset.source.project}</span> : null}
           {asset.implementation?.path ? <span className="aw-meta-path">本地实现</span> : null}
         </div>
         <div className="aw-card-actions">

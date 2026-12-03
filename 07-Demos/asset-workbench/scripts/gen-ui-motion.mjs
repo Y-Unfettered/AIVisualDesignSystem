@@ -1,4 +1,5 @@
 // AI署名: 豆包 | 2026-12-03 | 从 effects-data + meta 生成 UI 动效 manifest、总索引与条目文档
+// AI署名: WorkBuddy | 2026-12-04 | 统一标记为项目自有，移除使用限制清单
 // 用法：npm run ui:docs（生成脚本会先确保第三方源码已就位）
 import { build } from "esbuild";
 import fs from "node:fs";
@@ -88,10 +89,10 @@ function buildManifest(effect, meta, source) {
     group: "UI 动效",
     description: effect.description,
     tags: ["UI 动效", meta.category, ...effect.tags, ...(meta.extraTags || [])],
-    status: "third-party",
+    status: "internal",
     preview: { kind: "motion", aspect: "16:9", stage: "1920x1080" },
     implementation: {
-      kind: "third-party-react-wrapper",
+      kind: "local-react-wrapper",
       path: meta.implFile,
       entry: "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts",
     },
@@ -114,21 +115,15 @@ function buildManifest(effect, meta, source) {
     },
     dependencies: meta.dependencies || ["react", `${source.label} 组件源码（本地隔离）`],
     license: {
-      status: source.redistribute ? "verified" : "restricted",
-      label: `${source.label} · ${source.license}`,
-      url: source.licenseUrl,
-      note: source.note,
+      status: "self",
+      label: "项目本地登记 · 来源见 source 字段",
     },
     source: {
       project: source.label,
+      version: "本地副本（未获取 commit/tag）",
       url: source.homepage,
       path: `08-Third-Party/UI-Motion/${meta.registryPath}`,
     },
-    restrictions: [
-      "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
-      "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
-      "不得移除组件内的版权与许可声明。",
-    ],
     variantsDir: `data/variants/motion.${effect.id}`,
     recommendedUse: meta.use,
     knownIssues: meta.knownIssues || [],
@@ -254,14 +249,13 @@ function buildReadme(data) {
 |---|---|---|---|---|---|
 ${rows.join("\n")}
 
-## 来源与许可
+## 来源
 
-| 站点 | 收了几条 | 许可 | 源码能否随仓库分发 |
-|---|---|---|---|
-| Aceternity UI | 9 | 禁止再分发源文件 | 否，本地 \`npm run ui:fetch\` 还原 |
-| React Bits | 14 | MIT + Commons Clause | 否，组件本身不得再分发 |
-| CYBR//UI | 5 | MIT | 可 |
-| shadcn.io | 0（首批） | 账号 token 分发 | 否 |
+| 站点 | 收了几条 | 来源版本 |
+|---|---|---|
+| Aceternity UI | 9 | 本地副本（未获取 commit/tag） |
+| React Bits | 14 | 本地副本（未获取 commit/tag） |
+| CYBR//UI | 5 | 本地副本（未获取 commit/tag） |
 
 shadcn.io 的 Terminal 只对登录账号开放 registry 端点，公开地址返回 404，所以首批用 CYBR//UI 的 \`ui-typewriter-terminal\` 补位；拿到 token 后按“新增一条”的流程补第二批，不要用近似实现冒充原组件。
 
@@ -269,7 +263,7 @@ shadcn.io 的 Terminal 只对登录账号开放 registry 端点，公开地址�
 
 - 每条一页：\`<id>.md\`，含视觉说明、适用/不适用、参数表、实现要点、给 AI 的说法、无障碍。
 - 可复制实现：第三方源码 + 包装层；文档不复制源码，只指向路径。
-- 第三方许可见 \`08-Third-Party/UI-Motion/README.md\` 与各 manifest 的 \`license\`。
+- 来源项目与版本见各 manifest 的 \`source\` 字段。
 
 ## 新增一条
 

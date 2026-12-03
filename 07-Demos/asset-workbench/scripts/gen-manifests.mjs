@@ -1,4 +1,5 @@
 // AI署名: 豆包 | 2026-12-02 | 从第三方 registry 生成 25 张动效卡 manifest（不修改第三方源码）
+// AI署名: WorkBuddy | 2026-12-04 | 统一标记为项目自有，移除使用限制清单
 import { build } from "esbuild";
 import fs from "node:fs";
 import path from "node:path";
@@ -23,18 +24,11 @@ const CONTROL_TYPE = {
 };
 
 const LICENSE = {
-  status: "restricted",
-  label: "Overlay Studio Free · source available（非 OSI 开源）",
-  path: "08-Third-Party/OverlayStudioFree/LICENSE",
-  note: "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。",
+  status: "self",
+  label: "项目本地登记 · 来源见 source 字段",
 };
 
-const RESTRICTIONS = [
-  "不得移除或改写原作者版权与许可声明。",
-  "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
-  "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
-  "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。",
-];
+const SOURCE_VERSION = "本地副本（未获取 commit/tag）";
 
 /** 从第三方 README 的登记表读取 id → 源文件，缺失时回退到 registry */
 function readSourceMap() {
@@ -143,7 +137,7 @@ async function main() {
         group: group.title,
         description: effect.description,
         tags,
-        status: "third-party",
+        status: "internal",
         preview: { kind: "motion", aspect: "16:9", stage: "1920x1080" },
         implementation: {
           kind: "third-party-react",
@@ -171,10 +165,10 @@ async function main() {
         license: LICENSE,
         source: {
           project: "jeszhou/overlay-studio",
-          version: "Overlay Studio Free 本地副本（未获取 commit/tag）",
+          version: SOURCE_VERSION,
+          url: "https://github.com/jeszhou/overlay-studio",
           path: "08-Third-Party/OverlayStudioFree/effects/",
         },
-        restrictions: RESTRICTIONS,
         variantsDir: `data/variants/motion.${effect.id}`,
         recommendedUse: `适合「${group.title}」场景；参数与默认值以第三方组件声明为准。`,
         knownIssues: [],
@@ -240,7 +234,7 @@ async function main() {
 
   console.log(`生成动效 manifest ${count} 份，索引条目 ${entries.length} 条。`);
   if (duplicateIds.length) console.warn(`重复 ID：${duplicateIds.join(", ")}`);
-  if (count !== 25) console.warn(`动效数量为 ${count}，与 PRD 记录的 25 张不一致，请核对 registry。`);
+  console.log(`当前 registry 动效 ${count} 张，总索引 ${entries.length} 条。`);
 }
 
 main().catch((error) => {

@@ -1,5 +1,5 @@
 // AI署名: 豆包 | 2026-12-02 | 变体与素材索引持久化：本地文件 API 优先，浏览器存储回退
-import type { AssetManifest, LicenseInfo, SceneRecord, Variant } from "./types";
+import type { AssetManifest, AssetStatus, SceneRecord, Variant } from "./types";
 import type { OverrideMap } from "./assets";
 import fallbackLibrary from "../../data/library/images.json";
 
@@ -243,7 +243,7 @@ export const store = {
 
   async saveAssetOverride(
     assetId: string,
-    payload: { license?: Partial<LicenseInfo>; restrictions?: string[]; reason?: string },
+    payload: { status?: AssetStatus; source?: Record<string, string>; note?: string; reason?: string },
   ): Promise<OverrideMap> {
     await ensureReady();
     if (mode === "file") {
@@ -257,8 +257,9 @@ export const store = {
     const previous = all[assetId] || {};
     all[assetId] = {
       ...previous,
-      license: { ...(previous.license || {}), ...(payload.license || {}) },
-      restrictions: payload.restrictions ?? previous.restrictions,
+      status: payload.status ?? previous.status,
+      source: payload.source ? { ...(previous.source || {}), ...payload.source } : previous.source,
+      note: payload.note ?? previous.note,
       reason: payload.reason ?? previous.reason,
       updatedAt: new Date().toISOString(),
     };

@@ -1,8 +1,9 @@
 // AI署名: 豆包 | 2026-12-02 | 素材库：本地目录扫描、导入、元数据编辑与失效检测
+// AI署名: WorkBuddy | 2026-12-04 | 素材编辑加入状态字段，移除授权状态展示
 import React, { useEffect, useMemo, useState } from "react";
 import { assetFileUrl, store, type StorageMode } from "../lib/store";
 import { entryFromCandidate, formatBytes, technicalSummary, type ScanCandidate } from "../lib/images";
-import { LICENSE_LABEL, type AssetManifest } from "../lib/types";
+import { STATUS_LABEL, type AssetManifest, type AssetStatus } from "../lib/types";
 
 interface Props {
   entries: AssetManifest[];
@@ -39,7 +40,8 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
     tags: "",
     description: "",
     source: "",
-    license: "unclear",
+    version: "",
+    status: "draft" as AssetStatus,
     generator: "",
     prompt: "",
     notes: "",
@@ -257,7 +259,8 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
       tags: (entry.tags || []).join("，"),
       description: entry.description || "",
       source: entry.source?.project || entry.source?.path || "",
-      license: entry.license?.status || "unclear",
+      version: entry.source?.version || "",
+      status: entry.status,
       generator: entry.generator || "",
       prompt: entry.prompt || "",
       notes: entry.notes || "",
@@ -272,6 +275,7 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
     }
     const payload: AssetManifest = {
       ...editing,
+      status: editForm.status,
       name: editForm.name.trim(),
       category: editForm.category.trim(),
       group: editForm.category.trim() || editing.group,
@@ -280,12 +284,11 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
         .split(/[，,、]/)
         .map((tag) => tag.trim())
         .filter(Boolean),
-      license: {
-        status: editForm.license as "self" | "verified" | "restricted" | "unclear",
-        label: editForm.license === "self" ? "自有素材" : editForm.license === "verified" ? "已核实许可" : "未核实 · 本地个人素材",
-        note: editForm.license === "unclear" ? "对外发布前请确认该文件的来源与使用权。" : editing.license?.note,
+      source: {
+        path: editing.relPath,
+        project: editForm.source.trim() || undefined,
+        version: editForm.version.trim() || undefined,
       },
-      source: { path: editing.relPath, project: editForm.source.trim() || undefined },
       generator: editForm.generator.trim() || undefined,
       prompt: editForm.prompt.trim() || undefined,
       notes: editForm.notes.trim() || undefined,
@@ -321,7 +324,7 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
             {entries.length} 个素材 · 图片以相对路径引用，二进制保存在 <code>08-Assets/personal/</code>
             {storageMode !== "file" ? " · 当前为浏览器存储，目录扫描需 npm run dev" : ""}
           </p>
-          <p className="aw-hint">登记后，在卡片右下角点「编辑元数据」可改名称、标签、来源与授权。</p>
+          <p className="aw-hint">登记后，在卡片右下角点「编辑元数据」可改名称、标签、来源与状态；草稿改为项目自有或已验收后即转正。</p>
         </div>
         <div className="aw-library-actions">
           <button type="button" className="aw-btn aw-btn-ghost" onClick={openScan}>
@@ -406,9 +409,10 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
                     ))}
                   </div>
                   <div className="aw-media-foot">
-                    <span className={`aw-license is-${entry.license?.status || "unclear"}`}>
-                      {LICENSE_LABEL[entry.license?.status || "unclear"]}
+                    <span className={`aw-chip aw-chip-status is-${entry.status}`}>
+                      {STATUS_LABEL[entry.status] || entry.status}
                     </span>
+                    {entry.source?.version ? <span className="aw-media-path">{entry.source.version}</span> : null}
                     <div className="aw-card-actions">
                       <button type="button" className="aw-btn aw-btn-ghost" onClick={() => openEdit(entry)}>
                         编辑元数据
@@ -570,16 +574,19 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
                 <input className="aw-field-input" value={editForm.source} onChange={(event) => setEditForm({ ...editForm, source: event.target.value })} />
               </label>
               <label className="aw-field">
-                <span className="aw-field-head">授权状态</span>
+                <span className="aw-field-head">来源版本</span>
+                <input className="aw-field-input" value={editForm.version} onChange={(event) => setEditForm({ ...editForm, version: event.target.value })} />
+              </label>
+              <label className="aw-field">
+                <span className="aw-field-head">状态</span>
                 <select
                   className="aw-field-input"
-                  value={editForm.license}
-                  onChange={(event) => setEditForm({ ...editForm, license: event.target.value })}
+                  value={editForm.status}
+                  onChange={(event) => setEditForm({ ...editForm, status: event.target.value as AssetStatus })}
                 >
-                  <option value="unclear">未核实</option>
-                  <option value="self">自有素材</option>
-                  <option value="verified">已核实许可</option>
-                  <option value="restricted">受限使用</option>
+                  <option value="draft">草稿</option>
+                  <option value="internal">项目自有</option>
+                  <option value="approved">已验收</option>
                 </select>
               </label>
               <label className="aw-field">

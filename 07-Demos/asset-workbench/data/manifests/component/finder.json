@@ -4,15 +4,28 @@
   "type": "component",
   "group": "文件与浏览",
   "description": "macOS Finder 启发式文件管理窗口：侧栏导航、工具栏、文件卡片与列表选中态。布局、文案、配色、显示开关与四步浏览时间线均由参数驱动，可在开发画廊调参、保存变体并接入场景。",
-  "tags": ["Finder", "文件管理", "侧栏导航", "列表选中", "组件样例", "Draft"],
+  "tags": [
+    "Finder",
+    "文件管理",
+    "侧栏导航",
+    "列表选中",
+    "组件样例",
+    "Draft"
+  ],
   "status": "draft",
-  "preview": { "kind": "component", "aspect": "16 / 10" },
+  "preview": {
+    "kind": "component",
+    "aspect": "16 / 10"
+  },
   "implementation": {
     "kind": "react",
     "path": "07-Demos/asset-workbench/src/assets/finder/Finder.tsx",
     "entry": "Finder"
   },
-  "documentation": { "path": "07-Demos/finder/README.md", "title": "Finder 示例说明" },
+  "documentation": {
+    "path": "07-Demos/finder/README.md",
+    "title": "Finder 示例说明"
+  },
   "parameters": {
     "version": "0.1.0",
     "params": [
@@ -257,8 +270,14 @@
         "group": "样式",
         "editable": true,
         "options": [
-          { "label": "浅色", "value": "light" },
-          { "label": "深色", "value": "dark" }
+          {
+            "label": "浅色",
+            "value": "light"
+          },
+          {
+            "label": "深色",
+            "value": "dark"
+          }
         ],
         "description": "切换明暗调色板；已手动改成非默认值的颜色参数会保留。"
       },
@@ -355,8 +374,14 @@
         "group": "样式",
         "editable": true,
         "options": [
-          { "label": "柔和", "value": "soft" },
-          { "label": "无", "value": "none" }
+          {
+            "label": "柔和",
+            "value": "soft"
+          },
+          {
+            "label": "无",
+            "value": "none"
+          }
         ],
         "description": "窗口外投影强度，使用中性灰。"
       },
@@ -477,9 +502,18 @@
         "group": "无障碍",
         "editable": true,
         "options": [
-          { "label": "跟随系统", "value": "auto" },
-          { "label": "强制减少", "value": "on" },
-          { "label": "不减少", "value": "off" }
+          {
+            "label": "跟随系统",
+            "value": "auto"
+          },
+          {
+            "label": "强制减少",
+            "value": "on"
+          },
+          {
+            "label": "不减少",
+            "value": "off"
+          }
         ],
         "description": "减少时直接呈现终态并显示提示，不播放时间线。"
       },
@@ -495,33 +529,67 @@
     ]
   },
   "states": [
-    { "key": "enter", "label": "进入", "description": "窗口淡入并上移到位" },
-    { "key": "browse", "label": "浏览", "description": "文件卡片出现悬停反馈" },
-    { "key": "select", "label": "选中", "description": "列表目标行显示选中态" },
-    { "key": "done", "label": "完成", "description": "停在最终组合状态" }
+    {
+      "key": "enter",
+      "label": "进入",
+      "description": "窗口淡入并上移到位"
+    },
+    {
+      "key": "browse",
+      "label": "浏览",
+      "description": "文件卡片出现悬停反馈"
+    },
+    {
+      "key": "select",
+      "label": "选中",
+      "description": "列表目标行显示选中态"
+    },
+    {
+      "key": "done",
+      "label": "完成",
+      "description": "停在最终组合状态"
+    }
   ],
   "timeline": {
     "kind": "state-machine",
     "description": "四步：进入 → 浏览卡片 → 选中文件 → 完成停留；各段时间由参数推导，可暂停、单步与定位。",
     "steps": [
-      { "key": "enter", "label": "进入画布", "description": "窗口从透明淡入并上移到位" },
-      { "key": "browse", "label": "浏览卡片", "description": "指定卡片出现悬停高亮" },
-      { "key": "select", "label": "选中文件", "description": "指定列表行出现选中态" },
-      { "key": "hold", "label": "完成停留", "description": "停在最终状态" }
+      {
+        "key": "enter",
+        "label": "进入画布",
+        "description": "窗口从透明淡入并上移到位"
+      },
+      {
+        "key": "browse",
+        "label": "浏览卡片",
+        "description": "指定卡片出现悬停高亮"
+      },
+      {
+        "key": "select",
+        "label": "选中文件",
+        "description": "指定列表行出现选中态"
+      },
+      {
+        "key": "hold",
+        "label": "完成停留",
+        "description": "停在最终状态"
+      }
     ]
   },
-  "dependencies": ["react", "无第三方运行时依赖", "图标为内联 Lucide SVG"],
+  "dependencies": [
+    "react",
+    "无第三方运行时依赖",
+    "图标为内联 Lucide SVG"
+  ],
   "license": {
     "status": "self",
-    "label": "项目自有组件",
-    "note": "基于 07-Demos/finder/preview.html 参数化重写；风格为项目自拟练习，非 Apple 官方规范。"
+    "label": "项目本地登记 · 来源见 source 字段"
   },
-  "source": { "project": "AIVisualDesignSystem", "path": "07-Demos/asset-workbench/src/assets/finder/" },
-  "restrictions": [
-    "状态 Draft，未通过视觉 QA，不得标为 Approved",
-    "非 Apple 官方规范，不复制商标，不得用于暗示官方关联",
-    "图标使用 Lucide 内联 SVG，保持原始路径不改造"
-  ],
+  "source": {
+    "project": "AIVisualDesignSystem",
+    "path": "07-Demos/asset-workbench/src/assets/finder/",
+    "version": "本地副本（未获取 commit/tag）"
+  },
   "knownIssues": [
     "原静态示例 preview.html 仍保留，演示入口与组件实现共用同一视觉规则但代码不共享",
     "窄屏适配使用视口媒体查询；画廊的窄屏按钮通过整体缩放模拟 390px 视口"

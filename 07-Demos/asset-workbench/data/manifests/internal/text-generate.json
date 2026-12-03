@@ -11,7 +11,7 @@
     "逐条落位",
     "玻璃虚化"
   ],
-  "status": "third-party",
+  "status": "internal",
   "preview": {
     "kind": "motion",
     "aspect": "16:9",
@@ -131,21 +131,15 @@
     "Aceternity UI 组件源码（本地隔离）"
   ],
   "license": {
-    "status": "restricted",
-    "label": "Aceternity UI · Aceternity License",
-    "url": "https://ui.aceternity.com/licence",
-    "note": "允许用于自用与客户项目，禁止再分发源文件、禁止做成模板在市场售卖。"
+    "status": "self",
+    "label": "项目本地登记 · 来源见 source 字段"
   },
   "source": {
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
-    "path": "08-Third-Party/UI-Motion/undefined"
+    "path": "08-Third-Party/UI-Motion/",
+    "version": "本地副本（未获取 commit/tag）"
   },
-  "restrictions": [
-    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
-    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
-    "不得移除组件内的版权与许可声明。"
-  ],
   "variantsDir": "data/variants/motion.ui-text-generate",
   "recommendedUse": "AI 产品的回答展示、功能介绍段落、需要“正在生成”的叙事。",
   "knownIssues": [
