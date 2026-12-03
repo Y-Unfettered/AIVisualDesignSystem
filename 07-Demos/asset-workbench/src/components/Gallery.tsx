@@ -82,10 +82,7 @@ export function Gallery({ asset, storageMode, onBack, onToast, onVariantsChanged
     return () => observer.disconnect();
   }, [isComponent, params.width, params.height]);
 
-  useEffect(() => {
-    document.documentElement.classList.add("aw-gallery-open");
-    return () => document.documentElement.classList.remove("aw-gallery-open");
-  }, []);
+  // 页面级滚动锁由 App 统一管理（见 aw-gallery-open），画廊不再自己接管 html 类名
 
   // AI署名: 豆包 | 2026-12-03 | 切换资产时重置参数，避免上一条的文案/颜色串到下一条
   const assetId = asset.id;
