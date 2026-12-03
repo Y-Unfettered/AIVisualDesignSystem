@@ -82,7 +82,7 @@ export function entryFromCandidate(
     parameters: { version: "0.1.0", params: [] },
     relPath: candidate.relPath,
     technical,
-    license: { status: "unclear", label: "未核实 · 本地个人素材", note: "对外发布前请确认该文件的来源与使用权。" },
+    license: { status: "unclear", label: "本地图片素材" },
     source: { path: candidate.relPath },
     notes: "",
   };

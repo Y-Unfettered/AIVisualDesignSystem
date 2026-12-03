@@ -1,4 +1,5 @@
 // AI署名: 豆包 | 2026-12-02 | 资产详情抽屉：完整预览、参数清单、来源与许可
+// AI署名: WorkBuddy | 2026-12-04 | 许可标记改为状态与来源登记，移除使用限制
 // AI署名: WorkBuddy | 2026-12-02 | 预览按组件注册表渲染；移除临时 demo 分支
 import React, { useState } from "react";
 import { MotionStage } from "./MotionStage";
@@ -6,7 +7,7 @@ import { defaultParams } from "../lib/params";
 import { resolveComponent } from "../lib/componentRegistry";
 import { assetFileUrl } from "../lib/store";
 import { ASSET_TYPE_LABEL } from "../lib/assets";
-import { LICENSE_LABEL, STATUS_LABEL, type AssetManifest, type LicenseInfo, type Variant } from "../lib/types";
+import { STATUS_LABEL, type AssetManifest, type AssetStatus, type Variant } from "../lib/types";
 
 interface Props {
   asset: AssetManifest;
@@ -14,13 +15,17 @@ interface Props {
   onClose: () => void;
   onOpenGallery: (asset: AssetManifest) => void;
   onImageMeta?: (asset: AssetManifest) => void;
-  onLicenseSave?: (
+  onMarkSave?: (
     assetId: string,
-    payload: { license?: Partial<LicenseInfo>; restrictions?: string[]; reason?: string },
+    payload: { status?: AssetStatus; source?: Record<string, string>; note?: string; reason?: string },
+  ) => Promise<void> | void;
+  onImageStatusSave?: (
+    asset: AssetManifest,
+    payload: { status: AssetStatus; source?: Record<string, string> },
   ) => Promise<void> | void;
 }
 
-export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageMeta, onLicenseSave }: Props) {
+export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageMeta, onMarkSave, onImageStatusSave }: Props) {
   const params = { ...defaultParams(asset), reduceMotion: "on" };
   // 项目自有资产的 manifest 落在 data/manifests/internal/，按 id 拼路径会指错位置
   const legacyId = (asset as AssetManifest & { legacyId?: string }).legacyId;
@@ -30,38 +35,45 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
       : legacyId
         ? `data/manifests/internal/${legacyId}.json`
         : `data/manifests/${asset.type}/${asset.id.replace(`${asset.type}.`, "")}.json`;
-  const license = asset.license;
-  const [licenseOpen, setLicenseOpen] = useState(false);
+  const [markOpen, setMarkOpen] = useState(false);
   const [form, setForm] = useState({
-    status: (license?.status || "unclear") as LicenseInfo["status"],
-    label: license?.label || "",
-    note: license?.note || "",
-    restrictions: (asset.restrictions || []).join("\n"),
+    status: asset.status as AssetStatus,
+    project: asset.source?.project || "",
+    version: asset.source?.version || "",
+    url: asset.source?.url || "",
+    note: "",
     reason: "",
   });
 
-  const openLicense = () => {
+  const openMark = () => {
     setForm({
-      status: (license?.status || "unclear") as LicenseInfo["status"],
-      label: license?.label || "",
-      note: license?.note || "",
-      restrictions: (asset.restrictions || []).join("\n"),
+      status: asset.status,
+      project: asset.source?.project || "",
+      version: asset.source?.version || "",
+      url: asset.source?.url || "",
+      note: "",
       reason: "",
     });
-    setLicenseOpen(true);
+    setMarkOpen(true);
   };
 
-  const saveLicense = async () => {
-    if (!onLicenseSave) return;
-    await onLicenseSave(asset.id, {
-      license: { status: form.status, label: form.label.trim(), note: form.note.trim() },
-      restrictions: form.restrictions
-        .split("\n")
-        .map((line) => line.trim())
-        .filter(Boolean),
-      reason: form.reason.trim(),
-    });
-    setLicenseOpen(false);
+  const saveMark = async () => {
+    const source = {
+      project: form.project.trim(),
+      version: form.version.trim(),
+      url: form.url.trim(),
+    };
+    if (asset.type === "image" && onImageStatusSave) {
+      await onImageStatusSave(asset, { status: form.status, source });
+    } else if (onMarkSave) {
+      await onMarkSave(asset.id, {
+        status: form.status,
+        source,
+        note: form.note.trim(),
+        reason: form.reason.trim(),
+      });
+    }
+    setMarkOpen(false);
   };
 
   return (
@@ -115,11 +127,9 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
             <h3>状态与标识</h3>
             <dl className="aw-kv">
               <dt>状态</dt>
-              <dd>{STATUS_LABEL[asset.status] || asset.status}</dd>
-              <dt>许可标记</dt>
               <dd>
-                {LICENSE_LABEL[license?.status || "unclear"]}
-                {asset.licenseOverridden ? <span className="aw-chip aw-chip-warn">自定义</span> : null}
+                {STATUS_LABEL[asset.status] || asset.status}
+                {asset.assetMarked ? <span className="aw-chip aw-chip-warn">已标记</span> : null}
               </dd>
               <dt>标签</dt>
               <dd>{(asset.tags || []).join("、") || "无"}</dd>
@@ -149,8 +159,6 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
                 </dd>
                 <dt>文件大小</dt>
                 <dd>{asset.technical.bytes ? `${(asset.technical.bytes / 1024).toFixed(1)} KB` : "未知"}</dd>
-                <dt>许可</dt>
-                <dd>{license?.label || "未登记"}</dd>
               </dl>
               {onImageMeta ? (
                 <button type="button" className="aw-btn aw-btn-ghost" onClick={() => onImageMeta(asset)}>
@@ -222,54 +230,40 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
           </section>
 
           <section>
-            <h3>来源与许可</h3>
+            <h3>来源与版本</h3>
             <dl className="aw-kv">
-              <dt>许可状态</dt>
-              <dd className={`aw-license is-${license?.status || "unclear"}`}>{LICENSE_LABEL[license?.status || "unclear"]}</dd>
-              <dt>许可说明</dt>
-              <dd>{license?.label || "未登记"}</dd>
-              {license?.path ? (
+              <dt>来源项目</dt>
+              <dd>{asset.source?.project || "未登记"}</dd>
+              <dt>来源版本</dt>
+              <dd>{asset.source?.version || "未登记"}</dd>
+              {asset.source?.url ? (
                 <>
-                  <dt>许可文件</dt>
+                  <dt>来源链接</dt>
                   <dd>
-                    <code>{license.path}</code>
+                    <a href={asset.source.url} target="_blank" rel="noreferrer">
+                      {asset.source.url}
+                    </a>
                   </dd>
                 </>
               ) : null}
-              {asset.source?.project ? (
+              {asset.source?.path ? (
                 <>
-                  <dt>来源项目</dt>
-                  <dd>{asset.source.project}</dd>
-                </>
-              ) : null}
-              {asset.source?.version ? (
-                <>
-                  <dt>来源版本</dt>
-                  <dd>{asset.source.version}</dd>
+                  <dt>来源路径</dt>
+                  <dd>
+                    <code>{asset.source.path}</code>
+                  </dd>
                 </>
               ) : null}
             </dl>
-            {license?.note ? <p className="aw-warn">{license.note}</p> : null}
-            {asset.licenseOverridden ? (
-              <p className="aw-hint">这是自定义标记，保存在 data/asset-overrides.json，不改动第三方 LICENSE 原文。</p>
+            {asset.assetMarked ? (
+              <p className="aw-hint">这是手动登记的标记，保存在 data/asset-overrides.json，不改动原 manifest。</p>
             ) : null}
-            {onLicenseSave ? (
-              <button type="button" className="aw-btn aw-btn-ghost" onClick={openLicense}>
-                调整许可标记
+            {onMarkSave || onImageStatusSave ? (
+              <button type="button" className="aw-btn aw-btn-ghost" onClick={openMark}>
+                资产标记
               </button>
             ) : null}
           </section>
-
-          {asset.restrictions?.length ? (
-            <section>
-              <h3>使用限制</h3>
-              <ul className="aw-list">
-                {asset.restrictions.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
 
           {asset.knownIssues?.length ? (
             <section>
@@ -283,62 +277,79 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
           ) : null}
         </div>
 
-        {licenseOpen ? (
-          <div className="aw-modal-backdrop" role="presentation" onClick={() => setLicenseOpen(false)}>
-            <div className="aw-modal" role="dialog" aria-modal="true" aria-label="调整许可标记" onClick={(event) => event.stopPropagation()}>
-              <h2>调整许可标记 · {asset.name}</h2>
+        {markOpen ? (
+          <div className="aw-modal-backdrop" role="presentation" onClick={() => setMarkOpen(false)}>
+            <div className="aw-modal" role="dialog" aria-modal="true" aria-label="资产标记" onClick={(event) => event.stopPropagation()}>
+              <h2>资产标记 · {asset.name}</h2>
               <p className="aw-muted">
-                这只改工作台里的展示标记与使用限制，不会修改第三方 LICENSE 或源码。请在说明里写清依据，例如作者授权记录或内部决策。
+                状态与来源登记只写入工作台索引，不改动原实现或源码。草稿可在这里标记为项目自有或已验收。
               </p>
               <label className="aw-field">
-                <span className="aw-field-head">许可状态</span>
+                <span className="aw-field-head">状态</span>
                 <select
                   className="aw-field-input"
                   value={form.status}
-                  onChange={(event) => setForm({ ...form, status: event.target.value as LicenseInfo["status"] })}
+                  onChange={(event) => setForm({ ...form, status: event.target.value as AssetStatus })}
                 >
-                  <option value="unclear">未核实</option>
-                  <option value="self">自有素材</option>
-                  <option value="verified">已核实许可</option>
-                  <option value="restricted">受限使用</option>
+                  <option value="draft">草稿</option>
+                  <option value="internal">项目自有</option>
+                  <option value="approved">已验收</option>
                 </select>
               </label>
               <label className="aw-field">
-                <span className="aw-field-head">展示标签</span>
-                <input className="aw-field-input" value={form.label} onChange={(event) => setForm({ ...form, label: event.target.value })} />
-              </label>
-              <label className="aw-field">
-                <span className="aw-field-head">许可说明</span>
-                <textarea
-                  className="aw-field-input aw-field-textarea"
-                  rows={2}
-                  value={form.note}
-                  onChange={(event) => setForm({ ...form, note: event.target.value })}
-                />
-              </label>
-              <label className="aw-field">
-                <span className="aw-field-head">使用限制（每行一条，可清空）</span>
-                <textarea
-                  className="aw-field-input aw-field-textarea"
-                  rows={4}
-                  value={form.restrictions}
-                  onChange={(event) => setForm({ ...form, restrictions: event.target.value })}
-                />
-              </label>
-              <label className="aw-field">
-                <span className="aw-field-head">调整依据（写进覆盖记录）</span>
+                <span className="aw-field-head">来源项目</span>
                 <input
                   className="aw-field-input"
-                  value={form.reason}
-                  placeholder="例：2026-12-02 作者在聊天中确认允许本项目使用"
-                  onChange={(event) => setForm({ ...form, reason: event.target.value })}
+                  value={form.project}
+                  onChange={(event) => setForm({ ...form, project: event.target.value })}
+                  placeholder="例：React Bits"
                 />
               </label>
+              <label className="aw-field">
+                <span className="aw-field-head">来源版本</span>
+                <input
+                  className="aw-field-input"
+                  value={form.version}
+                  onChange={(event) => setForm({ ...form, version: event.target.value })}
+                  placeholder="例：本地副本（未获取 commit/tag）"
+                />
+              </label>
+              <label className="aw-field">
+                <span className="aw-field-head">来源链接（可选）</span>
+                <input
+                  className="aw-field-input"
+                  value={form.url}
+                  onChange={(event) => setForm({ ...form, url: event.target.value })}
+                  placeholder="https://"
+                />
+              </label>
+              {asset.type !== "image" ? (
+                <>
+                  <label className="aw-field">
+                    <span className="aw-field-head">备注（可选）</span>
+                    <textarea
+                      className="aw-field-input aw-field-textarea"
+                      rows={2}
+                      value={form.note}
+                      onChange={(event) => setForm({ ...form, note: event.target.value })}
+                    />
+                  </label>
+                  <label className="aw-field">
+                    <span className="aw-field-head">登记依据（可选）</span>
+                    <input
+                      className="aw-field-input"
+                      value={form.reason}
+                      placeholder="例：已按项目配置二次调整"
+                      onChange={(event) => setForm({ ...form, reason: event.target.value })}
+                    />
+                  </label>
+                </>
+              ) : null}
               <div className="aw-modal-actions">
-                <button type="button" className="aw-btn aw-btn-ghost" onClick={() => setLicenseOpen(false)}>
+                <button type="button" className="aw-btn aw-btn-ghost" onClick={() => setMarkOpen(false)}>
                   取消
                 </button>
-                <button type="button" className="aw-btn aw-btn-primary" onClick={saveLicense}>
+                <button type="button" className="aw-btn aw-btn-primary" onClick={saveMark}>
                   保存标记
                 </button>
               </div>

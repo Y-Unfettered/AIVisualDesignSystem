@@ -5,7 +5,14 @@
   "type": "motion",
   "group": "背景特效",
   "description": "四排印刷卡片贴在透视平面上向左漂移，整墙缓慢推近；卡面文案、大字与提案内容全部可替换。",
-  "tags": ["背景特效", "横向漂移", "透视", "卡片墙", "视差", "可换文案"],
+  "tags": [
+    "背景特效",
+    "横向漂移",
+    "透视",
+    "卡片墙",
+    "视差",
+    "可换文案"
+  ],
   "status": "internal",
   "preview": {
     "kind": "motion",
@@ -256,22 +263,19 @@
       }
     ]
   },
-  "dependencies": ["react", "纯 CSS 动画（无第三方动效库）"],
+  "dependencies": [
+    "react",
+    "纯 CSS 动画（无第三方动效库）"
+  ],
   "license": {
     "status": "self",
-    "label": "项目自有 · 画面为 AI 生成",
-    "path": "07-Demos/card-wall-drift/README.md",
-    "note": "实现与文案为项目自有；7 张画面由 AI 生成（豆包 Seedream，2026-12-02），无第三方版权素材与品牌信息。"
+    "label": "项目本地登记 · 来源见 source 字段"
   },
   "source": {
     "project": "AIVisualDesignSystem",
     "version": "0.2.0",
     "path": "07-Demos/asset-workbench/src/assets/card-wall-drift/"
   },
-  "restrictions": [
-    "画面为 AI 生成的虚构场景，不构成真实人物或品牌背书。",
-    "复用画面素材时保留生成来源说明，不标注为实拍。"
-  ],
   "variantsDir": "data/variants/motion.card-wall-drift",
   "recommendedUse": "适合作品集、发布页、提案封面的背景动效；文案可整套替换成项目自身内容。不要在其上承载需要逐条阅读或点击的内容。",
   "knownIssues": [

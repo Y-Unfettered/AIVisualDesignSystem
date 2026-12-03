@@ -5,7 +5,14 @@
   "type": "motion",
   "group": "手工质感",
   "description": "木桌上一本立体书，五根彩色拉条把「世界观、时间跨度、时代背景、画面风格、节奏声音」逐层拉起来；12fps 一拍二 + 手抖 + 灯闪，最后满桌废稿里只有它站着。",
-  "tags": ["纸艺定格", "立体书", "定格动画", "手工质感", "知识讲解", "五维参数"],
+  "tags": [
+    "纸艺定格",
+    "立体书",
+    "定格动画",
+    "手工质感",
+    "知识讲解",
+    "五维参数"
+  ],
   "status": "internal",
   "preview": {
     "kind": "motion",
@@ -34,9 +41,18 @@
         "description": "12fps 一拍二是默认观感；8fps 更硬、更抖，24fps 会因为丢掉了停格而变得像普通三维动画。",
         "group": "手作参数",
         "options": [
-          { "label": "8 fps · 强定格", "value": "8" },
-          { "label": "12 fps · 一拍二", "value": "12" },
-          { "label": "24 fps · 顺滑", "value": "24" }
+          {
+            "label": "8 fps · 强定格",
+            "value": "8"
+          },
+          {
+            "label": "12 fps · 一拍二",
+            "value": "12"
+          },
+          {
+            "label": "24 fps · 顺滑",
+            "value": "24"
+          }
         ],
         "editable": true,
         "required": false,
@@ -139,34 +155,76 @@
     "kind": "scripted-scene",
     "duration": 38.2,
     "steps": [
-      { "key": "open", "label": "开场", "at": 0, "description": "纸条滑过桌面、机器吐出一张平庸页、盖章" },
-      { "key": "dialog", "label": "对话", "at": 3.95, "description": "五个气泡依次弹出，飞进书里；桌前便签一笔一笔写完一个「正」" },
-      { "key": "clip", "label": "合书钉进书", "at": 7.36, "description": "封面合上，五根拉条从书口滑出" },
-      { "key": "rise", "label": "开书立层", "at": 9.3, "description": "书立起，五页扇形展开，五根拉条依次拉出逐层立起" },
-      { "key": "checks", "label": "打勾", "at": 24.75, "description": "五条约束逐个打勾" },
-      { "key": "average", "label": "平均水平", "at": 28.6, "description": "挂上「平均水平」吊牌，出现红色 ≠" },
-      { "key": "collapse", "label": "崩塌", "at": 30.85, "description": "机器喷出 34 张灰纸，书逐层塌回去" },
-      { "key": "burst", "label": "再立", "at": 33.1, "description": "书被戳醒、抖动、所有层一次性炸开" },
-      { "key": "spot", "label": "收尾", "at": 36.05, "description": "聚光灯收成一束，只剩这本书立着" }
+      {
+        "key": "open",
+        "label": "开场",
+        "at": 0,
+        "description": "纸条滑过桌面、机器吐出一张平庸页、盖章"
+      },
+      {
+        "key": "dialog",
+        "label": "对话",
+        "at": 3.95,
+        "description": "五个气泡依次弹出，飞进书里；桌前便签一笔一笔写完一个「正」"
+      },
+      {
+        "key": "clip",
+        "label": "合书钉进书",
+        "at": 7.36,
+        "description": "封面合上，五根拉条从书口滑出"
+      },
+      {
+        "key": "rise",
+        "label": "开书立层",
+        "at": 9.3,
+        "description": "书立起，五页扇形展开，五根拉条依次拉出逐层立起"
+      },
+      {
+        "key": "checks",
+        "label": "打勾",
+        "at": 24.75,
+        "description": "五条约束逐个打勾"
+      },
+      {
+        "key": "average",
+        "label": "平均水平",
+        "at": 28.6,
+        "description": "挂上「平均水平」吊牌，出现红色 ≠"
+      },
+      {
+        "key": "collapse",
+        "label": "崩塌",
+        "at": 30.85,
+        "description": "机器喷出 34 张灰纸，书逐层塌回去"
+      },
+      {
+        "key": "burst",
+        "label": "再立",
+        "at": 33.1,
+        "description": "书被戳醒、抖动、所有层一次性炸开"
+      },
+      {
+        "key": "spot",
+        "label": "收尾",
+        "at": 36.05,
+        "description": "聚光灯收成一束，只剩这本书立着"
+      }
     ]
   },
-  "dependencies": ["react", "Three.js r150.1（08-Assets/libraries/three，MIT，本地 UMD 构建）", "iframe 直连 07-Demos/popup-book-stop-motion"],
+  "dependencies": [
+    "react",
+    "Three.js r150.1（08-Assets/libraries/three，MIT，本地 UMD 构建）",
+    "iframe 直连 07-Demos/popup-book-stop-motion"
+  ],
   "license": {
     "status": "self",
-    "label": "项目自有 · 贴图与文案全部自绘",
-    "path": "04-References/popup-book-constraints.md",
-    "note": "运动结构与版式结论参考 GitHub 仓库 nolangz/popup-book-constraints；该仓库无 LICENSE，因此未复制其代码、贴图、字体、音频与文案。Three.js 为 MIT。"
+    "label": "项目本地登记 · 来源见 source 字段"
   },
   "source": {
     "project": "AIVisualDesignSystem",
     "version": "0.1.0",
     "path": "07-Demos/popup-book-stop-motion/"
   },
-  "restrictions": [
-    "参考仓库无许可文件，不得把它当作可复制素材的来源；对外交付时只能声明「参考其运动结构」。",
-    "本演示无音轨，需要声音设计时另外配。",
-    "工作台里是 iframe 直连，不是原生 React 渲染；参数通过 postMessage 透传，暂停/重播依赖演示自身的 API。"
-  ],
   "variantsDir": "data/variants/motion.popup-book",
   "recommendedUse": "适合知识讲解片头、方法论/清单类内容、需要手工质感压住 AI 感的品牌短片。一条约束的信息量上限是「一个标签 + 一格画面 + 一句字幕」，超过五层就必须拆段。",
   "knownIssues": [

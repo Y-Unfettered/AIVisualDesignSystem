@@ -6,6 +6,7 @@
 > AI署名: Claude | 2026-12-02 | 加入纸艺定格风格、立体书动效与成片
 > AI署名: WorkBuddy | 2026-12-03 | 登记 UI 动效库机械键盘接入
 > AI署名: 豆包 | 2026-12-03 | 登记 28 条网页 UI 动效、口令表与许可边界
+> AI署名: WorkBuddy | 2026-12-04 | 登记资产状态规则调整：统一项目自有、草稿可标记、来源版本登记
 
 ## 0.1.0 — 2026-12-01
 - 建立核心规则、Finder 风格草案、组件展示和静态预览。
@@ -96,3 +97,12 @@
 - 生成 `data/manifests/internal/*.json`（28 份）、`03-Motion-Design/ui-motion/*.md`（每条含长什么样、何时用、何时别用、参数表、实现要点、给 AI 的说法、无障碍）、`index.json` 与中文口令表 README；`npm run manifests` 同步总索引。
 - 工作台修复：`ui-motion.css` 的 `@source` 只扫第三方具体子目录（根目录有 node_modules junction，整目录扫描会拖死 dev server）；舞台新增 `.uim-panel-inner > div` 撑满规则，修网格类动效在 flex 居中被压成 0 宽；光束样张按舞台加粗描边（原 0.5px 几乎不可见）；悬停卡片组改用唯一 link 作为 key，消除 492 条重复 key 告警。
 - 验收：`npm run typecheck` 通过，`npm run build` 通过；`scripts/qa-ui-motion.mjs` 覆盖 28 条，全部渲染、无报错、无横向溢出（跑马灯类溢出为滚动本身，属预期）。
+
+## 后续更新 — 2026-12-04（资产状态与来源规则）
+- 工作台移除「第三方受限」状态与「使用限制」展示：状态只剩项目自有 / 草稿 / 已验收，当前 56 张动效与 2 个组件统一登记为项目自有，详情只显示来源项目、来源版本、来源链接与路径。
+- 草稿转正式有了操作入口：资产详情的「资产标记」可改状态与来源，图片写入 `data/library/images.json`，其他资产写入 `data/asset-overrides.json`；素材库「编辑元数据」也加了状态与来源版本字段。
+- 动效库说明改为按实际动效数动态显示，去掉写死的「25 张第三方」与「隔离读取、许可独立登记」表述；侧栏与筛选同步移除许可维度。
+- 两个生成脚本同步新口径：`gen-manifests.mjs` 与 `gen-ui-motion.mjs` 生成的状态为 `internal`，不再写 restrictions；重跑 `npm run manifests` 不会把状态回退。
+- `data/asset-overrides.json` 的 25 条历史许可覆盖清空，schema 升到 0.2.0；原 `LICENSE` 文件与第三方源码目录未改动。
+- 清理两组重复 manifest（`motion.ui-keyboard`、`motion.ui-shiny-text` 各有两个文件，导致画廊把「机械键盘」「流光文字」各显示两遍并报 React 重复 key）：按字段合并为单份后删除副本，资产索引从 59 条降到 57 条，动效卡从 58 张降到 56 张。
+- 验收：`npm run typecheck` 与 `npm run build` 通过；`scripts/qa-status-source.mjs` 12 项全过（无「第三方受限 / 使用限制」字样、状态筛选三项、动效说明 56、卡片无重复、详情有「来源与版本」与「资产标记」、素材库无「授权状态」），四个页面控制台零报错；实测草稿改「项目自有」写入 `images.json`、动效改「已验收」写入 `asset-overrides.json`，测试数据已还原。

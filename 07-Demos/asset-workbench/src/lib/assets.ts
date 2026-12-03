@@ -1,15 +1,17 @@
 // AI署名: 豆包 | 2026-12-02 | 汇总 manifest 与素材条目，生成统一资产列表
-import type { AssetManifest, AssetType, LicenseInfo } from "./types";
+// AI署名: WorkBuddy | 2026-12-04 | 覆盖记录改为状态与来源标记，移除许可 / 限制字段
+import type { AssetManifest, AssetStatus, AssetType, SourceInfo } from "./types";
 import overrideSeed from "../../data/asset-overrides.json";
 
-export interface LicenseOverride {
-  license?: Partial<LicenseInfo>;
-  restrictions?: string[];
+export interface AssetOverride {
+  status?: AssetStatus;
+  source?: Partial<SourceInfo>;
+  note?: string;
   reason?: string;
   updatedAt?: string;
 }
 
-export type OverrideMap = Record<string, LicenseOverride>;
+export type OverrideMap = Record<string, AssetOverride>;
 
 const modules = import.meta.glob("../../data/manifests/**/*.json", { eager: true }) as Record<
   string,
@@ -31,19 +33,13 @@ export const ASSET_TYPE_LABEL: Record<AssetType, string> = {
   scene: "场景",
 };
 
-export function applyAssetOverride(asset: AssetManifest, override?: LicenseOverride): AssetManifest {
+export function applyAssetOverride(asset: AssetManifest, override?: AssetOverride): AssetManifest {
   if (!override) return asset;
-  const license = override.license
-    ? {
-        ...(asset.license || { status: "unclear" as const, label: "未核实" }),
-        ...override.license,
-      }
-    : asset.license;
   return {
     ...asset,
-    license: license as AssetManifest["license"],
-    restrictions: Array.isArray(override.restrictions) ? override.restrictions : asset.restrictions,
-    licenseOverridden: true,
+    status: override.status ?? asset.status,
+    source: override.source ? { ...(asset.source || {}), ...override.source } : asset.source,
+    assetMarked: true,
   };
 }
 
@@ -67,13 +63,12 @@ export function allTags(list: AssetManifest[]): string[] {
 
 export function searchAssets(
   list: AssetManifest[],
-  options: { query: string; type: AssetType | "all"; tag: string; license: string; status: string },
+  options: { query: string; type: AssetType | "all"; tag: string; status: string },
 ): AssetManifest[] {
   const query = options.query.trim().toLowerCase();
   return list.filter((asset) => {
     if (options.type !== "all" && asset.type !== options.type) return false;
     if (options.tag && !(asset.tags || []).includes(options.tag)) return false;
-    if (options.license && (asset.license?.status || "unclear") !== options.license) return false;
     if (options.status && asset.status !== options.status) return false;
     if (!query) return true;
     return `${asset.name} ${asset.description} ${(asset.tags || []).join(" ")} ${asset.group || ""}`

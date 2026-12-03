@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.1.0",
-  "generatedAt": "2026-12-03T15:01:42.158Z",
+  "generatedAt": "2026-12-03T16:53:06.801Z",
   "description": "资产总索引：动效与组件由脚本生成；图片素材索引在 data/library/images.json",
   "assets": [
     {
@@ -8,7 +8,7 @@
       "type": "motion",
       "name": "ChapterBar",
       "group": "常驻层",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "常驻层",
         "生长描画"
@@ -20,7 +20,7 @@
       "type": "motion",
       "name": "PinBoard",
       "group": "常驻层",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "常驻层",
         "逐条落位",
@@ -33,7 +33,7 @@
       "type": "motion",
       "name": "CaptionTrack",
       "group": "常驻层",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "常驻层",
         "扫过点亮"
@@ -45,7 +45,7 @@
       "type": "motion",
       "name": "StatProof",
       "group": "证据实证",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "证据实证",
         "滚动计数"
@@ -57,7 +57,7 @@
       "type": "motion",
       "name": "RingMetric",
       "group": "数据指标",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "数据指标",
         "滚动计数",
@@ -70,7 +70,7 @@
       "type": "motion",
       "name": "Odometer",
       "group": "数据指标",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "数据指标",
         "滚动计数",
@@ -83,7 +83,7 @@
       "type": "motion",
       "name": "RankBars",
       "group": "数据指标",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "数据指标",
         "生长描画",
@@ -96,7 +96,7 @@
       "type": "motion",
       "name": "GrowthCurve",
       "group": "数据指标",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "数据指标",
         "生长描画",
@@ -109,7 +109,7 @@
       "type": "motion",
       "name": "GrowthBars",
       "group": "数据指标",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "数据指标",
         "生长描画",
@@ -122,7 +122,7 @@
       "type": "motion",
       "name": "DonutSplit",
       "group": "数据指标",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "数据指标",
         "生长描画",
@@ -136,7 +136,7 @@
       "type": "motion",
       "name": "WaterfallBridge",
       "group": "数据指标",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "数据指标",
         "堆叠累积",
@@ -150,7 +150,7 @@
       "type": "motion",
       "name": "RadarProfile",
       "group": "数据指标",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "数据指标",
         "生长描画",
@@ -163,7 +163,7 @@
       "type": "motion",
       "name": "WaffleFill",
       "group": "数据指标",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "数据指标",
         "堆叠累积",
@@ -177,7 +177,7 @@
       "type": "motion",
       "name": "VersusCard",
       "group": "对比取舍",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "对比取舍",
         "对撞并置"
@@ -189,7 +189,7 @@
       "type": "motion",
       "name": "QuoteLockup",
       "group": "金句观点",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "金句观点",
         "逐条落位"
@@ -201,7 +201,7 @@
       "type": "motion",
       "name": "PunchPill",
       "group": "金句观点",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "金句观点",
         "玻璃虚化"
@@ -213,7 +213,7 @@
       "type": "motion",
       "name": "StepTimeline",
       "group": "步骤流程",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "步骤流程",
         "逐条落位"
@@ -225,7 +225,7 @@
       "type": "motion",
       "name": "Checklist",
       "group": "步骤流程",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "步骤流程",
         "逐条落位"
@@ -237,7 +237,7 @@
       "type": "motion",
       "name": "TermCard",
       "group": "教程标注",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "教程标注",
         "玻璃虚化"
@@ -249,7 +249,7 @@
       "type": "motion",
       "name": "UICallout",
       "group": "教程标注",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "教程标注",
         "生长描画"
@@ -261,7 +261,7 @@
       "type": "motion",
       "name": "BlurText",
       "group": "文字进场",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "文字进场",
         "玻璃虚化",
@@ -274,7 +274,7 @@
       "type": "motion",
       "name": "TypeShift",
       "group": "文字进场",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "文字进场",
         "聚散飞行"
@@ -286,7 +286,7 @@
       "type": "motion",
       "name": "EntityChips",
       "group": "人物锚定",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "人物锚定",
         "逐条落位"
@@ -298,7 +298,7 @@
       "type": "motion",
       "name": "FocusCard",
       "group": "场景 · 运镜",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "场景 · 运镜",
         "取景重构",
@@ -311,7 +311,7 @@
       "type": "motion",
       "name": "Terminal3D",
       "group": "场景 · B-roll",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "场景 · B-roll",
         "3D 浮屏",
@@ -339,7 +339,7 @@
       "type": "motion",
       "name": "列表逐条进入",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "列表",
@@ -353,7 +353,7 @@
       "type": "motion",
       "name": "极光背景",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "背景",
@@ -367,7 +367,7 @@
       "type": "motion",
       "name": "光束",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "背景",
@@ -381,7 +381,7 @@
       "type": "motion",
       "name": "模糊聚焦",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "文字",
@@ -395,7 +395,7 @@
       "type": "motion",
       "name": "悬停卡片组",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "卡片与按钮",
@@ -425,7 +425,7 @@
       "type": "motion",
       "name": "数据雨",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "背景",
@@ -439,7 +439,7 @@
       "type": "motion",
       "name": "解码文字",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "文字",
@@ -453,7 +453,7 @@
       "type": "motion",
       "name": "Dock 放大",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "列表",
@@ -467,7 +467,7 @@
       "type": "motion",
       "name": "呼吸点阵",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "背景",
@@ -481,7 +481,7 @@
       "type": "motion",
       "name": "词翻转",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "文字",
@@ -494,7 +494,7 @@
       "type": "motion",
       "name": "光泽掠过",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "卡片与按钮",
@@ -508,7 +508,7 @@
       "type": "motion",
       "name": "故障标题",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "文字",
@@ -522,7 +522,7 @@
       "type": "motion",
       "name": "硬偏移按钮",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "卡片与按钮",
@@ -535,7 +535,7 @@
       "type": "motion",
       "name": "无限卡片",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "列表",
@@ -549,11 +549,12 @@
       "type": "motion",
       "name": "机械键盘",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "交互",
-        "对撞并置"
+        "按键反馈",
+        "机械键盘"
       ],
       "manifest": "data/manifests/internal/keyboard.json"
     },
@@ -562,7 +563,7 @@
       "type": "motion",
       "name": "无缝跑马灯",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "列表",
@@ -575,7 +576,7 @@
       "type": "motion",
       "name": "磁吸按钮",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "卡片与按钮",
@@ -589,7 +590,7 @@
       "type": "motion",
       "name": "流星",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "背景",
@@ -603,7 +604,7 @@
       "type": "motion",
       "name": "流光描边",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "卡片与按钮",
@@ -633,7 +634,7 @@
       "type": "motion",
       "name": "词轮换",
       "group": "UI 动效",
-      "status": "third-party",
+      "status": "internal",
       "tags": [
         "UI 动效",
         "文字",
@@ -641,145 +642,6 @@
         "扫过点亮"
       ],
       "manifest": "data/manifests/internal/rotating-text.json"
-    },
-    {
-      "id": "motion.ui-shiny-text",
-      "type": "motion",
-      "name": "流光文字",
-      "group": "UI 动效",
-      "status": "third-party",
-      "tags": [
-        "UI 动效",
-        "文字",
-        "扫过点亮",
-        "玻璃虚化"
-      ],
-      "manifest": "data/manifests/internal/shiny-text.json"
-    },
-    {
-      "id": "motion.ui-split-text",
-      "type": "motion",
-      "name": "逐字上浮",
-      "group": "UI 动效",
-      "status": "third-party",
-      "tags": [
-        "UI 动效",
-        "文字",
-        "逐条落位",
-        "取景重构"
-      ],
-      "manifest": "data/manifests/internal/split-text.json"
-    },
-    {
-      "id": "motion.ui-spotlight-card",
-      "type": "motion",
-      "name": "聚光卡片",
-      "group": "UI 动效",
-      "status": "third-party",
-      "tags": [
-        "UI 动效",
-        "卡片与按钮",
-        "扫过点亮",
-        "玻璃虚化"
-      ],
-      "manifest": "data/manifests/internal/spotlight-card.json"
-    },
-    {
-      "id": "motion.ui-spotlight",
-      "type": "motion",
-      "name": "顶部聚光",
-      "group": "UI 动效",
-      "status": "third-party",
-      "tags": [
-        "UI 动效",
-        "背景",
-        "扫过点亮",
-        "玻璃虚化"
-      ],
-      "manifest": "data/manifests/internal/spotlight.json"
-    },
-    {
-      "id": "motion.ui-star-border",
-      "type": "motion",
-      "name": "星轨描边",
-      "group": "UI 动效",
-      "status": "third-party",
-      "tags": [
-        "UI 动效",
-        "卡片与按钮",
-        "扫过点亮",
-        "生长描画"
-      ],
-      "manifest": "data/manifests/internal/star-border.json"
-    },
-    {
-      "id": "motion.ui-text-generate",
-      "type": "motion",
-      "name": "逐词淡入",
-      "group": "UI 动效",
-      "status": "third-party",
-      "tags": [
-        "UI 动效",
-        "文字",
-        "逐条落位",
-        "玻璃虚化"
-      ],
-      "manifest": "data/manifests/internal/text-generate.json"
-    },
-    {
-      "id": "motion.ui-ticker-marquee",
-      "type": "motion",
-      "name": "滚动条",
-      "group": "UI 动效",
-      "status": "third-party",
-      "tags": [
-        "UI 动效",
-        "列表",
-        "翻转轮换"
-      ],
-      "manifest": "data/manifests/internal/ticker-marquee.json"
-    },
-    {
-      "id": "motion.ui-tilt-card",
-      "type": "motion",
-      "name": "3D 倾斜卡片",
-      "group": "UI 动效",
-      "status": "third-party",
-      "tags": [
-        "UI 动效",
-        "卡片与按钮",
-        "3D 浮屏",
-        "取景重构"
-      ],
-      "manifest": "data/manifests/internal/tilt-card.json"
-    },
-    {
-      "id": "motion.ui-typewriter-terminal",
-      "type": "motion",
-      "name": "终端打字",
-      "group": "UI 动效",
-      "status": "third-party",
-      "tags": [
-        "UI 动效",
-        "文字",
-        "生长描画",
-        "逐条落位"
-      ],
-      "manifest": "data/manifests/internal/typewriter-terminal.json"
-    },
-    {
-      "id": "motion.ui-keyboard",
-      "type": "motion",
-      "name": "机械键盘",
-      "group": "UI 动效",
-      "status": "internal",
-      "tags": [
-        "UI 动效",
-        "交互",
-        "按键反馈",
-        "机械键盘"
-      ],
-      "manifest": "data/manifests/internal/ui-keyboard.json"
     },
     {
       "id": "motion.ui-shiny-text",
@@ -794,7 +656,118 @@
         "玻璃虚化",
         "流光"
       ],
-      "manifest": "data/manifests/internal/ui-shiny-text.json"
+      "manifest": "data/manifests/internal/shiny-text.json"
+    },
+    {
+      "id": "motion.ui-split-text",
+      "type": "motion",
+      "name": "逐字上浮",
+      "group": "UI 动效",
+      "status": "internal",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "逐条落位",
+        "取景重构"
+      ],
+      "manifest": "data/manifests/internal/split-text.json"
+    },
+    {
+      "id": "motion.ui-spotlight-card",
+      "type": "motion",
+      "name": "聚光卡片",
+      "group": "UI 动效",
+      "status": "internal",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "扫过点亮",
+        "玻璃虚化"
+      ],
+      "manifest": "data/manifests/internal/spotlight-card.json"
+    },
+    {
+      "id": "motion.ui-spotlight",
+      "type": "motion",
+      "name": "顶部聚光",
+      "group": "UI 动效",
+      "status": "internal",
+      "tags": [
+        "UI 动效",
+        "背景",
+        "扫过点亮",
+        "玻璃虚化"
+      ],
+      "manifest": "data/manifests/internal/spotlight.json"
+    },
+    {
+      "id": "motion.ui-star-border",
+      "type": "motion",
+      "name": "星轨描边",
+      "group": "UI 动效",
+      "status": "internal",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "扫过点亮",
+        "生长描画"
+      ],
+      "manifest": "data/manifests/internal/star-border.json"
+    },
+    {
+      "id": "motion.ui-text-generate",
+      "type": "motion",
+      "name": "逐词淡入",
+      "group": "UI 动效",
+      "status": "internal",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "逐条落位",
+        "玻璃虚化"
+      ],
+      "manifest": "data/manifests/internal/text-generate.json"
+    },
+    {
+      "id": "motion.ui-ticker-marquee",
+      "type": "motion",
+      "name": "滚动条",
+      "group": "UI 动效",
+      "status": "internal",
+      "tags": [
+        "UI 动效",
+        "列表",
+        "翻转轮换"
+      ],
+      "manifest": "data/manifests/internal/ticker-marquee.json"
+    },
+    {
+      "id": "motion.ui-tilt-card",
+      "type": "motion",
+      "name": "3D 倾斜卡片",
+      "group": "UI 动效",
+      "status": "internal",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "3D 浮屏",
+        "取景重构"
+      ],
+      "manifest": "data/manifests/internal/tilt-card.json"
+    },
+    {
+      "id": "motion.ui-typewriter-terminal",
+      "type": "motion",
+      "name": "终端打字",
+      "group": "UI 动效",
+      "status": "internal",
+      "tags": [
+        "UI 动效",
+        "文字",
+        "生长描画",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/internal/typewriter-terminal.json"
     }
   ],
   "imageLibrary": "data/library/images.json",

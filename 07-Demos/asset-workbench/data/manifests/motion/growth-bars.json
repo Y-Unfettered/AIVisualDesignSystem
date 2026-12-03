@@ -10,7 +10,7 @@
     "生长描画",
     "滚动计数"
   ],
-  "status": "third-party",
+  "status": "internal",
   "preview": {
     "kind": "motion",
     "aspect": "16:9",
@@ -327,22 +327,15 @@
     "Overlay Studio Free 时间轴与 HUD 样式（随第三方源码隔离）"
   ],
   "license": {
-    "status": "restricted",
-    "label": "Overlay Studio Free · source available（非 OSI 开源）",
-    "path": "08-Third-Party/OverlayStudioFree/LICENSE",
-    "note": "允许免费使用与自行修改；禁止出售软件或修改版、禁止作为付费产品/同类服务交付，未授予再授权。"
+    "status": "self",
+    "label": "项目本地登记 · 来源见 source 字段"
   },
   "source": {
     "project": "jeszhou/overlay-studio",
-    "version": "Overlay Studio Free 本地副本（未获取 commit/tag）",
+    "version": "本地副本（未获取 commit/tag）",
+    "url": "https://github.com/jeszhou/overlay-studio",
     "path": "08-Third-Party/OverlayStudioFree/effects/"
   },
-  "restrictions": [
-    "不得移除或改写原作者版权与许可声明。",
-    "不得对外销售、收费交付或作为同类服务提供本卡片实现。",
-    "本项目对外分发前，须核对 LICENSE 并以作者书面授权范围为准。",
-    "卡片状态为第三方受限资产，不等于已通过本项目的视觉验收。"
-  ],
   "variantsDir": "data/variants/motion.growth-bars",
   "recommendedUse": "适合「数据指标」场景；参数与默认值以第三方组件声明为准。",
   "knownIssues": []

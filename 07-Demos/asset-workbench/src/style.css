@@ -410,11 +410,6 @@ select {
   backdrop-filter: blur(6px);
 }
 
-.aw-chip-status.is-third-party {
-  background: #fdeee4;
-  color: #a7581f;
-}
-
 .aw-chip-status.is-internal,
 .aw-chip-status.is-approved {
   background: #e8f4ea;
@@ -505,28 +500,6 @@ select {
   gap: 10px;
   font-size: 10.5px;
   margin-top: 2px;
-}
-
-.aw-license {
-  padding: 2px 7px;
-  border-radius: 6px;
-  border: 1px solid transparent;
-}
-
-.aw-license.is-restricted {
-  background: #fdf1e6;
-  color: #95521c;
-}
-
-.aw-license.is-unclear {
-  background: var(--aw-warn-soft);
-  color: var(--aw-warn);
-}
-
-.aw-license.is-self,
-.aw-license.is-verified {
-  background: #eaf4ec;
-  color: #2c6b3a;
 }
 
 .aw-meta-path {

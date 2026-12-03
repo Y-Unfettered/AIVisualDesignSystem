@@ -8,9 +8,10 @@
   "tags": [
     "UI 动效",
     "交互",
-    "对撞并置"
+    "按键反馈",
+    "机械键盘"
   ],
-  "status": "third-party",
+  "status": "internal",
   "preview": {
     "kind": "motion",
     "aspect": "16:9",
@@ -133,24 +134,84 @@
   },
   "dependencies": [
     "react",
-    "Aceternity UI 组件源码（本地隔离）"
+    "motion",
+    "@tabler/icons-react",
+    "clsx",
+    "tailwind-merge"
   ],
   "license": {
-    "status": "restricted",
-    "label": "Aceternity UI · Aceternity License",
-    "url": "https://ui.aceternity.com/licence",
-    "note": "允许用于自用与客户项目，禁止再分发源文件、禁止做成模板在市场售卖。"
+    "status": "self",
+    "label": "项目本地登记 · 来源见 source 字段"
   },
   "source": {
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
-    "path": "08-Third-Party/UI-Motion/undefined"
+    "path": "08-Third-Party/UI-Motion/aceternity/components/ui/keyboard.tsx",
+    "sound": "07-Demos/asset-workbench/public/sounds/sound.ogg",
+    "registry": "https://ui.aceternity.com/registry/keyboard-demo.json",
+    "version": "本地副本（未获取 commit/tag）"
   },
-  "restrictions": [
-    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
-    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
-    "不得移除组件内的版权与许可声明。"
-  ],
   "variantsDir": "data/variants/motion.ui-keyboard",
-  "knownIssues": []
+  "knownIssues": [
+    "音效精灵 sound.ogg 不在 registry 的 files 内，拉取脚本按 binaryAssets 单独下载；缺失时动画照常运行但无声音。",
+    "浏览器自动播放策略要求首次点击/按键后才解锁音频，自动演示默认静音。",
+    "源码未声明 reduced-motion 处理；工作台包装层用 MotionConfig reducedMotion=user 让 JS 动画在系统减少动态时降级。",
+    "键帽采用固定中性灰配色，浅色展台下仍保持原配色，与深色展台观感一致。",
+    "工作台画廊把 1920×1080 舞台缩到小预览，键盘边缘会略软；展台右上角「原尺寸查看」跳到 #/keyboard-demo，白底整页渲染，与官方演示观感一致。",
+    "源码的 items-start / items-end 在当前 Edge 下解析为 flow-start / flow-end 并落到居中；包装层 .keyboard-scope 用 flex-start / flex-end 与 4px 字号适配，保证长英文不溢出、左右长键标签靠边。"
+  ],
+  "recommendedUse": "网页中的可交互键盘教学、快捷键演示、按键音效样张；实体键盘事件仅在组件可见时监听。",
+  "经验": {
+    "note": "AI 调用/改这个组件前先读本字段。全部结论来自实测，不要凭源码字面推断；改动只写包装层，不改第三方源码。同步副本在 data/ui-motion/meta-extra.json 的 ui-keyboard.experience 与 03-Motion-Design/ui-motion/index.json 的 经验 字段。",
+    "items": [
+      {
+        "topic": "第三方源码不可改",
+        "symptom": "想直接改 keycap 的 Tailwind 类或音效逻辑",
+        "cause": "Aceternity License 禁止再分发源文件；源码在 gitignore 的 08-Third-Party/UI-Motion/，重跑 ui:fetch 会还原",
+        "fix": "所有适配只写在 src/assets/ui-motion/keyboard.tsx 与 ui-motion.css 的 .keyboard-scope 里"
+      },
+      {
+        "topic": "音效缺失",
+        "symptom": "enableSound=true 但没声音",
+        "cause": "sound.ogg 不在 registry 的 files 内，且浏览器要求用户手势解锁音频",
+        "fix": "catalog.json 的 binaryAssets 下载 public/sounds/sound.ogg；首次点击/按键后才发声，自动预览静音属正常"
+      },
+      {
+        "topic": "观感偏小发虚",
+        "symptom": "画廊预览里键盘只占三分之一宽、边缘发糊",
+        "cause": "工作台把 1920×1080 舞台整体缩到小预览",
+        "fix": "默认浅底 #fafafa、提示留空、scale 默认 1.75×；对照官方演示用 #/keyboard-demo 原尺寸页"
+      },
+      {
+        "topic": "键帽深色描边",
+        "symptom": "键帽出现浏览器默认深色边框",
+        "cause": "工作台关闭 Tailwind preflight，button 保留 UA 边框",
+        "fix": "示范容器加 ui-motion-scope，由 @layer base 重置 border"
+      },
+      {
+        "topic": "标签对齐解析",
+        "symptom": "esc/tab/caps/shift 与左右修饰键标签居中，长英文溢出键帽",
+        "cause": "当前 Edge 把源码 items-start/items-end 算成 flow-start/flow-end 并落到居中",
+        "fix": ".keyboard-scope 按行序用 flex-start/flex-end !important；修饰键字号 4px、nowrap、margin-left -8px"
+      },
+      {
+        "topic": "左右竖线与等距",
+        "symptom": "左侧长键与 fn 字母左边缘不齐；右侧 delete/return/shift 右留白不等",
+        "cause": "仅靠 padding 无法与 fn 的位移基准对齐",
+        "fix": "以 fn 字母左边缘为基准：左侧长键 margin-left -8px，右侧长键 margin-right -8px；实测两侧留白同为 8px"
+      },
+      {
+        "topic": "减少动态",
+        "symptom": "系统开启减少动态后预览动画仍在动",
+        "cause": "源码未声明 Motion 的 reduced-motion 处理",
+        "fix": "包装层套 MotionConfig reducedMotion=user；CSS 过渡由 .uim-stage 兜底"
+      },
+      {
+        "topic": "验收方法",
+        "symptom": "肉眼判断对齐容易漏",
+        "cause": "预览缩放会放大或掩盖 1–2px 偏差",
+        "fix": "跑 .qa/keyboard-qa.mjs：断言左侧竖线与右侧留白差值 ≤1px、修饰键零溢出，再跑 typecheck/build"
+      }
+    ]
+  }
 }

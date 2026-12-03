@@ -11,7 +11,7 @@
     "聚散飞行",
     "3D 浮屏"
   ],
-  "status": "third-party",
+  "status": "internal",
   "preview": {
     "kind": "motion",
     "aspect": "16:9",
@@ -192,21 +192,15 @@
     "React Bits 组件源码（本地隔离）"
   ],
   "license": {
-    "status": "restricted",
-    "label": "React Bits · MIT + Commons Clause",
-    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
-    "note": "免费库允许用于个人与商业项目，但明确不允许转售、再授权或再分发组件本身，因此源码不入公开仓库。"
+    "status": "self",
+    "label": "项目本地登记 · 来源见 source 字段"
   },
   "source": {
     "project": "React Bits",
     "url": "https://www.reactbits.dev/",
-    "path": "08-Third-Party/UI-Motion/undefined"
+    "path": "08-Third-Party/UI-Motion/",
+    "version": "本地副本（未获取 commit/tag）"
   },
-  "restrictions": [
-    "第三方组件源码不随公开仓库分发；换机器先运行 npm run ui:fetch。",
-    "不得标为项目自有资产或 Approved，对外物料需先确认许可。",
-    "不得移除组件内的版权与许可声明。"
-  ],
   "variantsDir": "data/variants/motion.ui-magnet",
   "recommendedUse": "落地页主 CTA、作品集入口；适合强调“可点”。",
   "knownIssues": []

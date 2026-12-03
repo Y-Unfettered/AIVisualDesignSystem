@@ -4,15 +4,27 @@
   "type": "component",
   "group": "对话与消息",
   "description": "苹果工作台风格的 AI 对话组件：输入框聚焦、逐字打字、点击发送、思考占位、逐字回复与自动滚动，全部由参数驱动，时间线可暂停与重播。",
-  "tags": ["AI 对话", "对话框", "打字机", "消息气泡", "组件样例"],
+  "tags": [
+    "AI 对话",
+    "对话框",
+    "打字机",
+    "消息气泡",
+    "组件样例"
+  ],
   "status": "internal",
-  "preview": { "kind": "component", "aspect": "9:13" },
+  "preview": {
+    "kind": "component",
+    "aspect": "9:13"
+  },
   "implementation": {
     "kind": "react",
     "path": "07-Demos/asset-workbench/src/assets/ai-chat-dialog/AiChatDialog.tsx",
     "entry": "AiChatDialog"
   },
-  "documentation": { "path": "07-Demos/asset-workbench/README.md", "title": "工作台与组件说明" },
+  "documentation": {
+    "path": "07-Demos/asset-workbench/README.md",
+    "title": "工作台与组件说明"
+  },
   "parameters": {
     "version": "0.1.0",
     "params": [
@@ -212,8 +224,14 @@
         "group": "样式",
         "editable": true,
         "options": [
-          { "label": "浅色", "value": "light" },
-          { "label": "深色", "value": "dark" }
+          {
+            "label": "浅色",
+            "value": "light"
+          },
+          {
+            "label": "深色",
+            "value": "dark"
+          }
         ],
         "description": "窗口底色与文字配色的明暗主题。"
       },
@@ -265,8 +283,14 @@
         "group": "样式",
         "editable": true,
         "options": [
-          { "label": "柔和", "value": "soft" },
-          { "label": "无", "value": "none" }
+          {
+            "label": "柔和",
+            "value": "soft"
+          },
+          {
+            "label": "无",
+            "value": "none"
+          }
         ],
         "description": "窗口外投影强度；投影用中性灰，不跟随强调色。"
       },
@@ -426,9 +450,18 @@
         "group": "行为",
         "editable": true,
         "options": [
-          { "label": "上浮淡入", "value": "fade-up" },
-          { "label": "左侧滑入", "value": "slide-left" },
-          { "label": "无动画", "value": "none" }
+          {
+            "label": "上浮淡入",
+            "value": "fade-up"
+          },
+          {
+            "label": "左侧滑入",
+            "value": "slide-left"
+          },
+          {
+            "label": "无动画",
+            "value": "none"
+          }
         ],
         "description": "新消息进入时的位移方向。"
       },
@@ -458,9 +491,18 @@
         "group": "无障碍",
         "editable": true,
         "options": [
-          { "label": "跟随系统", "value": "auto" },
-          { "label": "强制减少", "value": "on" },
-          { "label": "不减少", "value": "off" }
+          {
+            "label": "跟随系统",
+            "value": "auto"
+          },
+          {
+            "label": "强制减少",
+            "value": "on"
+          },
+          {
+            "label": "不减少",
+            "value": "off"
+          }
         ],
         "description": "跟随系统 prefers-reduced-motion；减少时直接呈现完成态并显示提示。"
       },
@@ -485,30 +527,91 @@
     ]
   },
   "states": [
-    { "key": "idle", "label": "初始", "description": "欢迎区与空输入框" },
-    { "key": "focus", "label": "聚焦", "description": "输入框获得焦点，出现光标" },
-    { "key": "typing", "label": "输入中", "description": "提示词逐字进入输入框" },
-    { "key": "thinking", "label": "思考中", "description": "用户气泡已落位，AI 思考占位" },
-    { "key": "reply", "label": "回复中", "description": "AI 回复逐字出现" },
-    { "key": "done", "label": "完成", "description": "回复完成并停留" }
+    {
+      "key": "idle",
+      "label": "初始",
+      "description": "欢迎区与空输入框"
+    },
+    {
+      "key": "focus",
+      "label": "聚焦",
+      "description": "输入框获得焦点，出现光标"
+    },
+    {
+      "key": "typing",
+      "label": "输入中",
+      "description": "提示词逐字进入输入框"
+    },
+    {
+      "key": "thinking",
+      "label": "思考中",
+      "description": "用户气泡已落位，AI 思考占位"
+    },
+    {
+      "key": "reply",
+      "label": "回复中",
+      "description": "AI 回复逐字出现"
+    },
+    {
+      "key": "done",
+      "label": "完成",
+      "description": "回复完成并停留"
+    }
   ],
   "timeline": {
     "kind": "state-machine",
     "description": "七步：进入 → 聚焦 → 打字 → 发送 → 思考 → 回复 → 停留；每一步的时间点与时长都由参数推导。",
     "steps": [
-      { "key": "enter", "label": "进入画布", "description": "对话框出现并稳定" },
-      { "key": "focus", "label": "聚焦输入框", "description": "光标出现，等待输入" },
-      { "key": "typing", "label": "逐字打字", "description": "按打字速度输入提示词" },
-      { "key": "send", "label": "点击发送", "description": "提示词进入用户气泡，输入框清空" },
-      { "key": "thinking", "label": "AI 思考", "description": "思考占位出现并持续" },
-      { "key": "reply", "label": "AI 回复", "description": "回复按配置速度逐字出现" },
-      { "key": "hold", "label": "完成后停留", "description": "停在完成状态" }
+      {
+        "key": "enter",
+        "label": "进入画布",
+        "description": "对话框出现并稳定"
+      },
+      {
+        "key": "focus",
+        "label": "聚焦输入框",
+        "description": "光标出现，等待输入"
+      },
+      {
+        "key": "typing",
+        "label": "逐字打字",
+        "description": "按打字速度输入提示词"
+      },
+      {
+        "key": "send",
+        "label": "点击发送",
+        "description": "提示词进入用户气泡，输入框清空"
+      },
+      {
+        "key": "thinking",
+        "label": "AI 思考",
+        "description": "思考占位出现并持续"
+      },
+      {
+        "key": "reply",
+        "label": "AI 回复",
+        "description": "回复按配置速度逐字出现"
+      },
+      {
+        "key": "hold",
+        "label": "完成后停留",
+        "description": "停在完成状态"
+      }
     ]
   },
-  "dependencies": ["react", "无第三方运行时依赖"],
-  "license": { "status": "self", "label": "项目自有组件", "note": "基于 07-Demos/ai-chat-dialog 的交互原型参数化重写。" },
-  "source": { "project": "AIVisualDesignSystem", "path": "07-Demos/asset-workbench/src/assets/ai-chat-dialog/" },
-  "restrictions": ["自有资产，仍需按项目视觉 QA 清单验收后再标记 Approved。"],
+  "dependencies": [
+    "react",
+    "无第三方运行时依赖"
+  ],
+  "license": {
+    "status": "self",
+    "label": "项目本地登记 · 来源见 source 字段"
+  },
+  "source": {
+    "project": "AIVisualDesignSystem",
+    "path": "07-Demos/asset-workbench/src/assets/ai-chat-dialog/",
+    "version": "本地副本（未获取 commit/tag）"
+  },
   "variantsDir": "data/variants/component.ai-chat-dialog",
   "knownIssues": []
 }
