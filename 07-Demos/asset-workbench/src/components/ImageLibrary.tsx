@@ -21,6 +21,8 @@ function safeFolderCategory(name: string) {
 export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }: Props) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
+  // 缩略图与源文件是正式素材的副本，默认不混在正式素材里
+  const [hideDerived, setHideDerived] = useState(true);
   const [missing, setMissing] = useState<Set<string>>(new Set());
   const [scanOpen, setScanOpen] = useState(false);
   const [candidates, setCandidates] = useState<ScanCandidate[]>([]);
@@ -68,12 +70,34 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
     return Array.from(set);
   }, [entries]);
 
-  const filtered = entries.filter((entry) => {
-    if (category !== "all" && (entry.category || entry.group) !== category) return false;
-    if (!query.trim()) return true;
-    const haystack = `${entry.name} ${entry.description} ${(entry.tags || []).join(" ")} ${entry.relPath || ""}`.toLowerCase();
-    return haystack.includes(query.trim().toLowerCase());
-  });
+  const CATEGORY_ORDER = ["参考图", "背景", "人物", "道具", "UI 元素", "版式", "生成素材", "试单", "缩略图", "源文件"];
+
+  const filtered = entries
+    .filter((entry) => {
+      if (hideDerived && entry.derived) return false;
+      if (category !== "all" && (entry.category || entry.group) !== category) return false;
+      if (!query.trim()) return true;
+      const visual = entry.visual;
+      const haystack = [
+        entry.name,
+        entry.description,
+        (entry.tags || []).join(" "),
+        (visual?.keywords || []).join(" "),
+        visual?.usage || "",
+        visual?.textInImage || "",
+        entry.relPath || "",
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(query.trim().toLowerCase());
+    })
+    .sort((a, b) => {
+      const ai = CATEGORY_ORDER.indexOf(a.category || "");
+      const bi = CATEGORY_ORDER.indexOf(b.category || "");
+      const rank = (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+      if (rank !== 0) return rank;
+      return String(a.name).localeCompare(String(b.name), "zh");
+    });
 
   const existingIds = useMemo(() => new Set(entries.map((entry) => entry.id)), [entries]);
   const existingPaths = useMemo(() => new Map(entries.map((entry) => [entry.relPath, entry])), [entries]);
@@ -321,10 +345,12 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
           <span className="aw-eyebrow">素材库 · 本地文件索引</span>
           <h1>个人与生成素材</h1>
           <p className="aw-muted">
-            {entries.length} 个素材 · 图片以相对路径引用，二进制保存在 <code>08-Assets/personal/</code>
+            显示 {filtered.length} / 共 {entries.length} 个素材 · 图片以相对路径引用，二进制保存在 <code>08-Assets/personal/</code>
             {storageMode !== "file" ? " · 当前为浏览器存储，目录扫描需 npm run dev" : ""}
           </p>
-          <p className="aw-hint">登记后，在卡片右下角点「编辑元数据」可改名称、标签、来源与状态；草稿改为项目自有或已验收后即转正。</p>
+          <p className="aw-hint">
+            每张图都带一句画面说明与关键词（见 <code>docs/素材库清单.md</code>），AI 直接读文字就能认图。缩略图与源文件默认折叠。
+          </p>
         </div>
         <div className="aw-library-actions">
           <button type="button" className="aw-btn aw-btn-ghost" onClick={openScan}>
@@ -358,6 +384,14 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
               {item}
             </button>
           ))}
+          <button
+            type="button"
+            className={`aw-filter-chip${hideDerived ? " is-active" : ""}`}
+            onClick={() => setHideDerived((value) => !value)}
+            title="缩略图与源文件是正式素材的副本，默认折叠"
+          >
+            {hideDerived ? "只看正式素材" : "含缩略图/源文件"}
+          </button>
         </div>
       </div>
 
@@ -399,6 +433,7 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
                     <h3>{entry.name}</h3>
                     <span className="aw-type">{entry.category || "未分类"}</span>
                   </div>
+                  {entry.description ? <p className="aw-media-desc">{entry.description}</p> : null}
                   <p className="aw-media-tech">{technicalSummary(entry)}</p>
                   <p className="aw-media-path">{entry.relPath}</p>
                   <div className="aw-card-tags">
@@ -412,6 +447,8 @@ export function ImageLibrary({ entries, storageMode, onEntriesChange, onToast }:
                     <span className={`aw-chip aw-chip-status is-${entry.status}`}>
                       {STATUS_LABEL[entry.status] || entry.status}
                     </span>
+                    {entry.derived ? <span className="aw-chip aw-chip-warn">{entry.derived.kind === "thumb" ? "缩略图" : "源文件"}</span> : null}
+                    {entry.visual?.textInImage ? <span className="aw-chip">含文字</span> : null}
                     {entry.source?.version ? <span className="aw-media-path">{entry.source.version}</span> : null}
                     <div className="aw-card-actions">
                       <button type="button" className="aw-btn aw-btn-ghost" onClick={() => openEdit(entry)}>

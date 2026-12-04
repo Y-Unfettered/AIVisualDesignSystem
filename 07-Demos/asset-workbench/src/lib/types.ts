@@ -137,6 +137,17 @@ export interface AssetManifest {
   usage?: string;
   notes?: string;
   missing?: boolean;
+  /** 画面标注：AI 读这段文字就能知道图里是什么，不必再看图 */
+  visual?: {
+    summary: string;
+    keywords: string[];
+    usage?: string;
+    textInImage?: string;
+    by?: string;
+    updatedAt?: string;
+  };
+  /** 缩略图 / 源文件等衍生条目，正式使用时应取对应正式素材 */
+  derived?: { kind: "thumb" | "raw" };
 }
 
 export interface Variant {

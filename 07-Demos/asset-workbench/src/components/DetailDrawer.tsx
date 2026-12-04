@@ -155,13 +155,35 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
         </div>
 
         <div className="aw-drawer-body">
-          <section>
-            <h3>用途与边界</h3>
-            <p>{asset.description}</p>
-            {(asset as AssetManifest & { recommendedUse?: string }).recommendedUse ? (
-              <p className="aw-muted">{(asset as AssetManifest & { recommendedUse?: string }).recommendedUse}</p>
-            ) : null}
-          </section>
+          {asset.visual ? (
+            <section>
+              <h3>画面说明</h3>
+              <p>{asset.visual.summary}</p>
+              <dl className="aw-kv">
+                <dt>关键词</dt>
+                <dd>{asset.visual.keywords?.length ? asset.visual.keywords.join("、") : "—"}</dd>
+                <dt>适合用途</dt>
+                <dd>{asset.visual.usage || "—"}</dd>
+                <dt>图上文字</dt>
+                <dd>{asset.visual.textInImage || "无"}</dd>
+                <dt>标注方式</dt>
+                <dd className="aw-muted">
+                  {asset.visual.by === "ai-vision" ? "AI 看图标注" : asset.visual.by || "人工"} · {asset.visual.updatedAt || "未记"}
+                </dd>
+              </dl>
+              <p className="aw-hint">这段文字写进索引，AI 读清单就能理解这张图，不必再调识图工具。</p>
+            </section>
+          ) : null}
+
+          {asset.description && asset.description !== asset.visual?.summary ? (
+            <section>
+              <h3>用途与边界</h3>
+              <p>{asset.description}</p>
+              {(asset as AssetManifest & { recommendedUse?: string }).recommendedUse ? (
+                <p className="aw-muted">{(asset as AssetManifest & { recommendedUse?: string }).recommendedUse}</p>
+              ) : null}
+            </section>
+          ) : null}
 
           <section>
             <h3>状态与标识</h3>

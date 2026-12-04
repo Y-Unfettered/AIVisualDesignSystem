@@ -1739,7 +1739,9 @@ html.aw-gallery-open .aw-toast {
 .aw-media-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* 立绘多为竖图，用 contain 保证整张可见，不再截掉头或脚 */
+  object-fit: contain;
+  background: #fff;
 }
 
 .aw-media-card.is-missing .aw-media-thumb {
@@ -1759,6 +1761,22 @@ html.aw-gallery-open .aw-toast {
   color: #4d5058;
 }
 
+/* 画面说明：两行截断，避免长句把卡片撑高 */
+.aw-media-desc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #3f444c;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.aw-media-desc:hover {
+  -webkit-line-clamp: 6;
+}
+
 .aw-media-path {
   margin: 0;
   font-size: 10px;
@@ -1770,15 +1788,15 @@ html.aw-gallery-open .aw-toast {
 
 .aw-media-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   margin-top: 4px;
 }
 
 .aw-media-foot .aw-card-actions {
   padding: 0;
-  margin: 0;
+  margin: 0 0 0 auto;
 }
 
 .aw-scan-list {

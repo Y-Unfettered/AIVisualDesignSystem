@@ -1,17 +1,22 @@
 {
   "schemaVersion": "0.1.0",
-  "updatedAt": "2026-12-02T12:13:48.531Z",
+  "updatedAt": "2026-12-04T12:20:30.558Z",
   "entries": [
     {
       "id": "image.bg-02-1dir85",
-      "name": "QA 蓝色封面",
+      "name": "试单 · 老板办公室（书架奖杯版）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "验收用纯色封面图",
+      "group": "试单",
+      "category": "试单",
+      "description": "1672×941 早期试单背景，老板办公室：背后书架摆满奖杯奖状、暖色台灯、深色皮椅与办公桌，窗外城市夜景，虚化程度比新版轻。",
       "tags": [
         "测试",
-        "封面"
+        "封面",
+        "背景",
+        "老板办公室",
+        "奖杯书架",
+        "夜景",
+        "试单"
       ],
       "status": "draft",
       "preview": {
@@ -42,17 +47,35 @@
       "source": {
         "path": "素材库/_试单_太极/BG_02.png",
         "project": "素材库/_试单_太极/BG_02.png"
+      },
+      "visual": {
+        "summary": "1672×941 早期试单背景，老板办公室：背后书架摆满奖杯奖状、暖色台灯、深色皮椅与办公桌，窗外城市夜景，虚化程度比新版轻。",
+        "keywords": [
+          "背景",
+          "老板办公室",
+          "奖杯书架",
+          "夜景",
+          "试单"
+        ],
+        "usage": "需要“荣誉满墙”氛围的老板镜头底图",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
       }
     },
     {
       "id": "image.pr-01-vsnl83",
-      "name": "PR_01",
+      "name": "试单 · 手机（竖放）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "试单",
+      "category": "试单",
+      "description": "1672×940 早期试单道具，3D 渲染黑色手机、屏幕纯白，接近竖直摆放，白色底。",
       "tags": [
-        "素材库"
+        "道具",
+        "手机",
+        "竖放",
+        "3D",
+        "试单"
       ],
       "status": "draft",
       "preview": {
@@ -83,17 +106,35 @@
       "source": {
         "path": "素材库/_试单_太极/PR_01.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1672×940 早期试单道具，3D 渲染黑色手机、屏幕纯白，接近竖直摆放，白色底。",
+        "keywords": [
+          "道具",
+          "手机",
+          "竖放",
+          "3D",
+          "试单"
+        ],
+        "usage": "竖构图里做手机特写",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.pr-15-v9esgg",
-      "name": "PR_15",
+      "name": "试单 · 皮质文件夹（直立）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "试单",
+      "category": "试单",
+      "description": "1672×941 早期试单道具，棕色皮质文件夹直立微开、露出白纸，白色底，尺寸比新版更大。",
       "tags": [
-        "素材库"
+        "道具",
+        "文件夹",
+        "棕色",
+        "直立",
+        "试单"
       ],
       "status": "draft",
       "preview": {
@@ -124,17 +165,35 @@
       "source": {
         "path": "素材库/_试单_太极/PR_15.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1672×941 早期试单道具，棕色皮质文件夹直立微开、露出白纸，白色底，尺寸比新版更大。",
+        "keywords": [
+          "道具",
+          "文件夹",
+          "棕色",
+          "直立",
+          "试单"
+        ],
+        "usage": "资料归档类画面，近景可用",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.p-main-04-jrjqu",
-      "name": "P_MAIN_04",
+      "name": "试单 · 主角抱头崩溃（居中）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "试单",
+      "category": "试单",
+      "description": "1672×941 早期试单人物，主角双手抱头张嘴大喊、身体后仰，人物居中且更大，白色底。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "崩溃",
+        "居中",
+        "试单"
       ],
       "status": "draft",
       "preview": {
@@ -165,17 +224,36 @@
       "source": {
         "path": "素材库/_试单_太极/P_MAIN_04.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1672×941 早期试单人物，主角双手抱头张嘴大喊、身体后仰，人物居中且更大，白色底。",
+        "keywords": [
+          "人物",
+          "主角",
+          "崩溃",
+          "居中",
+          "试单"
+        ],
+        "usage": "需要人物占画面主体的情绪特写",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.p-main-12-3tijd",
-      "name": "P_MAIN_12",
+      "name": "试单 · 主角抱臂冷笑（居中）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "试单",
+      "category": "试单",
+      "description": "1672×941 早期试单人物，主角双手抱臂站立、微微仰头冷笑，人物居中、白色底。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "抱臂",
+        "冷笑",
+        "居中",
+        "试单"
       ],
       "status": "draft",
       "preview": {
@@ -206,17 +284,37 @@
       "source": {
         "path": "素材库/_试单_太极/P_MAIN_12.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1672×941 早期试单人物，主角双手抱臂站立、微微仰头冷笑，人物居中、白色底。",
+        "keywords": [
+          "人物",
+          "主角",
+          "抱臂",
+          "冷笑",
+          "居中",
+          "试单"
+        ],
+        "usage": "居中构图的单人镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.p-main-13-39py0",
-      "name": "P_MAIN_13",
+      "name": "试单 · 主角捧手机微笑（居中）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "试单",
+      "category": "试单",
+      "description": "1672×941 早期试单人物，主角双手捧手机低头微笑，人物居中、白色底。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "手机",
+        "微笑",
+        "居中",
+        "试单"
       ],
       "status": "draft",
       "preview": {
@@ -247,17 +345,32 @@
       "source": {
         "path": "素材库/_试单_太极/P_MAIN_13.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1672×941 早期试单人物，主角双手捧手机低头微笑，人物居中、白色底。",
+        "keywords": [
+          "人物",
+          "主角",
+          "手机",
+          "微笑",
+          "居中",
+          "试单"
+        ],
+        "usage": "居中构图的单人镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.bg-01-tanv82",
-      "name": "BG_01",
+      "name": "缩略图 · BG_01",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -288,17 +401,20 @@
       "source": {
         "path": "素材库/_缩略图/BG_01.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.bg-02-ta42mp",
-      "name": "BG_02",
+      "name": "缩略图 · BG_02",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -329,17 +445,20 @@
       "source": {
         "path": "素材库/_缩略图/BG_02.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.bg-03-t9ka1c",
-      "name": "BG_03",
+      "name": "缩略图 · BG_03",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -370,17 +489,20 @@
       "source": {
         "path": "素材库/_缩略图/BG_03.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.bg-04-t90hfz",
-      "name": "BG_04",
+      "name": "缩略图 · BG_04",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -411,17 +533,20 @@
       "source": {
         "path": "素材库/_缩略图/BG_04.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.bg-05-t8goum",
-      "name": "BG_05",
+      "name": "缩略图 · BG_05",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -452,17 +577,20 @@
       "source": {
         "path": "素材库/_缩略图/BG_05.jpg",
         "project": "素材库/_缩略图/BG_05.jpg"
+      },
+      "derived": {
+        "kind": "thumb"
       }
     },
     {
       "id": "image.bg-06-t7ww99",
-      "name": "BG_06",
+      "name": "缩略图 · BG_06",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -493,17 +621,20 @@
       "source": {
         "path": "素材库/_缩略图/BG_06.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.bg-07-t7d3nw",
-      "name": "BG_07",
+      "name": "缩略图 · BG_07",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -534,17 +665,20 @@
       "source": {
         "path": "素材库/_缩略图/BG_07.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.lay-01-vs3f1t",
-      "name": "LAY_01",
+      "name": "缩略图 · LAY_01",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -575,17 +709,20 @@
       "source": {
         "path": "素材库/_缩略图/LAY_01.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.lay-02-vrjmgg",
-      "name": "LAY_02",
+      "name": "缩略图 · LAY_02",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -616,17 +753,20 @@
       "source": {
         "path": "素材库/_缩略图/LAY_02.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.lay-03-vqztv3",
-      "name": "LAY_03",
+      "name": "缩略图 · LAY_03",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -657,17 +797,20 @@
       "source": {
         "path": "素材库/_缩略图/LAY_03.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.lay-04-vqg19q",
-      "name": "LAY_04",
+      "name": "缩略图 · LAY_04",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -698,17 +841,20 @@
       "source": {
         "path": "素材库/_缩略图/LAY_04.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.lay-05-vpw8od",
-      "name": "LAY_05",
+      "name": "缩略图 · LAY_05",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -739,17 +885,20 @@
       "source": {
         "path": "素材库/_缩略图/LAY_05.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.lay-06-vpcg30",
-      "name": "LAY_06",
+      "name": "缩略图 · LAY_06",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -780,17 +929,20 @@
       "source": {
         "path": "素材库/_缩略图/LAY_06.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-01-bbv5ch",
-      "name": "PR_01",
+      "name": "缩略图 · PR_01",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -821,17 +973,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_01.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-02-bcexxu",
-      "name": "PR_02",
+      "name": "缩略图 · PR_02",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -862,17 +1017,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_02.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-03-bcyqj7",
-      "name": "PR_03",
+      "name": "缩略图 · PR_03",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -903,17 +1061,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_03.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-04-bdij4k",
-      "name": "PR_04",
+      "name": "缩略图 · PR_04",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -944,17 +1105,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_04.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-05-be2bpx",
-      "name": "PR_05",
+      "name": "缩略图 · PR_05",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -985,17 +1149,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_05.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-06-bem4ba",
-      "name": "PR_06",
+      "name": "缩略图 · PR_06",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1026,17 +1193,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_06.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-07-bf5wwn",
-      "name": "PR_07",
+      "name": "缩略图 · PR_07",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1067,17 +1237,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_07.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-08-bfppi0",
-      "name": "PR_08",
+      "name": "缩略图 · PR_08",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1108,17 +1281,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_08.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-09-bg9i3d",
-      "name": "PR_09",
+      "name": "缩略图 · PR_09",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1149,17 +1325,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_09.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-10-bscz5b",
-      "name": "PR_10",
+      "name": "缩略图 · PR_10",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1190,17 +1369,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_10.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-11-bswrqo",
-      "name": "PR_11",
+      "name": "缩略图 · PR_11",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1231,17 +1413,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_11.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-12-btgkc1",
-      "name": "PR_12",
+      "name": "缩略图 · PR_12",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1272,17 +1457,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_12.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-13-bu0cxe",
-      "name": "PR_13",
+      "name": "缩略图 · PR_13",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1313,17 +1501,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_13.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-14-buk5ir",
-      "name": "PR_14",
+      "name": "缩略图 · PR_14",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1354,17 +1545,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_14.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.pr-15-bv3y44",
-      "name": "PR_15",
+      "name": "缩略图 · PR_15",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1395,17 +1589,20 @@
       "source": {
         "path": "素材库/_缩略图/PR_15.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-boss-01-fccrc9",
-      "name": "P_BOSS_01",
+      "name": "缩略图 · P_BOSS_01",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1436,17 +1633,20 @@
       "source": {
         "path": "素材库/_缩略图/P_BOSS_01.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-boss-02-fbsyqw",
-      "name": "P_BOSS_02",
+      "name": "缩略图 · P_BOSS_02",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1477,17 +1677,20 @@
       "source": {
         "path": "素材库/_缩略图/P_BOSS_02.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-boss-03-fb965j",
-      "name": "P_BOSS_03",
+      "name": "缩略图 · P_BOSS_03",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1518,17 +1721,20 @@
       "source": {
         "path": "素材库/_缩略图/P_BOSS_03.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-boss-04-fapdk6",
-      "name": "P_BOSS_04",
+      "name": "缩略图 · P_BOSS_04",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1559,17 +1765,20 @@
       "source": {
         "path": "素材库/_缩略图/P_BOSS_04.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-boss-05-fa5kyt",
-      "name": "P_BOSS_05",
+      "name": "缩略图 · P_BOSS_05",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1600,17 +1809,20 @@
       "source": {
         "path": "素材库/_缩略图/P_BOSS_05.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-boss-06-f9lsdg",
-      "name": "P_BOSS_06",
+      "name": "缩略图 · P_BOSS_06",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1641,17 +1853,20 @@
       "source": {
         "path": "素材库/_缩略图/P_BOSS_06.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-boss-07-f91zs3",
-      "name": "P_BOSS_07",
+      "name": "缩略图 · P_BOSS_07",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1682,17 +1897,20 @@
       "source": {
         "path": "素材库/_缩略图/P_BOSS_07.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-01-4esaz",
-      "name": "P_MAIN_01",
+      "name": "缩略图 · P_MAIN_01",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1723,17 +1941,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_01.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-02-4ykwc",
-      "name": "P_MAIN_02",
+      "name": "缩略图 · P_MAIN_02",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1764,17 +1985,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_02.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-03-5idhp",
-      "name": "P_MAIN_03",
+      "name": "缩略图 · P_MAIN_03",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1805,17 +2029,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_03.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-04-62632",
-      "name": "P_MAIN_04",
+      "name": "缩略图 · P_MAIN_04",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1846,17 +2073,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_04.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-05-6lyof",
-      "name": "P_MAIN_05",
+      "name": "缩略图 · P_MAIN_05",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1887,17 +2117,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_05.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-06-75r9s",
-      "name": "P_MAIN_06",
+      "name": "缩略图 · P_MAIN_06",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1928,17 +2161,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_06.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-07-7pjv5",
-      "name": "P_MAIN_07",
+      "name": "缩略图 · P_MAIN_07",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -1969,17 +2205,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_07.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-08-89cgi",
-      "name": "P_MAIN_08",
+      "name": "缩略图 · P_MAIN_08",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2010,17 +2249,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_08.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-09-8t51v",
-      "name": "P_MAIN_09",
+      "name": "缩略图 · P_MAIN_09",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2051,17 +2293,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_09.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-10-kwm3t",
-      "name": "P_MAIN_10",
+      "name": "缩略图 · P_MAIN_10",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2092,17 +2337,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_10.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-11-lgep6",
-      "name": "P_MAIN_11",
+      "name": "缩略图 · P_MAIN_11",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2133,17 +2381,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_11.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-12-m07aj",
-      "name": "P_MAIN_12",
+      "name": "缩略图 · P_MAIN_12",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2174,17 +2425,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_12.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.p-main-13-mjzvw",
-      "name": "P_MAIN_13",
+      "name": "缩略图 · P_MAIN_13",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2215,17 +2469,20 @@
       "source": {
         "path": "素材库/_缩略图/P_MAIN_13.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-01-snd3pb",
-      "name": "UI_01",
+      "name": "缩略图 · UI_01",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2256,17 +2513,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_01.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-02-snwwao",
-      "name": "UI_02",
+      "name": "缩略图 · UI_02",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2297,17 +2557,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_02.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-03-sogow1",
-      "name": "UI_03",
+      "name": "缩略图 · UI_03",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2338,17 +2601,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_03.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-04-sp0hhe",
-      "name": "UI_04",
+      "name": "缩略图 · UI_04",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2379,17 +2645,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_04.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-05-spka2r",
-      "name": "UI_05",
+      "name": "缩略图 · UI_05",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2420,17 +2689,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_05.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-06-sq42o4",
-      "name": "UI_06",
+      "name": "缩略图 · UI_06",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2461,17 +2733,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_06.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-07-sqnv9h",
-      "name": "UI_07",
+      "name": "缩略图 · UI_07",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2502,17 +2777,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_07.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-08-sr7nuu",
-      "name": "UI_08",
+      "name": "缩略图 · UI_08",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2543,17 +2821,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_08.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-09-srrgg7",
-      "name": "UI_09",
+      "name": "缩略图 · UI_09",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2584,17 +2865,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_09.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-10-t3uxi5",
-      "name": "UI_10",
+      "name": "缩略图 · UI_10",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2625,17 +2909,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_10.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-11-t4eq3i",
-      "name": "UI_11",
+      "name": "缩略图 · UI_11",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2666,17 +2953,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_11.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-12-t4yiov",
-      "name": "UI_12",
+      "name": "缩略图 · UI_12",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2707,17 +2997,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_12.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-13-t5iba8",
-      "name": "UI_13",
+      "name": "缩略图 · UI_13",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2748,17 +3041,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_13.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-14-t623vl",
-      "name": "UI_14",
+      "name": "缩略图 · UI_14",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2789,17 +3085,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_14.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.ui-15-t6lwgy",
-      "name": "UI_15",
+      "name": "缩略图 · UI_15",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "缩略图",
+      "description": "正式素材的列表用缩略图，内容与同名正式文件一致；不要当独立素材用。",
       "tags": [
-        "素材库"
+        "缩略图"
       ],
       "status": "draft",
       "preview": {
@@ -2830,17 +3129,20 @@
       "source": {
         "path": "素材库/_缩略图/UI_15.jpg"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "thumb"
+      }
     },
     {
       "id": "image.bg-01-ucw8mc",
-      "name": "BG_01",
+      "name": "源文件 · BG_01",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -2871,17 +3173,20 @@
       "source": {
         "path": "素材库/_源/BG_01.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.bg-02-udg17p",
-      "name": "BG_02",
+      "name": "源文件 · BG_02",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -2912,17 +3217,20 @@
       "source": {
         "path": "素材库/_源/BG_02.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.bg-03-udztt2",
-      "name": "BG_03",
+      "name": "源文件 · BG_03",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -2953,17 +3261,20 @@
       "source": {
         "path": "素材库/_源/BG_03.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.bg-04-uejmef",
-      "name": "BG_04",
+      "name": "源文件 · BG_04",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -2994,17 +3305,20 @@
       "source": {
         "path": "素材库/_源/BG_04.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.bg-05-uf3ezs",
-      "name": "BG_05",
+      "name": "源文件 · BG_05",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3035,17 +3349,20 @@
       "source": {
         "path": "素材库/_源/BG_05.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.bg-06-ufn7l5",
-      "name": "BG_06",
+      "name": "源文件 · BG_06",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3076,15 +3393,18 @@
       "source": {
         "path": "素材库/_源/BG_06.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.pr-01-1oss9",
-      "name": "PR_01",
+      "name": "PR_01（副本）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "纯白底 3D 渲染风手机，黑色机身带屏幕刘海、屏幕为纯白空屏，整体向左倾斜摆放。",
       "tags": [
         "素材库"
       ],
@@ -3117,17 +3437,34 @@
       "source": {
         "path": "素材库/_源/PR_01.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "纯白底 3D 渲染风手机，黑色机身带屏幕刘海、屏幕为纯白空屏，整体向左倾斜摆放。",
+        "keywords": [
+          "道具",
+          "手机",
+          "3D",
+          "白底",
+          "空屏"
+        ],
+        "usage": "合成视频里当手机贴片，屏幕上可后期叠内容",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      },
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.pr-02-1506w",
-      "name": "PR_02",
+      "name": "源文件 · PR_02",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3158,17 +3495,20 @@
       "source": {
         "path": "素材库/_源/PR_02.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.pr-03-l7lj",
-      "name": "PR_03",
+      "name": "源文件 · PR_03",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3199,17 +3539,20 @@
       "source": {
         "path": "素材库/_源/PR_03.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.pr-04-1f06",
-      "name": "PR_04",
+      "name": "源文件 · PR_04",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3240,17 +3583,20 @@
       "source": {
         "path": "素材库/_源/PR_04.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.pr-05-idl7",
-      "name": "PR_05",
+      "name": "源文件 · PR_05",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3281,17 +3627,20 @@
       "source": {
         "path": "素材库/_源/PR_05.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.pr-06-1266k",
-      "name": "PR_06",
+      "name": "源文件 · PR_06",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3322,17 +3671,20 @@
       "source": {
         "path": "素材库/_源/PR_06.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.pr-07-1lyrx",
-      "name": "PR_07",
+      "name": "源文件 · PR_07",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3363,17 +3715,20 @@
       "source": {
         "path": "素材库/_源/PR_07.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.pr-08-25rda",
-      "name": "PR_08",
+      "name": "源文件 · PR_08",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3404,15 +3759,18 @@
       "source": {
         "path": "素材库/_源/PR_08.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.pr-15-hjzze",
-      "name": "PR_15",
+      "name": "PR_15（副本）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "1672×941 早期试单道具，棕色皮质文件夹直立微开、露出白纸，白色底，尺寸比新版更大。",
       "tags": [
         "素材库"
       ],
@@ -3445,15 +3803,32 @@
       "source": {
         "path": "素材库/_源/PR_15.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1672×941 早期试单道具，棕色皮质文件夹直立微开、露出白纸，白色底，尺寸比新版更大。",
+        "keywords": [
+          "道具",
+          "文件夹",
+          "棕色",
+          "直立",
+          "试单"
+        ],
+        "usage": "资料归档类画面，近景可用",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      },
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-boss-01-5hpckz",
-      "name": "P_BOSS_01",
+      "name": "P_BOSS_01（副本）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "纯白底彩色漫画风，中年发福男性，黑发偏分、金属细框眼镜，白短袖衬衫束进深灰西裤、黑皮鞋，双手背在身后正面站立，面带微笑。",
       "tags": [
         "素材库"
       ],
@@ -3486,17 +3861,35 @@
       "source": {
         "path": "素材库/_源/P_BOSS_01.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "纯白底彩色漫画风，中年发福男性，黑发偏分、金属细框眼镜，白短袖衬衫束进深灰西裤、黑皮鞋，双手背在身后正面站立，面带微笑。",
+        "keywords": [
+          "人物",
+          "老板",
+          "彩漫",
+          "白底",
+          "全身立绘",
+          "中年男性"
+        ],
+        "usage": "老板角色出场、画饼类剧情、抠图贴背景",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      },
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-boss-02-5h5jzm",
-      "name": "P_BOSS_02",
+      "name": "源文件 · P_BOSS_02",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3527,17 +3920,20 @@
       "source": {
         "path": "素材库/_源/P_BOSS_02.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-boss-03-5glre9",
-      "name": "P_BOSS_03",
+      "name": "源文件 · P_BOSS_03",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3568,17 +3964,20 @@
       "source": {
         "path": "素材库/_源/P_BOSS_03.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-boss-04-5g1ysw",
-      "name": "P_BOSS_04",
+      "name": "源文件 · P_BOSS_04",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3609,17 +4008,20 @@
       "source": {
         "path": "素材库/_源/P_BOSS_04.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-boss-05-5fi67j",
-      "name": "P_BOSS_05",
+      "name": "源文件 · P_BOSS_05",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3650,17 +4052,20 @@
       "source": {
         "path": "素材库/_源/P_BOSS_05.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-boss-06-5eydm6",
-      "name": "P_BOSS_06",
+      "name": "源文件 · P_BOSS_06",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3691,17 +4096,20 @@
       "source": {
         "path": "素材库/_源/P_BOSS_06.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-boss-07-5eel0t",
-      "name": "P_BOSS_07",
+      "name": "源文件 · P_BOSS_07",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3732,15 +4140,18 @@
       "source": {
         "path": "素材库/_源/P_BOSS_07.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-01-9z2729",
-      "name": "P_MAIN_01",
+      "name": "P_MAIN_01（副本）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "纯白底彩色漫画风，一名黑发微卷、戴圆框眼镜的年轻男性，米白短袖T恤、深灰直筒长裤、白球鞋，双手插兜正面站立，神情疲惫。",
       "tags": [
         "素材库"
       ],
@@ -3773,17 +4184,35 @@
       "source": {
         "path": "素材库/_源/P_MAIN_01.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "纯白底彩色漫画风，一名黑发微卷、戴圆框眼镜的年轻男性，米白短袖T恤、深灰直筒长裤、白球鞋，双手插兜正面站立，神情疲惫。",
+        "keywords": [
+          "人物",
+          "主角",
+          "彩漫",
+          "白底",
+          "全身立绘",
+          "打工人"
+        ],
+        "usage": "人物介绍、口播配图、片头站位、抠图贴到背景上",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      },
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-02-9zlznm",
-      "name": "P_MAIN_02",
+      "name": "源文件 · P_MAIN_02",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3814,17 +4243,20 @@
       "source": {
         "path": "素材库/_源/P_MAIN_02.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-03-a05s8z",
-      "name": "P_MAIN_03",
+      "name": "源文件 · P_MAIN_03",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3855,17 +4287,20 @@
       "source": {
         "path": "素材库/_源/P_MAIN_03.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-04-a0pkuc",
-      "name": "P_MAIN_04",
+      "name": "源文件 · P_MAIN_04",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3896,17 +4331,20 @@
       "source": {
         "path": "素材库/_源/P_MAIN_04.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-05-a19dfp",
-      "name": "P_MAIN_05",
+      "name": "源文件 · P_MAIN_05",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3937,17 +4375,20 @@
       "source": {
         "path": "素材库/_源/P_MAIN_05.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-06-a1t612",
-      "name": "P_MAIN_06",
+      "name": "源文件 · P_MAIN_06",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -3978,17 +4419,20 @@
       "source": {
         "path": "素材库/_源/P_MAIN_06.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-07-a2cymf",
-      "name": "P_MAIN_07",
+      "name": "源文件 · P_MAIN_07",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -4019,17 +4463,20 @@
       "source": {
         "path": "素材库/_源/P_MAIN_07.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-08-a2wr7s",
-      "name": "P_MAIN_08",
+      "name": "源文件 · P_MAIN_08",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -4060,17 +4507,20 @@
       "source": {
         "path": "素材库/_源/P_MAIN_08.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-09-a3gjt5",
-      "name": "P_MAIN_09",
+      "name": "源文件 · P_MAIN_09",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -4101,17 +4551,20 @@
       "source": {
         "path": "素材库/_源/P_MAIN_09.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-10-afk0v3",
-      "name": "P_MAIN_10",
+      "name": "源文件 · P_MAIN_10",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -4142,17 +4595,20 @@
       "source": {
         "path": "素材库/_源/P_MAIN_10.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-11-ag3tgg",
-      "name": "P_MAIN_11",
+      "name": "源文件 · P_MAIN_11",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "正式素材的原始输出文件，命名沿用旧短名；正式使用请取「背景 / 人物 / 道具 / UI 元素 / 版式」里的同名文件。",
       "tags": [
-        "素材库"
+        "源文件"
       ],
       "status": "draft",
       "preview": {
@@ -4183,15 +4639,18 @@
       "source": {
         "path": "素材库/_源/P_MAIN_11.png"
       },
-      "notes": ""
+      "notes": "",
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-12-agnm1t",
-      "name": "P_MAIN_12",
+      "name": "P_MAIN_12（副本）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "1672×941 早期试单人物，主角双手抱臂站立、微微仰头冷笑，人物居中、白色底。",
       "tags": [
         "素材库"
       ],
@@ -4224,15 +4683,33 @@
       "source": {
         "path": "素材库/_源/P_MAIN_12.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1672×941 早期试单人物，主角双手抱臂站立、微微仰头冷笑，人物居中、白色底。",
+        "keywords": [
+          "人物",
+          "主角",
+          "抱臂",
+          "冷笑",
+          "居中",
+          "试单"
+        ],
+        "usage": "居中构图的单人镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      },
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.p-main-13-ah7en6",
-      "name": "P_MAIN_13",
+      "name": "P_MAIN_13（副本）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "衍生文件",
+      "category": "源文件",
+      "description": "1672×941 早期试单人物，主角双手捧手机低头微笑，人物居中、白色底。",
       "tags": [
         "素材库"
       ],
@@ -4265,17 +4742,39 @@
       "source": {
         "path": "素材库/_源/P_MAIN_13.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1672×941 早期试单人物，主角双手捧手机低头微笑，人物居中、白色底。",
+        "keywords": [
+          "人物",
+          "主角",
+          "手机",
+          "微笑",
+          "居中",
+          "试单"
+        ],
+        "usage": "居中构图的单人镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      },
+      "derived": {
+        "kind": "raw"
+      }
     },
     {
       "id": "image.50-lay-01-bc6epc",
-      "name": "LAY_01_左人右卡",
+      "name": "版式 · 左人右卡",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "版式",
+      "category": "版式",
+      "description": "1920×1080 成品画面：背景是虚化工位，左侧站主角双手插兜，右侧一张大白卡，卡上有「第一步」胶囊标签和两行文案，底部一条字幕。",
       "tags": [
-        "素材库"
+        "版式",
+        "人物加卡片",
+        "左右布局",
+        "字幕",
+        "成品参考"
       ],
       "status": "draft",
       "preview": {
@@ -4306,17 +4805,35 @@
       "source": {
         "path": "素材库/50_版式/LAY_01_左人右卡.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 成品画面：背景是虚化工位，左侧站主角双手插兜，右侧一张大白卡，卡上有「第一步」胶囊标签和两行文案，底部一条字幕。",
+        "keywords": [
+          "版式",
+          "人物加卡片",
+          "左右布局",
+          "字幕",
+          "成品参考"
+        ],
+        "usage": "讲“一个人能干多少活”这类数字化画饼镜头",
+        "textInImage": "第一步 / 一个员工管 100 个账号 / 一天发 500 条视频 / 基础播放 500 → 25 万/天 / 这段话你听过几遍",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.50-lay-02-pf1ne7",
-      "name": "LAY_02_中大字底图",
+      "name": "版式 · 大字压底图",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "版式",
+      "category": "版式",
+      "description": "1920×1080 成品画面：背景是夜晚老板办公室，左侧压超大字「1800 万」与两行小字，中间一个金色奖杯，右侧老板戴耳机刷手机，底部字幕。",
       "tags": [
-        "素材库"
+        "版式",
+        "大字",
+        "数字强调",
+        "道具居中",
+        "成品参考"
       ],
       "status": "draft",
       "preview": {
@@ -4347,17 +4864,35 @@
       "source": {
         "path": "素材库/50_版式/LAY_02_中大字底图.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 成品画面：背景是夜晚老板办公室，左侧压超大字「1800 万」与两行小字，中间一个金色奖杯，右侧老板戴耳机刷手机，底部字幕。",
+        "keywords": [
+          "版式",
+          "大字",
+          "数字强调",
+          "道具居中",
+          "成品参考"
+        ],
+        "usage": "抛大数据、反讽夸张数字的开场镜头",
+        "textInImage": "1800 万 / 曝光量 / 下来人均一个号 / 何愁业务做不起来",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.50-lay-03-fey12s",
-      "name": "LAY_03_三卡横排",
+      "name": "版式 · 三卡横排数据",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "版式",
+      "category": "版式",
+      "description": "1920×1080 成品画面：背景是虚化会议室，画面中部三张白卡等距横排，每张卡上方一个大数字、下方小字说明，底部字幕。",
       "tags": [
-        "素材库"
+        "版式",
+        "三卡",
+        "数据横排",
+        "字幕",
+        "成品参考"
       ],
       "status": "draft",
       "preview": {
@@ -4388,17 +4923,35 @@
       "source": {
         "path": "素材库/50_版式/LAY_03_三卡横排.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 成品画面：背景是虚化会议室，画面中部三张白卡等距横排，每张卡上方一个大数字、下方小字说明，底部字幕。",
+        "keywords": [
+          "版式",
+          "三卡",
+          "数据横排",
+          "字幕",
+          "成品参考"
+        ],
+        "usage": "三个数字并列论证的镜头",
+        "textInImage": "100 个账号/人 / 500 条/天 / 25万 播放/天 / 三个数据起来，就成了 1800 万",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.50-lay-04-ukm22v",
-      "name": "LAY_04_双人对峙",
+      "name": "版式 · 双人对峙",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "版式",
+      "category": "版式",
+      "description": "1920×1080 成品画面：背景是夜晚老板办公室，左侧主角摊手无语、右侧老板伸手指向主角，两人中间一个白色对话框，底部字幕。",
       "tags": [
-        "素材库"
+        "版式",
+        "双人",
+        "对峙",
+        "对话框",
+        "成品参考"
       ],
       "status": "draft",
       "preview": {
@@ -4429,17 +4982,35 @@
       "source": {
         "path": "素材库/50_版式/LAY_04_双人对峙.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 成品画面：背景是夜晚老板办公室，左侧主角摊手无语、右侧老板伸手指向主角，两人中间一个白色对话框，底部字幕。",
+        "keywords": [
+          "版式",
+          "双人",
+          "对峙",
+          "对话框",
+          "成品参考"
+        ],
+        "usage": "老板与员工的对话冲突镜头",
+        "textInImage": "这个月能做到吗？ / 老板以为的 AI 剪辑",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.50-lay-05-jtj3gx",
-      "name": "LAY_05_道具特写圈选",
+      "name": "版式 · 道具特写加圈选",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "版式",
+      "category": "版式",
+      "description": "1920×1080 成品画面：背景是数据大屏机房，中央一只手机特写，手机屏幕上压一个橙色手绘圈，上方一行小字，底部字幕。",
       "tags": [
-        "素材库"
+        "版式",
+        "特写",
+        "圈选",
+        "手机",
+        "成品参考"
       ],
       "status": "draft",
       "preview": {
@@ -4470,17 +5041,35 @@
       "source": {
         "path": "素材库/50_版式/LAY_05_道具特写圈选.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 成品画面：背景是数据大屏机房，中央一只手机特写，手机屏幕上压一个橙色手绘圈，上方一行小字，底部字幕。",
+        "keywords": [
+          "版式",
+          "特写",
+          "圈选",
+          "手机",
+          "成品参考"
+        ],
+        "usage": "强调画面里某个具体位置/细节的镜头",
+        "textInImage": "一天 100 条 / 这才是真正离谱的地方",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.50-lay-06-bk4zud",
-      "name": "LAY_06_列表逐条",
+      "name": "版式 · 四行列表",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "版式",
+      "category": "版式",
+      "description": "1920×1080 成品画面：米白纸感纯色底，画面中部四张白色圆角条等距竖排，每条前面是圆圈数字、后面一句短语。",
       "tags": [
-        "素材库"
+        "版式",
+        "列表",
+        "条状",
+        "四行",
+        "成品参考"
       ],
       "status": "draft",
       "preview": {
@@ -4511,17 +5100,35 @@
       "source": {
         "path": "素材库/50_版式/LAY_06_列表逐条.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 成品画面：米白纸感纯色底，画面中部四张白色圆角条等距竖排，每条前面是圆圈数字、后面一句短语。",
+        "keywords": [
+          "版式",
+          "列表",
+          "条状",
+          "四行",
+          "成品参考"
+        ],
+        "usage": "罗列步骤/清单，可配逐条进入动效",
+        "textInImage": "① 定时发 / ② 备用库图片 / ③ 回复评论 / ④ 再来 100 条",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-01-xelcn6",
-      "name": "UI_01_白卡_大",
+      "name": "UI · 白卡（大）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底上一张大号圆角米白色卡片，带柔和投影、无内容，位于画面中偏右。",
       "tags": [
-        "素材库"
+        "UI",
+        "卡片",
+        "圆角",
+        "投影",
+        "底板"
       ],
       "status": "draft",
       "preview": {
@@ -4552,17 +5159,35 @@
       "source": {
         "path": "素材库/40_UI/UI_01_白卡_大.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底上一张大号圆角米白色卡片，带柔和投影、无内容，位于画面中偏右。",
+        "keywords": [
+          "UI",
+          "卡片",
+          "圆角",
+          "投影",
+          "底板"
+        ],
+        "usage": "自己压文案做主卡，或当内容容器底",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-02-8jj4t9",
-      "name": "UI_02_白卡_中",
+      "name": "UI · 白卡（中）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底上一张中号圆角米白色卡片，带柔和投影、无内容，位置居右侧。",
       "tags": [
-        "素材库"
+        "UI",
+        "卡片",
+        "圆角",
+        "投影",
+        "中号"
       ],
       "status": "draft",
       "preview": {
@@ -4593,17 +5218,35 @@
       "source": {
         "path": "素材库/40_UI/UI_02_白卡_中.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底上一张中号圆角米白色卡片，带柔和投影、无内容，位置居右侧。",
+        "keywords": [
+          "UI",
+          "卡片",
+          "圆角",
+          "投影",
+          "中号"
+        ],
+        "usage": "三卡横排、侧边说明卡",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-03-sjicrg",
-      "name": "UI_03_白卡_小",
+      "name": "UI · 白卡（小）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底上一张小号圆角米白色卡片，带柔和投影、无内容，位置偏右。",
       "tags": [
-        "素材库"
+        "UI",
+        "卡片",
+        "圆角",
+        "投影",
+        "小号"
       ],
       "status": "draft",
       "preview": {
@@ -4634,17 +5277,35 @@
       "source": {
         "path": "素材库/40_UI/UI_03_白卡_小.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底上一张小号圆角米白色卡片，带柔和投影、无内容，位置偏右。",
+        "keywords": [
+          "UI",
+          "卡片",
+          "圆角",
+          "投影",
+          "小号"
+        ],
+        "usage": "标注、角标、小数据块",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-04-lhe8m0",
-      "name": "UI_04_标签_第一步",
+      "name": "UI · 胶囊标签「第一步」",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底胶囊形浅色标签，左侧一个橙色圆点，右侧文字「第一步」，居中偏上。",
       "tags": [
-        "素材库"
+        "UI",
+        "标签",
+        "胶囊",
+        "步骤",
+        "第一步"
       ],
       "status": "draft",
       "preview": {
@@ -4675,17 +5336,35 @@
       "source": {
         "path": "素材库/40_UI/UI_04_标签_第一步.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底胶囊形浅色标签，左侧一个橙色圆点，右侧文字「第一步」，居中偏上。",
+        "keywords": [
+          "UI",
+          "标签",
+          "胶囊",
+          "步骤",
+          "第一步"
+        ],
+        "usage": "流程分步、章节标号",
+        "textInImage": "第一步",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-05-ivfyp7",
-      "name": "UI_05_标签_第二步",
+      "name": "UI · 胶囊标签「第二步」",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底胶囊形浅色标签，左侧橙色圆点，右侧文字「第二步」。",
       "tags": [
-        "素材库"
+        "UI",
+        "标签",
+        "胶囊",
+        "步骤",
+        "第二步"
       ],
       "status": "draft",
       "preview": {
@@ -4716,17 +5395,35 @@
       "source": {
         "path": "素材库/40_UI/UI_05_标签_第二步.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底胶囊形浅色标签，左侧橙色圆点，右侧文字「第二步」。",
+        "keywords": [
+          "UI",
+          "标签",
+          "胶囊",
+          "步骤",
+          "第二步"
+        ],
+        "usage": "流程分步、章节标号",
+        "textInImage": "第二步",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-06-u0i7vx",
-      "name": "UI_06_标签_第三步",
+      "name": "UI · 胶囊标签「第三步」",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底胶囊形浅色标签，左侧橙色圆点，右侧文字「第三步」。",
       "tags": [
-        "素材库"
+        "UI",
+        "标签",
+        "胶囊",
+        "步骤",
+        "第三步"
       ],
       "status": "draft",
       "preview": {
@@ -4757,17 +5454,35 @@
       "source": {
         "path": "素材库/40_UI/UI_06_标签_第三步.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底胶囊形浅色标签，左侧橙色圆点，右侧文字「第三步」。",
+        "keywords": [
+          "UI",
+          "标签",
+          "胶囊",
+          "步骤",
+          "第三步"
+        ],
+        "usage": "流程分步、章节标号",
+        "textInImage": "第三步",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-07-3bv0e8",
-      "name": "UI_07_气泡_左",
+      "name": "UI · 对话气泡（尾朝左下）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底圆角白色气泡，带柔和投影，左下角支出一个尖角，气泡内空白。",
       "tags": [
-        "素材库"
+        "UI",
+        "气泡",
+        "对话",
+        "尖角朝左",
+        "空白"
       ],
       "status": "draft",
       "preview": {
@@ -4798,17 +5513,35 @@
       "source": {
         "path": "素材库/40_UI/UI_07_气泡_左.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底圆角白色气泡，带柔和投影，左下角支出一个尖角，气泡内空白。",
+        "keywords": [
+          "UI",
+          "气泡",
+          "对话",
+          "尖角朝左",
+          "空白"
+        ],
+        "usage": "左侧人物说话时压台词",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-08-w7j4a4",
-      "name": "UI_08_气泡_右",
+      "name": "UI · 对话气泡（尾朝右下）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底圆角白色气泡，带柔和投影，右下角支出一个尖角，气泡内空白。",
       "tags": [
-        "素材库"
+        "UI",
+        "气泡",
+        "对话",
+        "尖角朝右",
+        "空白"
       ],
       "status": "draft",
       "preview": {
@@ -4839,17 +5572,35 @@
       "source": {
         "path": "素材库/40_UI/UI_08_气泡_右.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底圆角白色气泡，带柔和投影，右下角支出一个尖角，气泡内空白。",
+        "keywords": [
+          "UI",
+          "气泡",
+          "对话",
+          "尖角朝右",
+          "空白"
+        ],
+        "usage": "右侧人物说话时压台词",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-09-pndgsv",
-      "name": "UI_09_高亮条_橙",
+      "name": "UI · 高亮条（橙）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底一条横向橙色半透明长条，直角、无文字，位于画面中部。",
       "tags": [
-        "素材库"
+        "UI",
+        "高亮",
+        "橙色",
+        "划线",
+        "长条"
       ],
       "status": "draft",
       "preview": {
@@ -4880,17 +5631,35 @@
       "source": {
         "path": "素材库/40_UI/UI_09_高亮条_橙.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底一条横向橙色半透明长条，直角、无文字，位于画面中部。",
+        "keywords": [
+          "UI",
+          "高亮",
+          "橙色",
+          "划线",
+          "长条"
+        ],
+        "usage": "给字幕或关键词做荧光笔式强调",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-10-mpu7g2",
-      "name": "UI_10_高亮条_黄",
+      "name": "UI · 高亮条（黄）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底一条横向黄色半透明长条，直角、无文字，与橙色条同尺寸。",
       "tags": [
-        "素材库"
+        "UI",
+        "高亮",
+        "黄色",
+        "划线",
+        "长条"
       ],
       "status": "draft",
       "preview": {
@@ -4921,17 +5690,35 @@
       "source": {
         "path": "素材库/40_UI/UI_10_高亮条_黄.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底一条横向黄色半透明长条，直角、无文字，与橙色条同尺寸。",
+        "keywords": [
+          "UI",
+          "高亮",
+          "黄色",
+          "划线",
+          "长条"
+        ],
+        "usage": "与橙色条轮换做强调层次",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-11-bn8q12",
-      "name": "UI_11_红叉",
+      "name": "UI · 红叉",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底一个红色手绘感 ✕ 号，笔画粗、两端略圆，居中偏小。",
       "tags": [
-        "素材库"
+        "UI",
+        "图标",
+        "叉",
+        "红色",
+        "否定"
       ],
       "status": "draft",
       "preview": {
@@ -4962,17 +5749,35 @@
       "source": {
         "path": "素材库/40_UI/UI_11_红叉.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底一个红色手绘感 ✕ 号，笔画粗、两端略圆，居中偏小。",
+        "keywords": [
+          "UI",
+          "图标",
+          "叉",
+          "红色",
+          "否定"
+        ],
+        "usage": "打叉否定、错误示范标注",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-12-cx5oq7",
-      "name": "UI_12_绿勾",
+      "name": "UI · 绿勾",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底一个绿色手绘感 ✓ 号，笔画粗、末端有顿笔，居中偏小。",
       "tags": [
-        "素材库"
+        "UI",
+        "图标",
+        "勾",
+        "绿色",
+        "肯定"
       ],
       "status": "draft",
       "preview": {
@@ -5003,17 +5808,35 @@
       "source": {
         "path": "素材库/40_UI/UI_12_绿勾.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底一个绿色手绘感 ✓ 号，笔画粗、末端有顿笔，居中偏小。",
+        "keywords": [
+          "UI",
+          "图标",
+          "勾",
+          "绿色",
+          "肯定"
+        ],
+        "usage": "打勾确认、正确做法标注",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-13-kvhst0",
-      "name": "UI_13_箭头_右",
+      "name": "UI · 直线箭头（向右）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底一条橙色横线箭头，笔画均匀、箭头指向右侧，居中。",
       "tags": [
-        "素材库"
+        "UI",
+        "箭头",
+        "橙色",
+        "指向",
+        "直线"
       ],
       "status": "draft",
       "preview": {
@@ -5044,17 +5867,35 @@
       "source": {
         "path": "素材库/40_UI/UI_13_箭头_右.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底一条橙色横线箭头，笔画均匀、箭头指向右侧，居中。",
+        "keywords": [
+          "UI",
+          "箭头",
+          "橙色",
+          "指向",
+          "直线"
+        ],
+        "usage": "流程串联、指向右侧内容",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-14-sxaqx3",
-      "name": "UI_14_箭头_环",
+      "name": "UI · 环形箭头",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底一个橙色环形箭头，约四分之三圈，箭头端点朝左下，示意循环。",
       "tags": [
-        "素材库"
+        "UI",
+        "箭头",
+        "环形",
+        "循环",
+        "橙色"
       ],
       "status": "draft",
       "preview": {
@@ -5085,17 +5926,35 @@
       "source": {
         "path": "素材库/40_UI/UI_14_箭头_环.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底一个橙色环形箭头，约四分之三圈，箭头端点朝左下，示意循环。",
+        "keywords": [
+          "UI",
+          "箭头",
+          "环形",
+          "循环",
+          "橙色"
+        ],
+        "usage": "循环、复盘、重复动作示意",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.40-ui-ui-15-e3ate8",
-      "name": "UI_15_圈选",
+      "name": "UI · 手绘圈选",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "UI 元素",
+      "category": "UI 元素",
+      "description": "白底一个橙色手绘感椭圆圈，线条粗细不均、带手写感，圈内空白。",
       "tags": [
-        "素材库"
+        "UI",
+        "圈选",
+        "手绘",
+        "橙色",
+        "强调"
       ],
       "status": "draft",
       "preview": {
@@ -5126,17 +5985,35 @@
       "source": {
         "path": "素材库/40_UI/UI_15_圈选.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底一个橙色手绘感椭圆圈，线条粗细不均、带手写感，圈内空白。",
+        "keywords": [
+          "UI",
+          "圈选",
+          "手绘",
+          "橙色",
+          "强调"
+        ],
+        "usage": "圈住画面里要强调的局部（道具、屏幕、数字）",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-01-gukl4w",
-      "name": "PR_01_手机",
+      "name": "道具 · 手机（空屏）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底 3D 渲染风黑色手机，带刘海、屏幕纯白空白，略微倾斜居中放置。",
       "tags": [
-        "素材库"
+        "道具",
+        "手机",
+        "空屏",
+        "3D",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5167,17 +6044,35 @@
       "source": {
         "path": "素材库/30_道具/PR_01_手机.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底 3D 渲染风黑色手机，带刘海、屏幕纯白空白，略微倾斜居中放置。",
+        "keywords": [
+          "道具",
+          "手机",
+          "空屏",
+          "3D",
+          "白底"
+        ],
+        "usage": "叠内容、做特写圈选、指向画面里的手机",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-02-qh0okc",
-      "name": "PR_02_笔记本合盖",
+      "name": "道具 · 笔记本（合盖）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底 3D 渲染风银灰色笔记本电脑，合盖状态、斜俯视摆在画面中间。",
       "tags": [
-        "素材库"
+        "道具",
+        "笔记本",
+        "电脑",
+        "3D",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5208,17 +6103,35 @@
       "source": {
         "path": "素材库/30_道具/PR_02_笔记本合盖.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底 3D 渲染风银灰色笔记本电脑，合盖状态、斜俯视摆在画面中间。",
+        "keywords": [
+          "道具",
+          "笔记本",
+          "电脑",
+          "3D",
+          "白底"
+        ],
+        "usage": "办公场景道具、桌面俯拍补件",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-03-3mmb9t",
-      "name": "PR_03_白板",
+      "name": "道具 · 移动白板",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底 3D 渲染风带金属支架的移动白板，白色板面空白、可翻转，居中放置。",
       "tags": [
-        "素材库"
+        "道具",
+        "白板",
+        "支架",
+        "3D",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5249,17 +6162,35 @@
       "source": {
         "path": "素材库/30_道具/PR_03_白板.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底 3D 渲染风带金属支架的移动白板，白色板面空白、可翻转，居中放置。",
+        "keywords": [
+          "道具",
+          "白板",
+          "支架",
+          "3D",
+          "白底"
+        ],
+        "usage": "配“老板指白板画饼”做画外白板，板面可后期叠字",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-04-ktaoyh",
-      "name": "PR_04_奖杯",
+      "name": "道具 · 金色奖杯",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底卡通渲染金色双耳奖杯，深棕色圆底座，整体偏插画风，居中偏小。",
       "tags": [
-        "素材库"
+        "道具",
+        "奖杯",
+        "金色",
+        "卡通",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5290,17 +6221,35 @@
       "source": {
         "path": "素材库/30_道具/PR_04_奖杯.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底卡通渲染金色双耳奖杯，深棕色圆底座，整体偏插画风，居中偏小。",
+        "keywords": [
+          "道具",
+          "奖杯",
+          "金色",
+          "卡通",
+          "白底"
+        ],
+        "usage": "业绩、排名、销冠类可视化",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-05-6xx9vx",
-      "name": "PR_05_咖啡杯",
+      "name": "道具 · 冒热气咖啡杯",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底线稿加淡彩的白色马克杯配碟子，杯口升起三缕热气，画风轻。",
       "tags": [
-        "素材库"
+        "道具",
+        "咖啡杯",
+        "热气",
+        "线稿",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5331,17 +6280,35 @@
       "source": {
         "path": "素材库/30_道具/PR_05_咖啡杯.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底线稿加淡彩的白色马克杯配碟子，杯口升起三缕热气，画风轻。",
+        "keywords": [
+          "道具",
+          "咖啡杯",
+          "热气",
+          "线稿",
+          "白底"
+        ],
+        "usage": "加班、续命、提神类情绪点缀",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-06-4owxep",
-      "name": "PR_06_文件堆",
+      "name": "道具 · 文件堆",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底线稿淡彩的一叠白纸文件，略微散乱堆叠、侧面可见纸边，居中偏小。",
       "tags": [
-        "素材库"
+        "道具",
+        "文件",
+        "纸堆",
+        "线稿",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5372,17 +6339,35 @@
       "source": {
         "path": "素材库/30_道具/PR_06_文件堆.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底线稿淡彩的一叠白纸文件，略微散乱堆叠、侧面可见纸边，居中偏小。",
+        "keywords": [
+          "道具",
+          "文件",
+          "纸堆",
+          "线稿",
+          "白底"
+        ],
+        "usage": "工作量、流程、报表堆积类可视化",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-07-iglafx",
-      "name": "PR_07_计算器",
+      "name": "道具 · 计算器",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底 3D 渲染风灰黑色计算器，带液晶屏与按键，斜放在画面中间。",
       "tags": [
-        "素材库"
+        "道具",
+        "计算器",
+        "算账",
+        "3D",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5413,17 +6398,35 @@
       "source": {
         "path": "素材库/30_道具/PR_07_计算器.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底 3D 渲染风灰黑色计算器，带液晶屏与按键，斜放在画面中间。",
+        "keywords": [
+          "道具",
+          "计算器",
+          "算账",
+          "3D",
+          "白底"
+        ],
+        "usage": "算成本、算收益、算工资镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-08-kt8k6n",
-      "name": "PR_08_工牌",
+      "name": "道具 · 工牌",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底线稿风白色工牌卡片配蓝色挂绳，卡面空白，居中放置。",
       "tags": [
-        "素材库"
+        "道具",
+        "工牌",
+        "挂绳",
+        "线稿",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5454,17 +6457,35 @@
       "source": {
         "path": "素材库/30_道具/PR_08_工牌.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底线稿风白色工牌卡片配蓝色挂绳，卡面空白，居中放置。",
+        "keywords": [
+          "道具",
+          "工牌",
+          "挂绳",
+          "线稿",
+          "白底"
+        ],
+        "usage": "入职、离职、打工人身份标识",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-09-7mcmhy",
-      "name": "PR_09_账号矩阵",
+      "name": "道具 · 账号矩阵网格",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底 10 列 × 8 行的小圆角方块矩阵，绝大多数为米白色，其中 6 格为橙色高亮，示意大量账号里少数跑起来。",
       "tags": [
-        "素材库"
+        "信息图",
+        "账号矩阵",
+        "网格",
+        "橙色高亮",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5495,17 +6516,35 @@
       "source": {
         "path": "素材库/30_道具/PR_09_账号矩阵.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底 10 列 × 8 行的小圆角方块矩阵，绝大多数为米白色，其中 6 格为橙色高亮，示意大量账号里少数跑起来。",
+        "keywords": [
+          "信息图",
+          "账号矩阵",
+          "网格",
+          "橙色高亮",
+          "白底"
+        ],
+        "usage": "讲“一个人管 100 个号”“起号率”类数据画面",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-10-lb70e1",
-      "name": "PR_10_漏斗图",
+      "name": "道具 · 四层漏斗图",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底米色四层梯形漏斗，上窄下宽逐层加宽，无文字无箭头，居中放置。",
       "tags": [
-        "素材库"
+        "信息图",
+        "漏斗",
+        "转化",
+        "米色",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5536,17 +6575,35 @@
       "source": {
         "path": "素材库/30_道具/PR_10_漏斗图.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底米色四层梯形漏斗，上窄下宽逐层加宽，无文字无箭头，居中放置。",
+        "keywords": [
+          "信息图",
+          "漏斗",
+          "转化",
+          "米色",
+          "白底"
+        ],
+        "usage": "转化率、筛选、层层流失类讲解",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-11-qdoiq4",
-      "name": "PR_11_饼图",
+      "name": "道具 · 三色饼图",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底圆形饼图，由橙色、蓝色、米白三块均分组成，无标签无图例。",
       "tags": [
-        "素材库"
+        "信息图",
+        "饼图",
+        "占比",
+        "橙蓝",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5577,17 +6634,35 @@
       "source": {
         "path": "素材库/30_道具/PR_11_饼图.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底圆形饼图，由橙色、蓝色、米白三块均分组成，无标签无图例。",
+        "keywords": [
+          "信息图",
+          "饼图",
+          "占比",
+          "橙蓝",
+          "白底"
+        ],
+        "usage": "收入结构、时间分配类占比画面",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-12-mab0rj",
-      "name": "PR_12_剪辑时间线",
+      "name": "道具 · 剪辑时间线",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底三条平行的时间线轨道，每条由若干圆角条块组成，最上一排条块为橙色，下面两排为米白，示意剪辑轨道。",
       "tags": [
-        "素材库"
+        "信息图",
+        "时间线",
+        "剪辑轨道",
+        "橙色",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5618,17 +6693,35 @@
       "source": {
         "path": "素材库/30_道具/PR_12_剪辑时间线.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底三条平行的时间线轨道，每条由若干圆角条块组成，最上一排条块为橙色，下面两排为米白，示意剪辑轨道。",
+        "keywords": [
+          "信息图",
+          "时间线",
+          "剪辑轨道",
+          "橙色",
+          "白底"
+        ],
+        "usage": "讲剪辑流程、批量排产、SOP 分解",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-13-i7tmjg",
-      "name": "PR_13_柱状图上升",
+      "name": "道具 · 递增柱状图",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底 5 根从左到右逐级升高的柱状图，前四根米白、最后一根最高且为橙色，底部一条浅灰基线。",
       "tags": [
-        "素材库"
+        "信息图",
+        "柱状图",
+        "增长",
+        "橙色高亮",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5659,17 +6752,35 @@
       "source": {
         "path": "素材库/30_道具/PR_13_柱状图上升.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底 5 根从左到右逐级升高的柱状图，前四根米白、最后一根最高且为橙色，底部一条浅灰基线。",
+        "keywords": [
+          "信息图",
+          "柱状图",
+          "增长",
+          "橙色高亮",
+          "白底"
+        ],
+        "usage": "涨粉、播放增长、业绩上升类画面",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-14-g50542",
-      "name": "PR_14_排期表",
+      "name": "道具 · 排期日历",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底 6 列 × 4 行的圆角方格日历，其中 6 格中心有橙色圆点，示意已排期/已发布。",
       "tags": [
-        "素材库"
+        "信息图",
+        "日历",
+        "排期",
+        "橙色圆点",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5700,17 +6811,35 @@
       "source": {
         "path": "素材库/30_道具/PR_14_排期表.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底 6 列 × 4 行的圆角方格日历，其中 6 格中心有橙色圆点，示意已排期/已发布。",
+        "keywords": [
+          "信息图",
+          "日历",
+          "排期",
+          "橙色圆点",
+          "白底"
+        ],
+        "usage": "内容日历、日更排期、发布节奏画面",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.30-pr-15-wv8hxn",
-      "name": "PR_15_素材库文件夹",
+      "name": "道具 · 皮质文件夹",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "道具",
+      "category": "道具",
+      "description": "白底 3D 渲染风棕色皮质文件夹，立起并微微打开、露出内页白纸，居中偏右。",
       "tags": [
-        "素材库"
+        "道具",
+        "文件夹",
+        "棕色",
+        "3D",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -5741,17 +6870,36 @@
       "source": {
         "path": "素材库/30_道具/PR_15_素材库文件夹.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底 3D 渲染风棕色皮质文件夹，立起并微微打开、露出内页白纸，居中偏右。",
+        "keywords": [
+          "道具",
+          "文件夹",
+          "棕色",
+          "3D",
+          "白底"
+        ],
+        "usage": "素材库、归档、资料整理类画面",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-boss-01-i1cjbh",
-      "name": "P_BOSS_01_背手得意",
+      "name": "老板 · 背手得意",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，中年发福老板双手背在身后站立，微微仰头闭眼笑，人物位于画面右侧，左侧大片留白可压字。",
       "tags": [
-        "素材库"
+        "人物",
+        "老板",
+        "全身",
+        "白底",
+        "得意",
+        "右侧站位"
       ],
       "status": "draft",
       "preview": {
@@ -5782,17 +6930,37 @@
       "source": {
         "path": "素材库/20_人物/老板/P_BOSS_01_背手得意.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，中年发福老板双手背在身后站立，微微仰头闭眼笑，人物位于画面右侧，左侧大片留白可压字。",
+        "keywords": [
+          "人物",
+          "老板",
+          "全身",
+          "白底",
+          "得意",
+          "右侧站位"
+        ],
+        "usage": "左侧放文案卡/数据、右侧站人的经典版式",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-boss-02-bjnp8b",
-      "name": "P_BOSS_02_指白板画饼",
+      "name": "老板 · 指白板画饼",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，老板抬右臂指向画面左侧（仿佛在指白板），左手插兜，张嘴笑，人物在画面右侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "老板",
+        "指向",
+        "画饼",
+        "白底",
+        "右侧站位"
       ],
       "status": "draft",
       "preview": {
@@ -5823,17 +6991,37 @@
       "source": {
         "path": "素材库/20_人物/老板/P_BOSS_02_指白板画饼.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，老板抬右臂指向画面左侧（仿佛在指白板），左手插兜，张嘴笑，人物在画面右侧。",
+        "keywords": [
+          "人物",
+          "老板",
+          "指向",
+          "画饼",
+          "白底",
+          "右侧站位"
+        ],
+        "usage": "配合左侧白板/数据大屏做“画饼”讲解镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-boss-03-xjxy31",
-      "name": "P_BOSS_03_拍桌子",
+      "name": "老板 · 拍桌子",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底，老板俯身双手压在一条简笔桌沿上，瞪眼张嘴、身体前倾，情绪暴怒，人物在画面右侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "老板",
+        "拍桌",
+        "愤怒",
+        "白底",
+        "俯身"
       ],
       "status": "draft",
       "preview": {
@@ -5864,17 +7052,37 @@
       "source": {
         "path": "素材库/20_人物/老板/P_BOSS_03_拍桌子.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底，老板俯身双手压在一条简笔桌沿上，瞪眼张嘴、身体前倾，情绪暴怒，人物在画面右侧。",
+        "keywords": [
+          "人物",
+          "老板",
+          "拍桌",
+          "愤怒",
+          "白底",
+          "俯身"
+        ],
+        "usage": "施压、催进度、发火类情绪镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-boss-04-omfo0t",
-      "name": "P_BOSS_04_竖拇指假笑",
+      "name": "老板 · 竖拇指假笑",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，老板右手竖起大拇指，左手插腰，嘴角上扬但眼神平淡，人物在画面右侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "老板",
+        "点赞",
+        "假笑",
+        "白底",
+        "反讽"
       ],
       "status": "draft",
       "preview": {
@@ -5905,17 +7113,37 @@
       "source": {
         "path": "素材库/20_人物/老板/P_BOSS_04_竖拇指假笑.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，老板右手竖起大拇指，左手插腰，嘴角上扬但眼神平淡，人物在画面右侧。",
+        "keywords": [
+          "人物",
+          "老板",
+          "点赞",
+          "假笑",
+          "白底",
+          "反讽"
+        ],
+        "usage": "表面夸奖实则反讽的镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-boss-05-kniyu5",
-      "name": "P_BOSS_05_戴耳机刷手机",
+      "name": "老板 · 戴耳机刷手机",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底，老板戴着头戴式耳机、低头双手刷手机，身体微侧，人物在画面右侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "老板",
+        "耳机",
+        "刷手机",
+        "白底",
+        "摸鱼"
       ],
       "status": "draft",
       "preview": {
@@ -5946,17 +7174,37 @@
       "source": {
         "path": "素材库/20_人物/老板/P_BOSS_05_戴耳机刷手机.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底，老板戴着头戴式耳机、低头双手刷手机，身体微侧，人物在画面右侧。",
+        "keywords": [
+          "人物",
+          "老板",
+          "耳机",
+          "刷手机",
+          "白底",
+          "摸鱼"
+        ],
+        "usage": "“老板也在刷短视频”类反差镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-boss-06-i5jlyy",
-      "name": "P_BOSS_06_坐大班椅",
+      "name": "老板 · 坐大班椅",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底，老板坐在深棕色皮质大班椅上，双手交叠放胸前，翘着二郎腿，人物在画面右侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "老板",
+        "大班椅",
+        "坐姿",
+        "白底",
+        "权力感"
       ],
       "status": "draft",
       "preview": {
@@ -5987,17 +7235,37 @@
       "source": {
         "path": "素材库/20_人物/老板/P_BOSS_06_坐大班椅.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底，老板坐在深棕色皮质大班椅上，双手交叠放胸前，翘着二郎腿，人物在画面右侧。",
+        "keywords": [
+          "人物",
+          "老板",
+          "大班椅",
+          "坐姿",
+          "白底",
+          "权力感"
+        ],
+        "usage": "老板办公室里训话、谈条件的镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-boss-07-irmfsy",
-      "name": "P_BOSS_07_背影叉腰",
+      "name": "老板 · 背影叉腰",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底，老板背对镜头双手叉腰站立，白衬衫深灰西裤，看不见脸，人物在画面右侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "老板",
+        "背影",
+        "叉腰",
+        "白底",
+        "压迫感"
       ],
       "status": "draft",
       "preview": {
@@ -6028,17 +7296,37 @@
       "source": {
         "path": "素材库/20_人物/老板/P_BOSS_07_背影叉腰.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底，老板背对镜头双手叉腰站立，白衬衫深灰西裤，看不见脸，人物在画面右侧。",
+        "keywords": [
+          "人物",
+          "老板",
+          "背影",
+          "叉腰",
+          "白底",
+          "压迫感"
+        ],
+        "usage": "员工视角看老板、压迫感开场",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-01-5plmz",
-      "name": "P_MAIN_01_站立插兜",
+      "name": "主角 · 站立插兜",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，主角双手插兜、微驼背低头站立，神情丧，人物在画面左侧，右侧大片留白。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "站姿",
+        "白底",
+        "左侧站位",
+        "丧"
       ],
       "status": "draft",
       "preview": {
@@ -6069,17 +7357,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_01_站立插兜.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，主角双手插兜、微驼背低头站立，神情丧，人物在画面左侧，右侧大片留白。",
+        "keywords": [
+          "人物",
+          "主角",
+          "站姿",
+          "白底",
+          "左侧站位",
+          "丧"
+        ],
+        "usage": "右侧放文案/卡片的经典单人版式",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-02-1ejbc0",
-      "name": "P_MAIN_02_坐工位",
+      "name": "主角 · 坐工位打字",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底，主角坐在木椅上、面对木色办公桌，双手放在键盘上低头工作，桌与椅均带插画风线条，人物偏画面左中。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "工位",
+        "打字",
+        "坐姿",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -6110,17 +7418,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_02_坐工位.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底，主角坐在木椅上、面对木色办公桌，双手放在键盘上低头工作，桌与椅均带插画风线条，人物偏画面左中。",
+        "keywords": [
+          "人物",
+          "主角",
+          "工位",
+          "打字",
+          "坐姿",
+          "白底"
+        ],
+        "usage": "上班、加班、日复一日类镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-03-d2ymp5",
-      "name": "P_MAIN_03_低头刷手机",
+      "name": "主角 · 低头刷手机",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，主角站着低头、双手捧手机刷，肩膀下垂，人物在画面左侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "刷手机",
+        "低头",
+        "白底",
+        "左侧站位"
       ],
       "status": "draft",
       "preview": {
@@ -6151,17 +7479,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_03_低头刷手机.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，主角站着低头、双手捧手机刷，肩膀下垂，人物在画面左侧。",
+        "keywords": [
+          "人物",
+          "主角",
+          "刷手机",
+          "低头",
+          "白底",
+          "左侧站位"
+        ],
+        "usage": "刷短视频上瘾、通勤、等待类镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-04-8c679z",
-      "name": "P_MAIN_04_抱头崩溃",
+      "name": "主角 · 抱头崩溃",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，主角双手抱头、张嘴大喊、身体后仰、双腿分开，典型的崩溃姿态，人物在画面左侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "崩溃",
+        "抱头",
+        "喊叫",
+        "白底"
       ],
       "status": "draft",
       "preview": {
@@ -6192,17 +7540,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_04_抱头崩溃.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，主角双手抱头、张嘴大喊、身体后仰、双腿分开，典型的崩溃姿态，人物在画面左侧。",
+        "keywords": [
+          "人物",
+          "主角",
+          "崩溃",
+          "抱头",
+          "喊叫",
+          "白底"
+        ],
+        "usage": "被压垮、数据崩了、情绪爆发镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-05-9slou1",
-      "name": "P_MAIN_05_摊手无语",
+      "name": "主角 · 摊手无语",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，主角双手摊开、掌心向上，肩膀耸起、嘴角下撇，一脸无奈，人物在画面左侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "摊手",
+        "无语",
+        "白底",
+        "左侧站位"
       ],
       "status": "draft",
       "preview": {
@@ -6233,17 +7601,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_05_摊手无语.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，主角双手摊开、掌心向上，肩膀耸起、嘴角下撇，一脸无奈，人物在画面左侧。",
+        "keywords": [
+          "人物",
+          "主角",
+          "摊手",
+          "无语",
+          "白底",
+          "左侧站位"
+        ],
+        "usage": "“我也没办法”“这合理吗”类吐槽镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-06-2n50xk",
-      "name": "P_MAIN_06_指屏质问",
+      "name": "主角 · 指屏质问",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，主角右臂前伸指向画面右侧，另一手握拳，张嘴质问、身体前倾，人物在画面左侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "指向",
+        "质问",
+        "白底",
+        "左侧站位"
       ],
       "status": "draft",
       "preview": {
@@ -6274,17 +7662,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_06_指屏质问.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，主角右臂前伸指向画面右侧，另一手握拳，张嘴质问、身体前倾，人物在画面左侧。",
+        "keywords": [
+          "人物",
+          "主角",
+          "指向",
+          "质问",
+          "白底",
+          "左侧站位"
+        ],
+        "usage": "指向右侧数据/卡片提出质疑的对话镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-07-9c03uf",
-      "name": "P_MAIN_07_举手机拍",
+      "name": "主角 · 举手机拍",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，主角双手举着黑色手机对着前方（自拍/拍摄姿势），头微低看屏幕，人物在画面左侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "举手机",
+        "拍摄",
+        "白底",
+        "左侧站位"
       ],
       "status": "draft",
       "preview": {
@@ -6315,17 +7723,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_07_举手机拍.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，主角双手举着黑色手机对着前方（自拍/拍摄姿势），头微低看屏幕，人物在画面左侧。",
+        "keywords": [
+          "人物",
+          "主角",
+          "举手机",
+          "拍摄",
+          "白底",
+          "左侧站位"
+        ],
+        "usage": "拍视频、记录、直播类镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-08-lh2xm2",
-      "name": "P_MAIN_08_扶额叹气",
+      "name": "主角 · 扶额叹气",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，主角一手扶额、低头闭眼叹气，另一手自然下垂，疲惫感强，人物在画面左侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "扶额",
+        "叹气",
+        "白底",
+        "疲惫"
       ],
       "status": "draft",
       "preview": {
@@ -6356,17 +7784,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_08_扶额叹气.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，主角一手扶额、低头闭眼叹气，另一手自然下垂，疲惫感强，人物在画面左侧。",
+        "keywords": [
+          "人物",
+          "主角",
+          "扶额",
+          "叹气",
+          "白底",
+          "疲惫"
+        ],
+        "usage": "心累、加班到深夜、无力吐槽镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-09-6gggmc",
-      "name": "P_MAIN_09_瞪眼震惊",
+      "name": "主角 · 瞪眼震惊",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，主角双手举在胸前做防御状、瞪大眼睛张嘴、上身后仰，惊吓姿态，人物在画面左侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "震惊",
+        "瞪眼",
+        "白底",
+        "左侧站位"
       ],
       "status": "draft",
       "preview": {
@@ -6397,17 +7845,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_09_瞪眼震惊.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，主角双手举在胸前做防御状、瞪大眼睛张嘴、上身后仰，惊吓姿态，人物在画面左侧。",
+        "keywords": [
+          "人物",
+          "主角",
+          "震惊",
+          "瞪眼",
+          "白底",
+          "左侧站位"
+        ],
+        "usage": "听到离谱数据、反转瞬间镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-10-ujtefl",
-      "name": "P_MAIN_10_捧报表",
+      "name": "主角 · 捧报表",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，主角双手拿着一张白纸（报表/文件）低头看，肩膀塌着，人物在画面左侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "报表",
+        "看文件",
+        "白底",
+        "左侧站位"
       ],
       "status": "draft",
       "preview": {
@@ -6438,17 +7906,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_10_捧报表.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，主角双手拿着一张白纸（报表/文件）低头看，肩膀塌着，人物在画面左侧。",
+        "keywords": [
+          "人物",
+          "主角",
+          "报表",
+          "看文件",
+          "白底",
+          "左侧站位"
+        ],
+        "usage": "对数据、看业绩、看工资条镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-11-s3ur0m",
-      "name": "P_MAIN_11_蹲地抱膝",
+      "name": "主角 · 蹲地抱膝",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底，主角蹲在画面左下角抱膝、头埋下去，人物尺寸很小、上方大片空白。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "蹲",
+        "抱膝",
+        "白底",
+        "极小"
       ],
       "status": "draft",
       "preview": {
@@ -6479,17 +7967,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_11_蹲地抱膝.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底，主角蹲在画面左下角抱膝、头埋下去，人物尺寸很小、上方大片空白。",
+        "keywords": [
+          "人物",
+          "主角",
+          "蹲",
+          "抱膝",
+          "白底",
+          "极小"
+        ],
+        "usage": "委屈、被压垮、画面需要大量留白压字时",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-12-2b0h6i",
-      "name": "P_MAIN_12_抱臂冷笑",
+      "name": "主角 · 抱臂冷笑",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，主角双手抱臂站立、微微仰头、嘴角冷笑，人物在画面左侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "抱臂",
+        "冷笑",
+        "白底",
+        "左侧站位"
       ],
       "status": "draft",
       "preview": {
@@ -6520,17 +8028,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_12_抱臂冷笑.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，主角双手抱臂站立、微微仰头、嘴角冷笑，人物在画面左侧。",
+        "keywords": [
+          "人物",
+          "主角",
+          "抱臂",
+          "冷笑",
+          "白底",
+          "左侧站位"
+        ],
+        "usage": "看穿套路、不买账、反击前镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.20-p-main-13-i60yxr",
-      "name": "P_MAIN_13_抱手机窃喜",
+      "name": "主角 · 抱手机窃喜",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "人物",
+      "category": "人物",
+      "description": "白底全身，主角双手捧着手机低头看，嘴角上扬有点窃喜，人物在画面左侧。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "手机",
+        "窃喜",
+        "白底",
+        "左侧站位"
       ],
       "status": "draft",
       "preview": {
@@ -6561,17 +8089,37 @@
       "source": {
         "path": "素材库/20_人物/主角/P_MAIN_13_抱手机窃喜.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底全身，主角双手捧着手机低头看，嘴角上扬有点窃喜，人物在画面左侧。",
+        "keywords": [
+          "人物",
+          "主角",
+          "手机",
+          "窃喜",
+          "白底",
+          "左侧站位"
+        ],
+        "usage": "收入到账、流量起来了、偷偷乐镜头",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.10-bg-01-c201x",
-      "name": "BG_01_工位虚化",
+      "name": "背景 · 工位（虚化）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "背景",
+      "category": "背景",
+      "description": "1920×1080 实拍虚化办公室工位，阳光从左侧窗照进来，前景桌面有显示器、马克杯、绿植，整体浅暖色高调，景深很浅。",
       "tags": [
-        "素材库"
+        "背景",
+        "办公室",
+        "工位",
+        "虚化",
+        "暖光",
+        "景深"
       ],
       "status": "draft",
       "preview": {
@@ -6602,17 +8150,37 @@
       "source": {
         "path": "素材库/10_背景/BG_01_工位虚化.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 实拍虚化办公室工位，阳光从左侧窗照进来，前景桌面有显示器、马克杯、绿植，整体浅暖色高调，景深很浅。",
+        "keywords": [
+          "背景",
+          "办公室",
+          "工位",
+          "虚化",
+          "暖光",
+          "景深"
+        ],
+        "usage": "人物/卡片后面的底图，人物压在深景上不抢视线",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.10-bg-02-qyuf48",
-      "name": "BG_02_老板办公室",
+      "name": "背景 · 老板办公室（夜晚）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "背景",
+      "category": "背景",
+      "description": "1920×1080 实拍虚化高层办公室夜景，暖光台灯、深色大班台、皮质座椅、绿植，落地窗外是城市灯光。",
       "tags": [
-        "素材库"
+        "背景",
+        "办公室",
+        "老板",
+        "夜景",
+        "暖光",
+        "虚化"
       ],
       "status": "draft",
       "preview": {
@@ -6643,17 +8211,36 @@
       "source": {
         "path": "素材库/10_背景/BG_02_老板办公室.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 实拍虚化高层办公室夜景，暖光台灯、深色大班台、皮质座椅、绿植，落地窗外是城市灯光。",
+        "keywords": [
+          "背景",
+          "办公室",
+          "老板",
+          "夜景",
+          "暖光",
+          "虚化"
+        ],
+        "usage": "老板出场镜头、压迫感/权力感场景底图",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.10-bg-03-wlgb8v",
-      "name": "BG_03_会议室",
+      "name": "背景 · 会议室（空）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "背景",
+      "category": "背景",
+      "description": "1920×1080 实拍虚化空会议室，长条会议桌配黑色椅子，右侧白墙与白板，冷白日光，画面偏灰蓝。",
       "tags": [
-        "素材库"
+        "背景",
+        "会议室",
+        "虚化",
+        "冷调",
+        "白板"
       ],
       "status": "draft",
       "preview": {
@@ -6684,17 +8271,35 @@
       "source": {
         "path": "素材库/10_背景/BG_03_会议室.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 实拍虚化空会议室，长条会议桌配黑色椅子，右侧白墙与白板，冷白日光，画面偏灰蓝。",
+        "keywords": [
+          "背景",
+          "会议室",
+          "虚化",
+          "冷调",
+          "白板"
+        ],
+        "usage": "开会、训话、白板讲解类镜头底图",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.10-bg-04-mtkrrl",
-      "name": "BG_04_夜晚卧室",
+      "name": "背景 · 夜晚卧室",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "背景",
+      "category": "背景",
+      "description": "1920×1080 实拍虚化卧室夜景，床铺带褶皱被褥，床头柜上一盏暖光台灯和手机，窗外深蓝夜色。",
       "tags": [
-        "素材库"
+        "背景",
+        "卧室",
+        "夜晚",
+        "暖光",
+        "独处"
       ],
       "status": "draft",
       "preview": {
@@ -6725,17 +8330,36 @@
       "source": {
         "path": "素材库/10_背景/BG_04_夜晚卧室.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 实拍虚化卧室夜景，床铺带褶皱被褥，床头柜上一盏暖光台灯和手机，窗外深蓝夜色。",
+        "keywords": [
+          "背景",
+          "卧室",
+          "夜晚",
+          "暖光",
+          "独处"
+        ],
+        "usage": "深夜刷手机、emo、独处类镜头底图",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.10-bg-05-etxzre",
-      "name": "BG_05_走廊楼梯间",
+      "name": "背景 · 走廊楼梯间",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "背景",
+      "category": "背景",
+      "description": "1920×1080 实拍虚化办公楼走廊，玻璃隔断与门框形成纵深，尽头是楼梯，整体冷绿灰调。",
       "tags": [
-        "素材库"
+        "背景",
+        "走廊",
+        "办公楼",
+        "虚化",
+        "冷调",
+        "纵深"
       ],
       "status": "draft",
       "preview": {
@@ -6766,17 +8390,36 @@
       "source": {
         "path": "素材库/10_背景/BG_05_走廊楼梯间.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 实拍虚化办公楼走廊，玻璃隔断与门框形成纵深，尽头是楼梯，整体冷绿灰调。",
+        "keywords": [
+          "背景",
+          "走廊",
+          "办公楼",
+          "虚化",
+          "冷调",
+          "纵深"
+        ],
+        "usage": "过渡镜头、下班/离职/走廊独白底图",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.10-bg-06-ypr9uw",
-      "name": "BG_06_数据大屏",
+      "name": "背景 · 数据大屏",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "背景",
+      "category": "背景",
+      "description": "1920×1080 暗蓝调虚化场景，墙面多块大屏显示发光的数据图表（青、橙、洋红），前景是控制台剪影。",
       "tags": [
-        "素材库"
+        "背景",
+        "数据大屏",
+        "科技感",
+        "暗调",
+        "虚拟背景"
       ],
       "status": "draft",
       "preview": {
@@ -6807,17 +8450,35 @@
       "source": {
         "path": "素材库/10_背景/BG_06_数据大屏.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 暗蓝调虚化场景，墙面多块大屏显示发光的数据图表（青、橙、洋红），前景是控制台剪影。",
+        "keywords": [
+          "背景",
+          "数据大屏",
+          "科技感",
+          "暗调",
+          "虚拟背景"
+        ],
+        "usage": "数据、账号矩阵、监控感镜头底图",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.10-bg-07-6qowmz",
-      "name": "BG_07_纯色纸感",
+      "name": "背景 · 纯色纸感",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "背景",
+      "category": "背景",
+      "description": "1920×1080 米白偏暖的纯色底，带极轻微纸纹噪点，无任何具体物体，接近 #F7F3EA。",
       "tags": [
-        "素材库"
+        "背景",
+        "纯色",
+        "纸感",
+        "米白",
+        "极简"
       ],
       "status": "draft",
       "preview": {
@@ -6848,17 +8509,36 @@
       "source": {
         "path": "素材库/10_背景/BG_07_纯色纸感.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 米白偏暖的纯色底，带极轻微纸纹噪点，无任何具体物体，接近 #F7F3EA。",
+        "keywords": [
+          "背景",
+          "纯色",
+          "纸感",
+          "米白",
+          "极简"
+        ],
+        "usage": "卡片、清单、大字排版的安全底图，也是调色基准",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.00-hq3kwo",
-      "name": "角色_主角_彩漫立绘",
+      "name": "主角 · 彩色全身立绘",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "参考图",
+      "category": "参考图",
+      "description": "纯白底彩色漫画风，一名黑发微卷、戴圆框眼镜的年轻男性，米白短袖T恤、深灰直筒长裤、白球鞋，双手插兜正面站立，神情疲惫。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "彩漫",
+        "白底",
+        "全身立绘",
+        "打工人"
       ],
       "status": "draft",
       "preview": {
@@ -6889,17 +8569,37 @@
       "source": {
         "path": "素材库/00_参考图/角色_主角_彩漫立绘.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "纯白底彩色漫画风，一名黑发微卷、戴圆框眼镜的年轻男性，米白短袖T恤、深灰直筒长裤、白球鞋，双手插兜正面站立，神情疲惫。",
+        "keywords": [
+          "人物",
+          "主角",
+          "彩漫",
+          "白底",
+          "全身立绘",
+          "打工人"
+        ],
+        "usage": "人物介绍、口播配图、片头站位、抠图贴到背景上",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.00-oekp89",
-      "name": "角色_主角_设定表",
+      "name": "主角 · 三视图设定表",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "参考图",
+      "category": "参考图",
+      "description": "白底角色设定表：上排左起正面、侧面、背面三张全身三视图；下排三张半身头像（平静、双手抱头慌张、正面特写带眼镜）。",
       "tags": [
-        "素材库"
+        "人物",
+        "主角",
+        "三视图",
+        "设定表",
+        "表情",
+        "角色一致性"
       ],
       "status": "draft",
       "preview": {
@@ -6930,17 +8630,37 @@
       "source": {
         "path": "素材库/00_参考图/角色_主角_设定表.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底角色设定表：上排左起正面、侧面、背面三张全身三视图；下排三张半身头像（平静、双手抱头慌张、正面特写带眼镜）。",
+        "keywords": [
+          "人物",
+          "主角",
+          "三视图",
+          "设定表",
+          "表情",
+          "角色一致性"
+        ],
+        "usage": "画分镜/做角色一致性时给 AI 当参考图，保证多镜头里同一个人",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.00-g4sp1t",
-      "name": "角色_老板_彩漫立绘",
+      "name": "老板 · 彩色全身立绘",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "参考图",
+      "category": "参考图",
+      "description": "纯白底彩色漫画风，中年发福男性，黑发偏分、金属细框眼镜，白短袖衬衫束进深灰西裤、黑皮鞋，双手背在身后正面站立，面带微笑。",
       "tags": [
-        "素材库"
+        "人物",
+        "老板",
+        "彩漫",
+        "白底",
+        "全身立绘",
+        "中年男性"
       ],
       "status": "draft",
       "preview": {
@@ -6971,17 +8691,37 @@
       "source": {
         "path": "素材库/00_参考图/角色_老板_彩漫立绘.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "纯白底彩色漫画风，中年发福男性，黑发偏分、金属细框眼镜，白短袖衬衫束进深灰西裤、黑皮鞋，双手背在身后正面站立，面带微笑。",
+        "keywords": [
+          "人物",
+          "老板",
+          "彩漫",
+          "白底",
+          "全身立绘",
+          "中年男性"
+        ],
+        "usage": "老板角色出场、画饼类剧情、抠图贴背景",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.00-cwaelc",
-      "name": "角色_老板_设定表",
+      "name": "老板 · 三视图设定表",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "参考图",
+      "category": "参考图",
+      "description": "白底角色设定表：上排正面、侧面、背面三张全身三视图；下排三个半身表情（托腮笑、拍桌怒吼冒气、竖拇指），同一中年发福男性。",
       "tags": [
-        "素材库"
+        "人物",
+        "老板",
+        "三视图",
+        "设定表",
+        "表情",
+        "角色一致性"
       ],
       "status": "draft",
       "preview": {
@@ -7012,17 +8752,36 @@
       "source": {
         "path": "素材库/00_参考图/角色_老板_设定表.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "白底角色设定表：上排正面、侧面、背面三张全身三视图；下排三个半身表情（托腮笑、拍桌怒吼冒气、竖拇指），同一中年发福男性。",
+        "keywords": [
+          "人物",
+          "老板",
+          "三视图",
+          "设定表",
+          "表情",
+          "角色一致性"
+        ],
+        "usage": "多镜头角色一致性参考、情绪表情挑选",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.00-1ehfk9",
-      "name": "道具_手机_彩漫",
+      "name": "道具 · 手机（3D 渲染）",
       "type": "image",
-      "group": "素材库",
-      "category": "素材库",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "group": "参考图",
+      "category": "参考图",
+      "description": "纯白底 3D 渲染风手机，黑色机身带屏幕刘海、屏幕为纯白空屏，整体向左倾斜摆放。",
       "tags": [
-        "素材库"
+        "道具",
+        "手机",
+        "3D",
+        "白底",
+        "空屏"
       ],
       "status": "draft",
       "preview": {
@@ -7053,17 +8812,37 @@
       "source": {
         "path": "素材库/00_参考图/道具_手机_彩漫.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "纯白底 3D 渲染风手机，黑色机身带屏幕刘海、屏幕为纯白空屏，整体向左倾斜摆放。",
+        "keywords": [
+          "道具",
+          "手机",
+          "3D",
+          "白底",
+          "空屏"
+        ],
+        "usage": "合成视频里当手机贴片，屏幕上可后期叠内容",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.generated-p-main-01-w58lcu",
-      "name": "P_MAIN_01_站立插兜",
+      "name": "生成素材 · 主角站立插兜（早期导出）",
       "type": "image",
       "group": "generated",
-      "category": "generated",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "category": "生成素材",
+      "description": "1920×1080 白底，主角双手插兜低头站立，与「主角 · 站立插兜」同一张画面的早期导出副本。",
       "tags": [
-        "generated"
+        "generated",
+        "人物",
+        "主角",
+        "站立插兜",
+        "白底",
+        "副本",
+        "早期导出"
       ],
       "status": "draft",
       "preview": {
@@ -7094,17 +8873,39 @@
       "source": {
         "path": "generated/P_MAIN_01_站立插兜.png"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "1920×1080 白底，主角双手插兜低头站立，与「主角 · 站立插兜」同一张画面的早期导出副本。",
+        "keywords": [
+          "人物",
+          "主角",
+          "站立插兜",
+          "白底",
+          "副本",
+          "早期导出"
+        ],
+        "usage": "正式使用请取 20_人物/主角/P_MAIN_01_站立插兜.png；这条留作版本比对",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     },
     {
       "id": "image.generated-702273749-r1xbzc",
-      "name": "摄图网_702273749_晴朗天气下湖光山色宝塔水_(非企业商用)",
+      "name": "生成素材 · 湖光山色宝塔（超宽横幅）",
       "type": "image",
       "group": "generated",
-      "category": "generated",
-      "description": "从 08-Assets/personal 登记的本地图片素材。",
+      "category": "生成素材",
+      "description": "6048×2007 超宽实拍风景：晴朗蓝天白云下，湖面开阔、对岸连绵青山，正中山顶立着一座红褐色小塔，前景是浅蓝水面，右侧有零星船只。",
       "tags": [
-        "generated"
+        "generated",
+        "风景",
+        "湖",
+        "山",
+        "宝塔",
+        "蓝天",
+        "超宽横幅",
+        "实拍"
       ],
       "status": "draft",
       "preview": {
@@ -7135,7 +8936,23 @@
       "source": {
         "path": "generated/摄图网_702273749_晴朗天气下湖光山色宝塔水_(非企业商用).jpg"
       },
-      "notes": ""
+      "notes": "",
+      "visual": {
+        "summary": "6048×2007 超宽实拍风景：晴朗蓝天白云下，湖面开阔、对岸连绵青山，正中山顶立着一座红褐色小塔，前景是浅蓝水面，右侧有零星船只。",
+        "keywords": [
+          "风景",
+          "湖",
+          "山",
+          "宝塔",
+          "蓝天",
+          "超宽横幅",
+          "实拍"
+        ],
+        "usage": "超宽横幅底图、片尾/转场远景、需要真实风景对比的镜头；注意与插画风角色不同调",
+        "textInImage": "",
+        "by": "ai-vision",
+        "updatedAt": "2026-12-04"
+      }
     }
   ]
 }
