@@ -543,7 +543,10 @@
 }
 
 /* 第三方外层写死 p-[1px]，实心面板把光点全遮住；这里把缝撑到 12px，
-   画廊按 0.46 倍缩放后仍有约 5px 的亮边，光点绕边才看得出来。 */
+   画廊按 0.46 倍缩放后仍有约 5px 的亮边，光点绕边才看得出来。
+   border-0 去的是 <button> 的 UA 默认 2px outset 边框——它和圆角一起塌成直角矩形的主因。 */
 .uim-mb-frame {
   padding: 12px !important;
+  border: 0 !important;
+  border-radius: 9999px;
 }

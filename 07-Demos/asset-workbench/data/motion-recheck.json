@@ -7,7 +7,7 @@
   {
     "name": "流光描边",
     "state": "在动",
-    "evidence": "光点 transform 99.6 → 26.2（700 ms）；外层留白 12px 后橙色光斑可见（.qa/border-a.png）。"
+    "evidence": "光点 transform 99.6 → 26.2（700 ms）；外层改为胶囊形（borderRadius 透传 + border-0）后不再是直角矩形，橙色光斑沿胶囊边缘绕行（.qa/border-a.png）。"
   },
   {
     "name": "聚光卡片",
@@ -92,7 +92,7 @@
   {
     "name": "列表逐条进入",
     "state": "需点击",
-    "evidence": "静止与悬停均无变化，点击后列表重新逐条进入。"
+    "evidence": "4 条全部可见并逐条弹入；此前只显示 1 条是 stagger 单位传错（组件要秒，传了 70），已改为 ms/1000。"
   },
   {
     "name": "悬停卡片组",

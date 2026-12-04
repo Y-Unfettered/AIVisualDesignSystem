@@ -137,14 +137,17 @@ export function MovingBorderDemo({ params, playToken }: UiMotionComponentProps) 
           duration={num(params.duration, 3200)}
           /* 第三方外层默认 p-[1px]：光点全被内层实心面板盖住，只在 1px 缝里露出一条，
              画廊缩到 0.46 倍后等于看不见。沿用固定类名把缝加宽（见 ui-motion.css 的 .uim-mb-frame）。 */
-          containerClassName="flex items-center justify-center uim-mb uim-mb-frame !h-auto !w-auto !min-w-[460px]"
+          containerClassName="flex items-center justify-center uim-mb uim-mb-frame !h-auto !w-auto !min-w-[460px] border-0"
           /* 第三方默认是 w-40 h-16（160×64）的窄按钮，中文标签会被 overflow-hidden 切掉；
              这里把尺寸放开，让光点有足够的周长跑，标签也放得下。 */
           className="h-auto w-auto min-w-[420px] whitespace-nowrap bg-[#15191f] text-[#f2f4f7] border-neutral-700 text-[22px] px-14 py-7"
           /* 原来是运行时拼出来的 `bg-[radial-gradient(${color}_40%,transparent_60%)]`：Tailwind 扫不到动态字符串，
              类根本不会生成，光点没有背景色就等于看不见。改成固定类名 + CSS 变量传色。 */
           borderClassName="uim-mb-glow"
-          style={{ "--uim-mb-color": text(params.color, "#ff8a3d") }}
+          /* 注意：第三方内部是 `<Component style={{ borderRadius }} {...otherProps}>`，我们传的 style 会整体覆盖它，
+             不把 borderRadius 一起带上，外层就变成直角 + 浏览器默认 2px 边框的矩形。
+             radius 用 9999px（胶囊），与内层 calc(9999px * 0.96) 的形状保持同心。 */
+          style={{ "--uim-mb-color": text(params.color, "#ff8a3d"), borderRadius: "9999px" }}
         >
           {text(params.label, "流光沿边走")}
         </MovingBorderButton>
