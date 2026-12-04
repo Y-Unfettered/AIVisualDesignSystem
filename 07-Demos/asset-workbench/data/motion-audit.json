@@ -1,0 +1,427 @@
+{
+  "checkedAt": "2026-12-04T10:50:46.604Z",
+  "method": "screenshot-diff",
+  "total": 59,
+  "counts": {
+    "在动": 48,
+    "需悬停": 3,
+    "需点击": 3,
+    "静止": 4,
+    "无画廊入口": 1
+  },
+  "results": [
+    {
+      "name": "编辑内容共创计划",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "编辑内容共创计划",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "编辑内容共创计划",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "CardWallDrift",
+      "state": "需悬停",
+      "moved": false,
+      "hover": true,
+      "click": false
+    },
+    {
+      "name": "Checklist",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "StepTimeline",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "CaptionTrack",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "ChapterBar",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "PinBoard",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "FocusCard",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "Terminal3D",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "VersusCard",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "TermCard",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "UICallout",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "PunchPill",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "QuoteLockup",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "EntityChips",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "PopupBook",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "DonutSplit",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "GrowthBars",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "GrowthCurve",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "Odometer",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "RadarProfile",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "RankBars",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "RingMetric",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "WaffleFill",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "WaterfallBridge",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "BlurText",
+      "state": "需点击",
+      "moved": false,
+      "hover": true,
+      "click": true
+    },
+    {
+      "name": "TypeShift",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "StatProof",
+      "state": "需悬停",
+      "moved": false,
+      "hover": true,
+      "click": false
+    },
+    {
+      "name": "3D 倾斜卡片",
+      "state": "需悬停",
+      "moved": false,
+      "hover": true,
+      "click": false
+    },
+    {
+      "name": "词翻转",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "词轮换",
+      "state": "静止",
+      "moved": false,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "磁吸按钮",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "顶部聚光",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "故障标题",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "光束",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "光泽掠过",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "滚动条",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "呼吸点阵",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "机械键盘",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "极光背景",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "解码文字",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "聚光卡片",
+      "state": "静止",
+      "moved": false,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "列表逐条进入",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "流光描边",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "流光文字",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "流星",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "模糊聚焦",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "数据雨",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "无缝跑马灯",
+      "state": "需点击",
+      "moved": false,
+      "hover": false,
+      "click": true
+    },
+    {
+      "name": "无限卡片",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "星轨描边",
+      "state": "需点击",
+      "moved": false,
+      "hover": false,
+      "click": true
+    },
+    {
+      "name": "悬停卡片组",
+      "state": "静止",
+      "moved": false,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "硬偏移按钮",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "终端打字",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "逐词淡入",
+      "state": "在动",
+      "moved": true,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "逐字上浮",
+      "state": "静止",
+      "moved": false,
+      "hover": false,
+      "click": false
+    },
+    {
+      "name": "Dock 放大",
+      "state": "无画廊入口"
+    }
+  ],
+  "errors": [
+    "`NaN` is an invalid value for the `%s` css style property. opacity"
+  ]
+}

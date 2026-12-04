@@ -1,0 +1,472 @@
+{
+  "checkedAt": "2026-12-04",
+  "total": 58,
+  "verified": 58,
+  "unverified": [],
+  "rows": [
+    {
+      "id": "component.ai-chat-dialog",
+      "name": "AI 对话对话框",
+      "site": "AIVisualDesignSystem",
+      "originalName": "AI 对话对话框",
+      "pageUrl": "",
+      "verified": true
+    },
+    {
+      "id": "component.finder",
+      "name": "Finder 文件窗口",
+      "site": "AIVisualDesignSystem",
+      "originalName": "Finder 文件窗口",
+      "pageUrl": "",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-animated-list",
+      "name": "列表逐条进入",
+      "site": "React Bits",
+      "originalName": "AnimatedList",
+      "pageUrl": "https://reactbits.dev/components/animated-list",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-aurora",
+      "name": "极光背景",
+      "site": "Aceternity UI",
+      "originalName": "Aurora Background",
+      "pageUrl": "https://ui.aceternity.com/components/aurora-background",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-beams",
+      "name": "光束",
+      "site": "Aceternity UI",
+      "originalName": "Background Beams",
+      "pageUrl": "https://ui.aceternity.com/components/background-beams",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-blur-text",
+      "name": "模糊聚焦",
+      "site": "React Bits",
+      "originalName": "BlurText",
+      "pageUrl": "https://reactbits.dev/text-animations/blur-text",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-card-hover-group",
+      "name": "悬停卡片组",
+      "site": "Aceternity UI",
+      "originalName": "Card Hover Effect",
+      "pageUrl": "https://ui.aceternity.com/components/card-hover-effect",
+      "verified": true
+    },
+    {
+      "id": "motion.card-wall-drift",
+      "name": "CardWallDrift",
+      "site": "AIVisualDesignSystem",
+      "originalName": "CardWallDrift",
+      "pageUrl": "",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-data-rain",
+      "name": "数据雨",
+      "site": "CYBR//UI",
+      "originalName": "Data Rain",
+      "pageUrl": "https://cybr-ui.com/docs/components/data-rain",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-decrypted-text",
+      "name": "解码文字",
+      "site": "React Bits",
+      "originalName": "DecryptedText",
+      "pageUrl": "https://reactbits.dev/text-animations/decrypted-text",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-dock",
+      "name": "Dock 放大",
+      "site": "React Bits",
+      "originalName": "Dock",
+      "pageUrl": "https://reactbits.dev/components/dock",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-dot-grid",
+      "name": "呼吸点阵",
+      "site": "React Bits",
+      "originalName": "DotGrid",
+      "pageUrl": "https://reactbits.dev/backgrounds/dot-grid",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-flip-words",
+      "name": "词翻转",
+      "site": "Aceternity UI",
+      "originalName": "Flip Words",
+      "pageUrl": "https://ui.aceternity.com/components/flip-words",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-glare-hover",
+      "name": "光泽掠过",
+      "site": "React Bits",
+      "originalName": "GlareHover",
+      "pageUrl": "https://reactbits.dev/animations/glare-hover",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-glitch-heading",
+      "name": "故障标题",
+      "site": "CYBR//UI",
+      "originalName": "Glitch Heading",
+      "pageUrl": "https://cybr-ui.com/docs/components/glitch-heading",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-hard-offset-button",
+      "name": "硬偏移按钮",
+      "site": "CYBR//UI",
+      "originalName": "Hard-Offset Button",
+      "pageUrl": "https://cybr-ui.com/docs/components/hard-offset-button",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-infinite-cards",
+      "name": "无限卡片",
+      "site": "Aceternity UI",
+      "originalName": "Infinite Moving Cards",
+      "pageUrl": "https://ui.aceternity.com/components/infinite-moving-cards",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-keyboard",
+      "name": "机械键盘",
+      "site": "Aceternity UI",
+      "originalName": "Keyboard Demo",
+      "pageUrl": "https://ui.aceternity.com/components/keyboard",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-logo-loop",
+      "name": "无缝跑马灯",
+      "site": "React Bits",
+      "originalName": "LogoLoop",
+      "pageUrl": "https://reactbits.dev/animations/logo-loop",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-magnet",
+      "name": "磁吸按钮",
+      "site": "React Bits",
+      "originalName": "Magnet",
+      "pageUrl": "https://reactbits.dev/animations/magnet",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-meteors",
+      "name": "流星",
+      "site": "Aceternity UI",
+      "originalName": "Meteors",
+      "pageUrl": "https://ui.aceternity.com/components/meteors",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-moving-border",
+      "name": "流光描边",
+      "site": "Aceternity UI",
+      "originalName": "Moving Border",
+      "pageUrl": "https://ui.aceternity.com/components/moving-border",
+      "verified": true
+    },
+    {
+      "id": "motion.popup-book",
+      "name": "PopupBook",
+      "site": "AIVisualDesignSystem",
+      "originalName": "PopupBook",
+      "pageUrl": "",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-rotating-text",
+      "name": "词轮换",
+      "site": "React Bits",
+      "originalName": "RotatingText",
+      "pageUrl": "https://reactbits.dev/text-animations/rotating-text",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-shiny-text",
+      "name": "流光文字",
+      "site": "React Bits",
+      "originalName": "ShinyText",
+      "pageUrl": "https://reactbits.dev/text-animations/shiny-text",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-split-text",
+      "name": "逐字上浮",
+      "site": "React Bits",
+      "originalName": "SplitText",
+      "pageUrl": "https://reactbits.dev/text-animations/split-text",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-spotlight-card",
+      "name": "聚光卡片",
+      "site": "React Bits",
+      "originalName": "SpotlightCard",
+      "pageUrl": "https://reactbits.dev/components/spotlight-card",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-spotlight",
+      "name": "顶部聚光",
+      "site": "Aceternity UI",
+      "originalName": "Spotlight",
+      "pageUrl": "https://ui.aceternity.com/components/spotlight",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-star-border",
+      "name": "星轨描边",
+      "site": "React Bits",
+      "originalName": "StarBorder",
+      "pageUrl": "https://reactbits.dev/animations/star-border",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-text-generate",
+      "name": "逐词淡入",
+      "site": "Aceternity UI",
+      "originalName": "Text Generate Effect",
+      "pageUrl": "https://ui.aceternity.com/components/text-generate-effect",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-ticker-marquee",
+      "name": "滚动条",
+      "site": "CYBR//UI",
+      "originalName": "Ticker Marquee",
+      "pageUrl": "https://cybr-ui.com/docs/components/ticker-marquee",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-tilt-card",
+      "name": "3D 倾斜卡片",
+      "site": "Aceternity UI",
+      "originalName": "3d Card",
+      "pageUrl": "https://ui.aceternity.com/components/3d-card-effect",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-typewriter-terminal",
+      "name": "终端打字",
+      "site": "CYBR//UI",
+      "originalName": "Typewriter Terminal",
+      "pageUrl": "https://cybr-ui.com/docs/components/typewriter-terminal",
+      "verified": true
+    },
+    {
+      "id": "motion.blur-text",
+      "name": "BlurText",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "BlurText",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/BlurText.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.caption-track",
+      "name": "CaptionTrack",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "CaptionTrack",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/CaptionTrack.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.chapter-bar",
+      "name": "ChapterBar",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "ChapterBar",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/ChapterBar.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.checklist",
+      "name": "Checklist",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "Checklist",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/Checklist.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.donut-split",
+      "name": "DonutSplit",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "DonutSplit",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/narrative/DonutSplit.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.entity-chips",
+      "name": "EntityChips",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "EntityChips",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/EntityChips.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.focus-card",
+      "name": "FocusCard",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "FocusCard",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/FocusCard.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.growth-bars",
+      "name": "GrowthBars",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "GrowthBars",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/narrative/GrowthBars.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.growth-curve",
+      "name": "GrowthCurve",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "GrowthCurve",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/GrowthCurve.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.odometer",
+      "name": "Odometer",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "Odometer",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/Odometer.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.pin-board",
+      "name": "PinBoard",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "PinBoard",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/PinBoard.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.punch-pill",
+      "name": "PunchPill",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "PunchPill",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/PunchPill.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.quote-lockup",
+      "name": "QuoteLockup",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "QuoteLockup",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/QuoteLockup.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.radar-profile",
+      "name": "RadarProfile",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "RadarProfile",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/narrative/RadarProfile.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.rank-bars",
+      "name": "RankBars",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "RankBars",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/RankBars.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.ring-metric",
+      "name": "RingMetric",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "RingMetric",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/RingMetric.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.stat-proof",
+      "name": "StatProof",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "StatProof",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/StatProof.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.step-timeline",
+      "name": "StepTimeline",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "StepTimeline",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/StepTimeline.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.term-card",
+      "name": "TermCard",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "TermCard",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/TermCard.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.terminal-3d",
+      "name": "Terminal3D",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "Terminal3D",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/Terminal3D.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.type-shift",
+      "name": "TypeShift",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "TypeShift",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/TypeShift.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.ui-callout",
+      "name": "UICallout",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "UICallout",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/UICallout.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.versus-card",
+      "name": "VersusCard",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "VersusCard",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/VersusCard.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.waffle-fill",
+      "name": "WaffleFill",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "WaffleFill",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/narrative/WaffleFill.tsx",
+      "verified": true
+    },
+    {
+      "id": "motion.waterfall-bridge",
+      "name": "WaterfallBridge",
+      "site": "jeszhou/overlay-studio",
+      "originalName": "WaterfallBridge",
+      "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/narrative/WaterfallBridge.tsx",
+      "verified": true
+    }
+  ]
+}

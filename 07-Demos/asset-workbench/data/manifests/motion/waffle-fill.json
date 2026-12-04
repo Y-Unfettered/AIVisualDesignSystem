@@ -272,7 +272,13 @@
     "project": "jeszhou/overlay-studio",
     "version": "本地副本（未获取 commit/tag）",
     "url": "https://github.com/jeszhou/overlay-studio",
-    "path": "08-Third-Party/OverlayStudioFree/effects/"
+    "path": "08-Third-Party/OverlayStudioFree/effects/hud/narrative/WaffleFill.tsx",
+    "site": "jeszhou/overlay-studio",
+    "originalName": "WaffleFill",
+    "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/narrative/WaffleFill.tsx",
+    "verified": true,
+    "repoFile": "motion-playground/src/effects/hud/narrative/WaffleFill.tsx",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.waffle-fill",
   "recommendedUse": "适合「数据指标」场景；参数与默认值以第三方组件声明为准。",

@@ -221,9 +221,16 @@
   },
   "source": {
     "project": "React Bits",
-    "url": "https://www.reactbits.dev/",
+    "url": "https://reactbits.dev/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "React Bits",
+    "originalName": "DotGrid",
+    "registry": "DotGrid-TS-CSS",
+    "registryUrl": "https://reactbits.dev/r/DotGrid-TS-CSS.json",
+    "verified": true,
+    "pageUrl": "https://reactbits.dev/backgrounds/dot-grid",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-dot-grid",
   "recommendedUse": "技术感 hero 背景、可交互展示区；适合演示“有生命”的界面。",

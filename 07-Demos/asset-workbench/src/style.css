@@ -1171,6 +1171,27 @@ html.aw-gallery-open .aw-toast {
   margin: 8px 0 0;
 }
 
+/* AI 复刻提示词：两个复制入口 */
+.aw-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.aw-prompt-foot {
+  font-size: 11px;
+  color: var(--aw-muted);
+  margin: 8px 0 0;
+}
+
+.aw-chip-warn {
+  margin-left: 6px;
+  background: var(--aw-warn-soft);
+  color: var(--aw-warn);
+  border: 1px solid #efd9b4;
+}
+
 /* ================= 参数检查器 ================= */
 
 .aw-inspector {

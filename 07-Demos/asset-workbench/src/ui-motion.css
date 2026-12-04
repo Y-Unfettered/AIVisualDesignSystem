@@ -508,3 +508,42 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ── 第三方组件依赖的 Tailwind 动画工具类 ──────────────────────────────
+   这些类原本由站点自己的 tailwind theme 提供（@theme 里声明 --animate-*），
+   工作台不是 Tailwind 工程，缺一个类就等于那段动效永远不动。实测：无限卡片
+   的容器带 animate-scroll，但计算样式 animationName 为 none，所以卡片一直静止。 */
+@keyframes aw-scroll-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+
+.animate-scroll {
+  animation: aw-scroll-x var(--animation-duration, 40s) linear infinite;
+}
+
+/* 站点写法是 hover:[animation-play-state:paused]，任意值变体在非 Tailwind 环境无效，这里显式补 */
+.animate-scroll:hover,
+.animate-scroll:focus-within {
+  animation-play-state: paused;
+}
+
+/* 流光描边的光点：色值走 CSS 变量，类名固定，Tailwind 才扫得到；
+   之前用运行时拼接的 bg-[radial-gradient(...)] 永远不生成，光点等于隐形。 */
+.uim-mb-glow {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(var(--uim-mb-color, #ff8a3d) 40%, transparent 60%);
+  opacity: 0.9;
+  filter: drop-shadow(0 0 22px var(--uim-mb-color, #ff8a3d));
+}
+
+/* 第三方外层写死 p-[1px]，实心面板把光点全遮住；这里把缝撑到 12px，
+   画廊按 0.46 倍缩放后仍有约 5px 的亮边，光点绕边才看得出来。 */
+.uim-mb-frame {
+  padding: 12px !important;
+}

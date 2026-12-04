@@ -274,7 +274,13 @@
   "source": {
     "project": "AIVisualDesignSystem",
     "version": "0.2.0",
-    "path": "07-Demos/asset-workbench/src/assets/card-wall-drift/"
+    "path": "07-Demos/asset-workbench/src/assets/card-wall-drift/",
+    "site": "AIVisualDesignSystem",
+    "originalName": "CardWallDrift",
+    "pageUrl": "",
+    "verified": true,
+    "checkedAt": "2026-12-04",
+    "note": "项目自有资产，无外部来源页面"
   },
   "variantsDir": "data/variants/motion.card-wall-drift",
   "recommendedUse": "适合作品集、发布页、提案封面的背景动效；文案可整套替换成项目自身内容。不要在其上承载需要逐条阅读或点击的内容。",

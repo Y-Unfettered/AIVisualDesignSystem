@@ -205,7 +205,13 @@
     "project": "jeszhou/overlay-studio",
     "version": "本地副本（未获取 commit/tag）",
     "url": "https://github.com/jeszhou/overlay-studio",
-    "path": "08-Third-Party/OverlayStudioFree/effects/"
+    "path": "08-Third-Party/OverlayStudioFree/effects/hud/PunchPill.tsx",
+    "site": "jeszhou/overlay-studio",
+    "originalName": "PunchPill",
+    "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/PunchPill.tsx",
+    "verified": true,
+    "repoFile": "motion-playground/src/effects/hud/PunchPill.tsx",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.punch-pill",
   "recommendedUse": "适合「金句观点」场景；参数与默认值以第三方组件声明为准。",

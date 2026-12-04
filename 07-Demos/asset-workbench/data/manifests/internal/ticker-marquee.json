@@ -126,7 +126,14 @@
     "project": "CYBR//UI",
     "url": "https://cybr-ui.com/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "CYBR//UI",
+    "originalName": "Ticker Marquee",
+    "registry": "ticker-marquee",
+    "registryUrl": "https://cybr-ui.com/r/ticker-marquee.json",
+    "verified": true,
+    "pageUrl": "https://cybr-ui.com/docs/components/ticker-marquee",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-ticker-marquee",
   "recommendedUse": "公告、活动信息、关键词带。",

@@ -135,9 +135,16 @@
   },
   "source": {
     "project": "React Bits",
-    "url": "https://www.reactbits.dev/",
+    "url": "https://reactbits.dev/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "React Bits",
+    "originalName": "AnimatedList",
+    "registry": "AnimatedList-TS-CSS",
+    "registryUrl": "https://reactbits.dev/r/AnimatedList-TS-CSS.json",
+    "verified": true,
+    "pageUrl": "https://reactbits.dev/components/animated-list",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-animated-list",
   "recommendedUse": "通知中心、功能清单、步骤列表。",

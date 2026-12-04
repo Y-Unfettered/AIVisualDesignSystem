@@ -111,7 +111,14 @@
     "project": "CYBR//UI",
     "url": "https://cybr-ui.com/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "CYBR//UI",
+    "originalName": "Glitch Heading",
+    "registry": "glitch-heading",
+    "registryUrl": "https://cybr-ui.com/r/glitch-heading.json",
+    "verified": true,
+    "pageUrl": "https://cybr-ui.com/docs/components/glitch-heading",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-glitch-heading",
   "recommendedUse": "赛博朋克与故障艺术主视觉、活动页标题、视频里的信号中断画面。",

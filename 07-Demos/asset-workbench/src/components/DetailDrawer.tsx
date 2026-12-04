@@ -8,6 +8,7 @@ import { resolveComponent } from "../lib/componentRegistry";
 import { assetFileUrl } from "../lib/store";
 import { ASSET_TYPE_LABEL } from "../lib/assets";
 import { STATUS_LABEL, type AssetManifest, type AssetStatus, type Variant } from "../lib/types";
+import { buildVideoPrompt, buildWebPrompt, copyText } from "../lib/prompt";
 
 interface Props {
   asset: AssetManifest;
@@ -36,6 +37,7 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
         ? `data/manifests/internal/${legacyId}.json`
         : `data/manifests/${asset.type}/${asset.id.replace(`${asset.type}.`, "")}.json`;
   const [markOpen, setMarkOpen] = useState(false);
+  const [copied, setCopied] = useState<"web" | "video" | null>(null);
   const [form, setForm] = useState({
     status: asset.status as AssetStatus,
     project: asset.source?.project || "",
@@ -232,29 +234,54 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
           <section>
             <h3>来源与版本</h3>
             <dl className="aw-kv">
-              <dt>来源项目</dt>
-              <dd>{asset.source?.project || "未登记"}</dd>
-              <dt>来源版本</dt>
-              <dd>{asset.source?.version || "未登记"}</dd>
-              {asset.source?.url ? (
+              <dt>来源站点</dt>
+              <dd>{asset.source?.site || asset.source?.project || "未登记"}</dd>
+              <dt>站点内原名</dt>
+              <dd>{asset.source?.originalName || "未登记"}</dd>
+              {asset.source?.pageUrl ? (
                 <>
-                  <dt>来源链接</dt>
+                  <dt>精确页面</dt>
                   <dd>
-                    <a href={asset.source.url} target="_blank" rel="noreferrer">
-                      {asset.source.url}
+                    <a href={asset.source.pageUrl} target="_blank" rel="noreferrer">
+                      {asset.source.pageUrl}
+                    </a>
+                    {asset.source.verified === false ? <span className="aw-chip aw-chip-warn">待复核</span> : null}
+                  </dd>
+                </>
+              ) : (
+                <>
+                  <dt>精确页面</dt>
+                  <dd className="aw-muted">项目自有，无外部页面</dd>
+                </>
+              )}
+              {asset.source?.registryUrl ? (
+                <>
+                  <dt>registry</dt>
+                  <dd>
+                    <a href={asset.source.registryUrl} target="_blank" rel="noreferrer">
+                      {asset.source.registry || asset.source.registryUrl}
                     </a>
                   </dd>
                 </>
               ) : null}
+              <dt>来源版本</dt>
+              <dd>{asset.source?.version || "未登记"}</dd>
               {asset.source?.path ? (
                 <>
-                  <dt>来源路径</dt>
+                  <dt>本地源码</dt>
                   <dd>
                     <code>{asset.source.path}</code>
                   </dd>
                 </>
               ) : null}
+              {asset.source?.checkedAt ? (
+                <>
+                  <dt>核对日期</dt>
+                  <dd>{asset.source.checkedAt}</dd>
+                </>
+              ) : null}
             </dl>
+            {asset.source?.note ? <p className="aw-hint">{asset.source.note}</p> : null}
             {asset.assetMarked ? (
               <p className="aw-hint">这是手动登记的标记，保存在 data/asset-overrides.json，不改动原 manifest。</p>
             ) : null}
@@ -263,6 +290,36 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
                 资产标记
               </button>
             ) : null}
+          </section>
+
+          <section>
+            <h3>AI 复刻提示词</h3>
+            <p className="aw-hint">复制后粘给编码 AI 复刻成网页组件，或粘给视频模型还原这个画面。</p>
+            <div className="aw-prompt-actions">
+              <button
+                type="button"
+                className="aw-btn aw-btn-primary"
+                onClick={async () => {
+                  const ok = await copyText(buildWebPrompt(asset));
+                  setCopied(ok ? "web" : null);
+                  window.setTimeout(() => setCopied(null), 1800);
+                }}
+              >
+                {copied === "web" ? "已复制网页 Prompt" : "复制网页 Prompt"}
+              </button>
+              <button
+                type="button"
+                className="aw-btn aw-btn-ghost"
+                onClick={async () => {
+                  const ok = await copyText(buildVideoPrompt(asset));
+                  setCopied(ok ? "video" : null);
+                  window.setTimeout(() => setCopied(null), 1800);
+                }}
+              >
+                {copied === "video" ? "已复制视频 Prompt" : "复制视频 Prompt"}
+              </button>
+            </div>
+            <p className="aw-prompt-foot">英文正文 + 中文说明行；参数、动效节奏与验收标准都写进去了。</p>
           </section>
 
           {asset.knownIssues?.length ? (

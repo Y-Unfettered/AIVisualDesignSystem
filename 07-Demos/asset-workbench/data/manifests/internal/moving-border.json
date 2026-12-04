@@ -127,7 +127,14 @@
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "Aceternity UI",
+    "originalName": "Moving Border",
+    "registry": "moving-border",
+    "registryUrl": "https://ui.aceternity.com/registry/moving-border.json",
+    "verified": true,
+    "pageUrl": "https://ui.aceternity.com/components/moving-border",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-moving-border",
   "recommendedUse": "深色底主按钮、订阅卡；和星轨描边二选一。",

@@ -235,7 +235,13 @@
     "project": "jeszhou/overlay-studio",
     "version": "本地副本（未获取 commit/tag）",
     "url": "https://github.com/jeszhou/overlay-studio",
-    "path": "08-Third-Party/OverlayStudioFree/effects/"
+    "path": "08-Third-Party/OverlayStudioFree/effects/hud/EntityChips.tsx",
+    "site": "jeszhou/overlay-studio",
+    "originalName": "EntityChips",
+    "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/EntityChips.tsx",
+    "verified": true,
+    "repoFile": "motion-playground/src/effects/hud/EntityChips.tsx",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.entity-chips",
   "recommendedUse": "适合「人物锚定」场景；参数与默认值以第三方组件声明为准。",

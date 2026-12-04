@@ -54,6 +54,22 @@ export interface SourceInfo {
   url?: string;
   version?: string;
   path?: string;
+  /** 站点名（与 project 一致，供分层展示） */
+  site?: string;
+  /** 该动效在来源站点里的原名，如 Infinite Moving Cards */
+  originalName?: string;
+  /** 精确页面链接（已 HTTP 校验）；上游改版失效时保留旧值并标未校验 */
+  pageUrl?: string;
+  /** 第三方 registry slug 与 registry JSON */
+  registry?: string;
+  registryUrl?: string;
+  /** GitHub 类来源的具体文件路径 */
+  repoFile?: string;
+  /** 链接最近一次核对日期 */
+  checkedAt?: string;
+  /** 该条来源信息是否通过校验 */
+  verified?: boolean;
+  note?: string;
 }
 
 export interface TimelineStep {

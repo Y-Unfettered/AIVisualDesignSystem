@@ -178,9 +178,16 @@
   },
   "source": {
     "project": "React Bits",
-    "url": "https://www.reactbits.dev/",
+    "url": "https://reactbits.dev/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "React Bits",
+    "originalName": "GlareHover",
+    "registry": "GlareHover-TS-CSS",
+    "registryUrl": "https://reactbits.dev/r/GlareHover-TS-CSS.json",
+    "verified": true,
+    "pageUrl": "https://reactbits.dev/animations/glare-hover",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-glare-hover",
   "recommendedUse": "会员卡、价格卡、实物感卡片；静态时保持干净。",

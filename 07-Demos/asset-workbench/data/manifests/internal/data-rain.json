@@ -136,7 +136,14 @@
     "project": "CYBR//UI",
     "url": "https://cybr-ui.com/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "CYBR//UI",
+    "originalName": "Data Rain",
+    "registry": "data-rain",
+    "registryUrl": "https://cybr-ui.com/r/data-rain.json",
+    "verified": true,
+    "pageUrl": "https://cybr-ui.com/docs/components/data-rain",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-data-rain",
   "recommendedUse": "赛博/安全主题、AI 终端风首屏。",

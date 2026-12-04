@@ -173,9 +173,16 @@
   },
   "source": {
     "project": "React Bits",
-    "url": "https://www.reactbits.dev/",
+    "url": "https://reactbits.dev/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "React Bits",
+    "originalName": "Dock",
+    "registry": "Dock-TS-CSS",
+    "registryUrl": "https://reactbits.dev/r/Dock-TS-CSS.json",
+    "verified": true,
+    "pageUrl": "https://reactbits.dev/components/dock",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-dock",
   "recommendedUse": "工具入口、桌面式 Web 应用底栏。",

@@ -233,9 +233,16 @@
   },
   "source": {
     "project": "React Bits",
-    "url": "https://www.reactbits.dev/",
+    "url": "https://reactbits.dev/",
     "path": "08-Third-Party/UI-Motion/reactbits/ShinyText.tsx",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "React Bits",
+    "originalName": "ShinyText",
+    "registry": "ShinyText-TS-CSS",
+    "registryUrl": "https://reactbits.dev/r/ShinyText-TS-CSS.json",
+    "verified": true,
+    "pageUrl": "https://reactbits.dev/text-animations/shiny-text",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-shiny-text",
   "recommendedUse": "产品官网首屏标题、价格数字、按钮大标题；深色底上效果最好，浅色底需要把底色字调深。",

@@ -197,9 +197,16 @@
   },
   "source": {
     "project": "React Bits",
-    "url": "https://www.reactbits.dev/",
+    "url": "https://reactbits.dev/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "React Bits",
+    "originalName": "Magnet",
+    "registry": "Magnet-TS-CSS",
+    "registryUrl": "https://reactbits.dev/r/Magnet-TS-CSS.json",
+    "verified": true,
+    "pageUrl": "https://reactbits.dev/animations/magnet",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-magnet",
   "recommendedUse": "落地页主 CTA、作品集入口；适合强调“可点”。",

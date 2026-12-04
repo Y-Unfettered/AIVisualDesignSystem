@@ -227,9 +227,16 @@
   },
   "source": {
     "project": "React Bits",
-    "url": "https://www.reactbits.dev/",
+    "url": "https://reactbits.dev/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "React Bits",
+    "originalName": "SplitText",
+    "registry": "SplitText-TS-CSS",
+    "registryUrl": "https://reactbits.dev/r/SplitText-TS-CSS.json",
+    "verified": true,
+    "pageUrl": "https://reactbits.dev/text-animations/split-text",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-split-text",
   "recommendedUse": "首屏大标题、章节标题、发布会口号；4–14 个字最稳。",

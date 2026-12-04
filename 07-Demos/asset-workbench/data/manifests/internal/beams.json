@@ -121,7 +121,14 @@
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "Aceternity UI",
+    "originalName": "Background Beams",
+    "registry": "background-beams",
+    "registryUrl": "https://ui.aceternity.com/registry/background-beams.json",
+    "verified": true,
+    "pageUrl": "https://ui.aceternity.com/components/background-beams",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-beams",
   "recommendedUse": "深色技术型首屏、架构图背景、发布页。",

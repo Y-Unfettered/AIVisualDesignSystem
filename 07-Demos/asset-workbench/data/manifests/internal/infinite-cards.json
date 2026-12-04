@@ -143,7 +143,14 @@
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "Aceternity UI",
+    "originalName": "Infinite Moving Cards",
+    "registry": "infinite-moving-cards",
+    "registryUrl": "https://ui.aceternity.com/registry/infinite-moving-cards.json",
+    "verified": true,
+    "pageUrl": "https://ui.aceternity.com/components/infinite-moving-cards",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-infinite-cards",
   "recommendedUse": "用户评价、更新日志、功能条；4–8 张最佳。",

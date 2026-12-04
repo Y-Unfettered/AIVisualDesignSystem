@@ -84,7 +84,14 @@
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "Aceternity UI",
+    "originalName": "Card Hover Effect",
+    "registry": "card-hover-effect",
+    "registryUrl": "https://ui.aceternity.com/registry/card-hover-effect.json",
+    "verified": true,
+    "pageUrl": "https://ui.aceternity.com/components/card-hover-effect",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-card-hover-group",
   "recommendedUse": "功能矩阵、案例列表、导航卡片。",

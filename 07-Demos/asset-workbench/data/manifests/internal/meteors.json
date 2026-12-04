@@ -121,7 +121,14 @@
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "Aceternity UI",
+    "originalName": "Meteors",
+    "registry": "meteors",
+    "registryUrl": "https://ui.aceternity.com/registry/meteors.json",
+    "verified": true,
+    "pageUrl": "https://ui.aceternity.com/components/meteors",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-meteors",
   "recommendedUse": "星空、倒计时、活动页的氛围；数量 12–30 较稳。",

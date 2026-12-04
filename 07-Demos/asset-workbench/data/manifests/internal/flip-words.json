@@ -137,7 +137,14 @@
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "Aceternity UI",
+    "originalName": "Flip Words",
+    "registry": "flip-words",
+    "registryUrl": "https://ui.aceternity.com/registry/flip-words.json",
+    "verified": true,
+    "pageUrl": "https://ui.aceternity.com/components/flip-words",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-flip-words",
   "recommendedUse": "SaaS/工具类首屏的“我们做 ___”，3–4 个短词最稳。",

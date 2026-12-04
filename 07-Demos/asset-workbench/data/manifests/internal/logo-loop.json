@@ -162,9 +162,16 @@
   },
   "source": {
     "project": "React Bits",
-    "url": "https://www.reactbits.dev/",
+    "url": "https://reactbits.dev/",
     "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "React Bits",
+    "originalName": "LogoLoop",
+    "registry": "LogoLoop-TS-CSS",
+    "registryUrl": "https://reactbits.dev/r/LogoLoop-TS-CSS.json",
+    "verified": true,
+    "pageUrl": "https://reactbits.dev/animations/logo-loop",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.ui-logo-loop",
   "recommendedUse": "客户 logo、合作伙伴、关键词带。",
