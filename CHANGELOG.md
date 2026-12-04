@@ -114,3 +114,11 @@
 - 修法：新增自包含替身 `src/assets/ui-motion/shims/tabler-icons.tsx`（19 个图标的 SVG 定义落地到项目内，零运行时依赖，outline/filled 两套默认属性与 color/size/stroke/title/className 透传与官方一致），`vite.config.ts` 用精确匹配的 `resolveId` 插件把裸包名改写到替身；不用字符串 alias 是因为它按「等值或前缀 + /」匹配，会把替身内部路径一起改写。
 - `optimizeDeps.exclude` 保留：依赖扫描器读原始源码时仍会看到这个包，排除可避免冷启动时把整包拉进预构建。
 - 验收：`npm run typecheck`、`npm run build` 通过；`#/keyboard-demo` 与动效库「机械键盘」卡片实测 20 个 `svg.tabler-icon` 全部带 path、4 个 filled 变体正常、控制台零报错；资产数仍为 232（组件 2 / 动效 56 / 素材 174），第三方源码零改动。
+
+## 后续更新 — 2026-12-04（工作台首屏瘦身第二批）
+- 首屏请求数 208 → 102，DOMContentLoaded 0.69 s → 0.33 s，资产卡可用 1.19 s → 0.60 s（同机、无头 Chrome、禁缓存）；构建产物从单个 1.48 MB 包拆成 `index` 773 KB + 按需的 `motion` 579 KB、`images` 131 KB。
+- 动效实现按需加载：新增 `src/lib/motionLoader.ts`，`MotionStage` 第一次真正挂载动效时才 `import("../lib/motion")`，加载期间渲染同尺寸空舞台；首屏不再为「动效实现 56 张」这个文案把 56 个实现、约 78 个模块一起拉进来。侧栏与动效库文案改用资产里的 motion 数量。
+- 图片兜底索引按需加载：`store.loadLibrary()` 不再静态 import `data/library/images.json`（205 KB，dev 下膨胀成约 756 KB 的 JS 模块），只在浏览器存储模式、且本地没有已存索引时才动态加载。
+- 资产列表分批渲染：首批 60 张，底部哨兵进入 800px 预取区再追加 60，筛选条件变化时重置；返回列表恢复滚动位置时若目标位置超过已渲染高度，会继续补批次，实测 2400px 位置原样恢复。
+- 初始化接口并行：`initStore` 之后 health 之外的 library / overrides / variants / scenes 四个读取改为 `Promise.all`，任一失败只影响自己那部分。
+- 验收：`npm run typecheck`、`npm run build` 通过；首屏 60 张卡、滚到底 232 张、加载更多提示消失；机械键盘卡片预览 20 个图标与舞台正常；开发画廊打开、播放控件、参数检查器正常，返回列表滚动位置 2400 → 2400；组件库、动效库、素材库（174 张）、场景视图均无控制台报错；第三方源码零改动。

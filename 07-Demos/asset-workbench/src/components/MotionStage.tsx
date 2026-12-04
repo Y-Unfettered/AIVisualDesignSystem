@@ -1,7 +1,8 @@
 // AI署名: 豆包 | 2026-12-02 | 第三方动效卡渲染宿主（自适应缩放、可控时钟与暂停）
+// AI署名: doubao | 2026-12-04 | 动效实现表改为按需加载，加载期间渲染同尺寸空舞台
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentType } from "react";
-import { getEffect } from "../lib/motion";
+import { loadMotionLib } from "../lib/motionLoader";
 
 const STAGE_W = 1920;
 const STAGE_H = 1080;
@@ -29,12 +30,29 @@ interface Props {
  * 个别纯 CSS 动画卡暂停后仍可能有细微残余，本项目已知限制里登记。
  */
 export function MotionStage({ legacyId, params, playToken = 0, playing = true, speed = 1, controlled = false, fit = "contain" }: Props) {
-  const effect = getEffect(legacyId);
+  const [lib, setLib] = useState<typeof import("../lib/motion") | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const effect = lib?.getEffect(legacyId);
   const hostRef = useRef<HTMLDivElement | null>(null);
   const clockOwnerRef = useRef<symbol>(Symbol("motion-clock"));
   const [scale, setScale] = useState(0.25);
   const [clock, setClock] = useState(0);
   const clockRef = useRef(0);
+
+  // 只有真的要渲染动效时才把整套实现拉进来；首屏从此不再带上 78 个动效模块
+  useEffect(() => {
+    let alive = true;
+    loadMotionLib()
+      .then((module) => {
+        if (alive) setLib(module);
+      })
+      .catch(() => {
+        if (alive) setLoadFailed(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const host = hostRef.current;
@@ -111,9 +129,11 @@ export function MotionStage({ legacyId, params, playToken = 0, playing = true, s
   }, [playing, controlled, playToken, legacyId]);
 
   if (!effect) {
+    // 实现表还在路上时先占位，尺寸交给外层 .aw-preview-motion，避免加载完成时卡片跳动
+    if (!lib && !loadFailed) return <div className="aw-stage" ref={hostRef} aria-busy="true" data-stage-loading="true" />;
     return (
       <div className="aw-stage-missing" role="alert">
-        未找到动效实现：{legacyId}。请检查第三方 registry 或重新生成 manifest。
+        {loadFailed ? "动效实现加载失败" : "未找到动效实现"}：{legacyId}。请检查第三方 registry 或重新生成 manifest。
       </div>
     );
   }
