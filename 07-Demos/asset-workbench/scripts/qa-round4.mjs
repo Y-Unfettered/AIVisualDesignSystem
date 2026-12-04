@@ -59,19 +59,20 @@ for (const asset of motions) {
 }
 check("25 张动效均可进入开发画廊", failedGalleries.length === 0, failedGalleries.length ? failedGalleries.join("、") : "25/25 渲染舞台并通过暂停/播放/重播");
 
-await page.goto(`${BASE}/#/scenes`, { waitUntil: "networkidle2" });
+await page.goto(`${BASE}/#/styles`, { waitUntil: "networkidle2" });
 await new Promise((resolve) => setTimeout(resolve, 1000));
-const sceneInfo = await page.evaluate(() => ({
-  note: document.querySelector(".aw-scene-boundary")?.textContent || "",
-  cards: document.querySelectorAll(".aw-scene-card").length,
+const styleInfo = await page.evaluate(() => ({
+  heading: document.querySelector(".aw-title-block h1")?.textContent || "",
+  cards: document.querySelectorAll(".aw-style-card").length,
+  palette: document.querySelectorAll(".aw-style-palette span").length,
 }));
-check("场景边界说明存在", sceneInfo.note.includes("暂不包含动作时间线"), sceneInfo.note.trim());
-check("场景页可正常渲染", sceneInfo.cards >= 0, `${sceneInfo.cards} 个场景`);
+check("风格库页可正常渲染", styleInfo.cards >= 2, `${styleInfo.heading} · ${styleInfo.cards} 张风格卡`);
+check("风格卡带真实色板", styleInfo.palette >= 24, `${styleInfo.palette} 个色块`);
 
 await page.setViewport({ width: 390, height: 844 });
 await new Promise((resolve) => setTimeout(resolve, 500));
 const narrow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
-check("场景页窄屏无横向溢出", narrow.scrollWidth <= narrow.innerWidth, `${narrow.scrollWidth} / ${narrow.innerWidth}`);
+check("风格库窄屏无横向溢出", narrow.scrollWidth <= narrow.innerWidth, `${narrow.scrollWidth} / ${narrow.innerWidth}`);
 
 check("控制台无新增错误", errors.length === 0, errors.length ? errors.join(" | ") : "0 条");
 

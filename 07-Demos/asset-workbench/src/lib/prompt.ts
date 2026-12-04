@@ -1,5 +1,6 @@
 // AI署名: doubao | 2026-12-04 | 生成可投喂 AI 的提示词：网页复刻版与视频画面版（英文正文 + 中文说明行）
-import type { AssetManifest } from "./types";
+// AI署名: doubao | 2026-12-04 | 新增风格 Prompt：把整风格令牌翻成约束说明，供风格库复制
+import type { AssetManifest, StyleRecord } from "./types";
 
 /** 参数一行式描述，给 AI 复刻时定 API 用 */
 function paramLines(asset: AssetManifest): string[] {
@@ -95,6 +96,103 @@ export function buildVideoPrompt(asset: AssetManifest): string {
     `- Hold the final state for the last 0.6 s so it can be cut against.`,
     ``,
     `中文说明：这是「${asset.name}」的镜头描述${src.site ? `（来源 ${src.site}${src.originalName ? ` · ${src.originalName}` : ""}）` : ""}，可直接作为 HyperFrames 的画面提示词。`,
+  ]
+    .filter((line) => line !== "")
+    .join("\n");
+}
+
+/**
+ * 风格 Prompt：把一套风格令牌翻成可直接投喂的约束说明。
+ * 与单个组件的 Prompt 不同，这里只描述「视觉约束」，不描述具体画面内容。
+ */
+export function buildStylePrompt(style: StyleRecord, kind: "web" | "video"): string {
+  const palette = style.palette.map((item) => `${item.key} ${item.hex}`).join(" · ");
+  const sizes = style.typography.sizes.map((item) => `${item.key} ${item.px}px`).join(" · ");
+  const weights = style.typography.weights.map((item) => `${item.key} ${item.weight}`).join(" · ");
+  const shape = style.shape.map((item) => `${item.key} ${item.px}px`).join(" · ");
+  const shadow = style.shadow.map((item) => `${item.key} — ${item.value}${item.use ? `（${item.use}）` : ""}`);
+  const durations = style.motion.durations.map((item) => `${item.key} ${item.ms}ms`).join(" · ");
+  const easings = style.motion.easings.map((item) => `${item.key} ${item.value}`).join(" · ");
+  const header = `${style.name}（${style.slug}）v${style.version}`;
+
+  if (kind === "web") {
+    return [
+      `Build the interface I describe using this visual system as a hard constraint, not as inspiration.`,
+      ``,
+      `STYLE: ${header}`,
+      style.definition ? `INTENT: ${style.definition}` : "",
+      style.usage ? `USE WHEN: ${style.usage}` : "",
+      style.avoid ? `AVOID: ${style.avoid}` : "",
+      ``,
+      `COLOR (exact values, no extra accent colours):`,
+      `- ${palette}`,
+      ``,
+      `TYPOGRAPHY:`,
+      `- Stack: ${style.typography.family.join(", ")}`,
+      sizes ? `- Sizes: ${sizes}` : "",
+      weights ? `- Weights: ${weights}` : "",
+      style.typography.lineHeight ? `- Line height: ${style.typography.lineHeight}` : "",
+      style.typography.rule ? `- Rule: ${style.typography.rule}` : "",
+      ``,
+      shape ? `SHAPE: ${shape}` : "",
+      shadow.length ? `ELEVATION:\n${shadow.map((item) => `- ${item}`).join("\n")}` : "",
+      ``,
+      `MOTION:`,
+      durations ? `- Duration: ${durations}` : "",
+      easings ? `- Easing: ${easings}` : "",
+      style.motion.distance ? `- Travel: ${style.motion.distance}` : "",
+      style.motion.rule ? `- Rule: ${style.motion.rule}` : "",
+      ``,
+      style.css ? `DROP-IN CSS VARIABLES:\n${style.css}` : "",
+      ``,
+      `CONSTRAINTS:`,
+      `- Token names and values are fixed; do not substitute "close enough" colours or radii.`,
+      `- No new shadows, gradients or font families beyond the ones listed.`,
+      `- Respect prefers-reduced-motion: keep a legible static state.`,
+      `- Fonts must stay commercially licensable; never add external font files.`,
+      ``,
+      `中文说明：这是「${style.name}」风格，请把上面的令牌当成硬约束来写界面，不要自行发挥配色、圆角与动效曲线。`,
+    ]
+      .filter((line) => line !== "")
+      .join("\n");
+  }
+
+  const fps = style.motion.fps ? ` · ${style.motion.fps}fps` : "";
+  const stage = style.stage?.width && style.stage?.height ? `${style.stage.width}×${style.stage.height}` : "1920×1080";
+  return [
+    `A look guide for a motion piece. The visual style is locked; the shot content comes from the brief.`,
+    ``,
+    `STYLE: ${header}`,
+    style.definition ? `LOOK: ${style.definition}` : "",
+    style.usage ? `USE WHEN: ${style.usage}` : "",
+    style.avoid ? `DO NOT USE FOR: ${style.avoid}` : "",
+    ``,
+    `PALETTE: ${palette}`,
+    ``,
+    `STAGE: ${stage}, 16:9${stage === "1920×1080" ? "" : ""}.`,
+    style.camera?.rule ? `CAMERA: ${style.camera.rule}` : `CAMERA: locked-off frame; move only between beats.`,
+    ``,
+    `TYPE:`,
+    `- Stack: ${style.typography.family.join(", ")}`,
+    sizes ? `- Sizes: ${sizes}${stage === "1920×1080" ? " (authored at 1920×1080)" : ""}` : "",
+    weights ? `- Weights: ${weights}` : "",
+    style.typography.rule ? `- Rule: ${style.typography.rule}` : "",
+    ``,
+    shape ? `SHAPE: ${shape}` : "",
+    shadow.length ? `LIGHT & EDGE:\n${shadow.map((item) => `- ${item}`).join("\n")}` : "",
+    ``,
+    `MOTION FEEL:`,
+    durations ? `- Duration: ${durations}` : "",
+    easings ? `- Easing: ${easings}` : "",
+    style.motion.rule ? `- Rule: ${style.motion.rule}` : "",
+    fps ? `- Frame rate: ${style.motion.fps}fps${style.motion.holdPattern ? `, hold pattern ${style.motion.holdPattern.join("-")}` : ""}` : "",
+    ``,
+    `CONSTRAINTS:`,
+    `- Palette is closed: no colour outside the list above, no gradients.`,
+    `- Typography stays inside the listed sizes; no display or script faces.`,
+    `- Keep one idea per shot and hold the last frame long enough to cut against.`,
+    ``,
+    `中文说明：这是「${style.name}」的镜头语言，风格层已定，具体画面按你的分镜填。`,
   ]
     .filter((line) => line !== "")
     .join("\n");

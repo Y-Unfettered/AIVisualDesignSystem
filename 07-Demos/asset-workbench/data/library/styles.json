@@ -1,0 +1,511 @@
+{
+  "schemaVersion": "0.1.0",
+  "generatedBy": "scripts/build-styles.mjs",
+  "source": "01-Design-Systems/*/TOKENS.json",
+  "updatedAt": "2026-12-04T12:58:43.646Z",
+  "styles": [
+    {
+      "id": "style.macos-style",
+      "slug": "macOS-Style",
+      "name": "macOS Finder 启发",
+      "label": "macOS Finder 启发",
+      "status": "draft",
+      "version": "0.2.0",
+      "updated": "2026-12-04",
+      "definition": "浅色中性画布 + 柔和侧栏 + 蓝色选择态，靠克制的圆角与一层轻阴影拉开窗口层级。",
+      "keywords": [
+        "桌面应用",
+        "浅色中性",
+        "蓝色选择态",
+        "窗口层级",
+        "文件浏览"
+      ],
+      "usage": "桌面端工具、文件与资产管理器、需要「像原生桌面应用」的界面练习与产品原型。",
+      "avoid": "高饱和品牌表达、强插画消费页、移动端全屏页；也不要用它暗示与 Apple 的官方关系。",
+      "note": "令牌已按 07-Demos/finder 实测补齐字体、阴影与动效基调；视觉验收仍未做，状态保持 Draft。",
+      "verifiedCombos": [],
+      "source": {
+        "reference": "07-Demos/finder/preview.html（本项目自绘的 Finder 启发练习）",
+        "license": "项目自有；不复制 Apple 商标、官方图标与 SF Symbols，不使用任何 Apple 素材文件",
+        "usage": "只取桌面文件管理界面的层级、配色与节奏结论"
+      },
+      "palette": [
+        {
+          "key": "canvas",
+          "hex": "#f5f5f7"
+        },
+        {
+          "key": "surface",
+          "hex": "#ffffff"
+        },
+        {
+          "key": "sidebar",
+          "hex": "#ededf0"
+        },
+        {
+          "key": "line",
+          "hex": "#d9d9df"
+        },
+        {
+          "key": "text",
+          "hex": "#202124"
+        },
+        {
+          "key": "muted",
+          "hex": "#777982"
+        },
+        {
+          "key": "blue",
+          "hex": "#087cff"
+        },
+        {
+          "key": "blueSoft",
+          "hex": "#e5f1ff"
+        },
+        {
+          "key": "trafficRed",
+          "hex": "#ff6259"
+        },
+        {
+          "key": "trafficYellow",
+          "hex": "#ffbf3e"
+        },
+        {
+          "key": "trafficGreen",
+          "hex": "#30c94b"
+        },
+        {
+          "key": "tagText",
+          "hex": "#08733f"
+        },
+        {
+          "key": "tagBg",
+          "hex": "#e3f6eb"
+        }
+      ],
+      "typography": {
+        "family": [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "PingFang SC",
+          "Microsoft YaHei",
+          "Noto Sans SC",
+          "system-ui"
+        ],
+        "sizes": [
+          {
+            "key": "groupLabel",
+            "px": 11
+          },
+          {
+            "key": "meta",
+            "px": 12
+          },
+          {
+            "key": "body",
+            "px": 14
+          },
+          {
+            "key": "crumb",
+            "px": 16
+          },
+          {
+            "key": "title",
+            "px": 24
+          }
+        ],
+        "weights": [
+          {
+            "key": "regular",
+            "weight": 400
+          },
+          {
+            "key": "medium",
+            "weight": 600
+          },
+          {
+            "key": "semibold",
+            "weight": 650
+          },
+          {
+            "key": "bold",
+            "weight": 700
+          }
+        ],
+        "lineHeight": 1.45,
+        "rule": "界面文字只用一套无衬线；字号按 11 / 12 / 14 / 16 / 24 五档，层级靠字重与颜色区分，不额外引入展示体。"
+      },
+      "shape": [
+        {
+          "key": "window",
+          "px": 12
+        },
+        {
+          "key": "card",
+          "px": 10
+        },
+        {
+          "key": "control",
+          "px": 8
+        },
+        {
+          "key": "nav",
+          "px": 7
+        },
+        {
+          "key": "pill",
+          "px": 999
+        }
+      ],
+      "shadow": [
+        {
+          "key": "window",
+          "value": "0 12px 36px #20212418",
+          "use": "主窗口、模态对话框",
+          "derived": false
+        },
+        {
+          "key": "popover",
+          "value": "0 8px 24px #2021241a",
+          "use": "下拉菜单、悬浮卡、气泡",
+          "derived": true
+        }
+      ],
+      "motion": {
+        "durations": [
+          {
+            "key": "fast",
+            "ms": 120
+          },
+          {
+            "key": "base",
+            "ms": 180
+          },
+          {
+            "key": "slow",
+            "ms": 240
+          }
+        ],
+        "easings": [
+          {
+            "key": "standard",
+            "value": "ease-out"
+          },
+          {
+            "key": "panel",
+            "value": "cubic-bezier(0.32, 0.72, 0, 1)"
+          }
+        ],
+        "distance": "位移不超过 8px，不做整屏推拉",
+        "rule": "交互反馈 120–180ms、ease-out；面板进出场用 240ms 的缓入缓出。尊重 prefers-reduced-motion，减弱或去掉非必要动画。",
+        "fps": null,
+        "holdPattern": null
+      },
+      "spacing": [
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "stage": null,
+      "camera": null,
+      "render": null,
+      "fonts": [
+        {
+          "family": "-apple-system / SF Pro Text",
+          "license": "随 macOS 系统授权，仅调用字体名，不打包字体文件",
+          "commercial": "随系统正版授权使用，可商用",
+          "bundled": false,
+          "source": ""
+        },
+        {
+          "family": "Segoe UI",
+          "license": "随 Windows 系统授权，仅调用字体名，不打包字体文件",
+          "commercial": "随系统正版授权使用，可商用",
+          "bundled": false,
+          "source": ""
+        },
+        {
+          "family": "PingFang SC 苹方",
+          "license": "随 macOS / iOS 系统授权，仅调用字体名，不打包字体文件",
+          "commercial": "随系统正版授权使用，可商用",
+          "bundled": false,
+          "source": ""
+        },
+        {
+          "family": "Microsoft YaHei 微软雅黑",
+          "license": "随 Windows 系统授权，仅调用字体名，不打包字体文件",
+          "commercial": "随系统正版授权使用，可商用",
+          "bundled": false,
+          "source": ""
+        },
+        {
+          "family": "Noto Sans SC 思源黑体",
+          "license": "SIL Open Font License 1.1",
+          "commercial": "可免费商用，允许嵌入与再分发（须保留许可与版权声明）",
+          "bundled": false,
+          "source": "https://fonts.google.com/specimen/Noto+Sans+SC"
+        }
+      ],
+      "docs": [
+        {
+          "label": "STYLE.md",
+          "path": "01-Design-Systems/macOS-Style/STYLE.md"
+        },
+        {
+          "label": "TOKENS.json",
+          "path": "01-Design-Systems/macOS-Style/TOKENS.json"
+        },
+        {
+          "label": "TOKENS.css",
+          "path": "01-Design-Systems/macOS-Style/TOKENS.css"
+        },
+        {
+          "label": "USAGE.md",
+          "path": "01-Design-Systems/macOS-Style/USAGE.md"
+        },
+        {
+          "label": "README.md",
+          "path": "01-Design-Systems/macOS-Style/README.md"
+        }
+      ],
+      "css": "/* AI署名: Codex | 2026-12-01 | 定义 Finder 示例视觉令牌 */\n/* AI署名: doubao | 2026-12-04 | 补齐字体栈、字号档、圆角分档、阴影层级与动效基调 */\n:root {\n  /* 颜色 */\n  --canvas: #f5f5f7;\n  --surface: #ffffff;\n  --sidebar: #ededf0;\n  --line: #d9d9df;\n  --text: #202124;\n  --muted: #777982;\n  --blue: #087cff;\n  --blue-soft: #e5f1ff;\n  --traffic-red: #ff6259;\n  --traffic-yellow: #ffbf3e;\n  --traffic-green: #30c94b;\n  --tag-text: #08733f;\n  --tag-bg: #e3f6eb;\n\n  /* 字体：只用系统字族与开源字族，不随项目分发字体文件 */\n  --font-sans: -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", system-ui, sans-serif;\n  --fs-group: 11px;\n  --fs-meta: 12px;\n  --fs-body: 14px;\n  --fs-crumb: 16px;\n  --fs-title: 24px;\n  --lh-base: 1.45;\n  --fw-regular: 400;\n  --fw-medium: 600;\n  --fw-semibold: 650;\n  --fw-bold: 700;\n\n  /* 形状：窗口 > 卡片 > 控件 > 导航 */\n  --radius: 12px;\n  --radius-card: 10px;\n  --radius-sm: 8px;\n  --radius-nav: 7px;\n  --radius-pill: 999px;\n\n  /* 间距 */\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-6: 24px;\n\n  /* 阴影：只有窗口级与浮层级 */\n  --shadow: 0 12px 36px #20212418;\n  --shadow-popover: 0 8px 24px #2021241a;\n\n  /* 动效 */\n  --dur-fast: 120ms;\n  --dur-base: 180ms;\n  --dur-slow: 240ms;\n  --ease-standard: ease-out;\n  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);\n\n  font: var(--fs-body) / var(--lh-base) var(--font-sans);\n  color: var(--text);\n}"
+    },
+    {
+      "id": "style.paper-craft",
+      "slug": "paper-craft",
+      "name": "纸艺定格",
+      "label": "纸艺定格",
+      "status": "draft",
+      "version": "0.1.1",
+      "updated": "2026-12-04",
+      "definition": "奶油纸面 + 厚纸贴片 + 硬投影，12fps 一拍二定格，所有元素都当成手工剪贴的实物。",
+      "keywords": [
+        "纸艺",
+        "定格动画",
+        "剪贴贴片",
+        "暖米色",
+        "手工质感",
+        "讲解视频"
+      ],
+      "usage": "知识讲解、品牌故事、儿童与科普类视频；需要「手工感 + 慢节奏」的画面。",
+      "avoid": "不适合需要精密界面截图、写实摄影或高帧率流畅运动的场景；不要与真实纸材质照片混用。",
+      "note": "颜色、字号、排版硬规则、机位与渲染参数完整，可直接投喂；视觉验收未做，状态为 Draft。",
+      "verifiedCombos": [],
+      "source": {
+        "reference": "https://github.com/nolangz/popup-book-constraints",
+        "license": "none (reference repo has no LICENSE)",
+        "usage": "only motion structure and layout conclusions; all artwork, copy, palette, fonts redrawn in-house"
+      },
+      "palette": [
+        {
+          "key": "ink",
+          "hex": "#1e1a16"
+        },
+        {
+          "key": "cream",
+          "hex": "#f2e9da"
+        },
+        {
+          "key": "sticker",
+          "hex": "#fbf6ec"
+        },
+        {
+          "key": "gray",
+          "hex": "#b3b1ab"
+        },
+        {
+          "key": "grayMid",
+          "hex": "#9b9994"
+        },
+        {
+          "key": "navy",
+          "hex": "#1f3349"
+        },
+        {
+          "key": "gold",
+          "hex": "#d8b25e"
+        },
+        {
+          "key": "world",
+          "hex": "#2f7f76"
+        },
+        {
+          "key": "time",
+          "hex": "#dfa03c"
+        },
+        {
+          "key": "era",
+          "hex": "#d0472f"
+        },
+        {
+          "key": "style",
+          "hex": "#33559f"
+        },
+        {
+          "key": "sound",
+          "hex": "#8a4a86"
+        },
+        {
+          "key": "red",
+          "hex": "#c63a2c"
+        },
+        {
+          "key": "table",
+          "hex": "#5a4231"
+        }
+      ],
+      "typography": {
+        "family": [
+          "Songti SC",
+          "Noto Serif CJK SC",
+          "Source Han Serif SC",
+          "SimSun"
+        ],
+        "sizes": [
+          {
+            "key": "subtitle",
+            "px": 48
+          },
+          {
+            "key": "title",
+            "px": 64
+          },
+          {
+            "key": "body",
+            "px": 34
+          }
+        ],
+        "weights": [
+          {
+            "key": "regular",
+            "weight": 400
+          },
+          {
+            "key": "bold",
+            "weight": 700
+          }
+        ],
+        "lineHeight": null,
+        "rule": "纸面文字只用衬线，几何剪影不用字"
+      },
+      "shape": [],
+      "shadow": [],
+      "motion": {
+        "durations": [
+          {
+            "key": "beat",
+            "ms": 83
+          },
+          {
+            "key": "hold",
+            "ms": 167
+          }
+        ],
+        "easings": [
+          {
+            "key": "standard",
+            "value": "steps(1, end)"
+          }
+        ],
+        "distance": "",
+        "rule": "12fps 一拍二定格：每个动作两帧一停，不用平滑补间；段落之间靠机位挪动换气",
+        "fps": 12,
+        "holdPattern": [
+          1,
+          1,
+          2
+        ]
+      },
+      "spacing": [],
+      "stage": {
+        "width": 1920,
+        "height": 1080,
+        "fov": 28,
+        "safeMargin": 80
+      },
+      "camera": {
+        "type": "perspective",
+        "distRange": [
+          9.4,
+          12.5
+        ],
+        "elevRange": [
+          18,
+          31
+        ],
+        "azimRange": [
+          -24,
+          19
+        ],
+        "rule": "固定机位为主，只在段落之间挪机位；不连续飞行"
+      },
+      "render": {
+        "fps": 12,
+        "holdPattern": [
+          1,
+          1,
+          2
+        ],
+        "jitter": 1,
+        "boil": 0.55,
+        "matter": 1,
+        "flicker": 1,
+        "exposure": 0.88,
+        "vignette": 0.62,
+        "grain": 0.034
+      },
+      "fonts": [
+        {
+          "family": "Songti SC 宋体-简",
+          "license": "随 macOS / iOS 系统授权，仅调用字体名，不打包字体文件",
+          "commercial": "随系统正版授权使用，可商用",
+          "bundled": false,
+          "source": ""
+        },
+        {
+          "family": "SimSun 中易宋体",
+          "license": "随 Windows 系统授权，仅调用字体名，不打包字体文件",
+          "commercial": "随系统正版授权使用，可商用",
+          "bundled": false,
+          "source": ""
+        },
+        {
+          "family": "Noto Serif CJK SC 思源宋体",
+          "license": "SIL Open Font License 1.1",
+          "commercial": "可免费商用，允许嵌入与再分发（须保留许可与版权声明）",
+          "bundled": false,
+          "source": "https://fonts.google.com/noto/specimen/Noto+Serif+SC"
+        },
+        {
+          "family": "Source Han Serif SC 思源宋体（Adobe 版）",
+          "license": "SIL Open Font License 1.1",
+          "commercial": "可免费商用，允许嵌入与再分发（须保留许可与版权声明）",
+          "bundled": false,
+          "source": "https://github.com/adobe-fonts/source-han-serif"
+        }
+      ],
+      "docs": [
+        {
+          "label": "STYLE.md",
+          "path": "01-Design-Systems/paper-craft/STYLE.md"
+        },
+        {
+          "label": "TOKENS.json",
+          "path": "01-Design-Systems/paper-craft/TOKENS.json"
+        },
+        {
+          "label": "TOKENS.css",
+          "path": "01-Design-Systems/paper-craft/TOKENS.css"
+        },
+        {
+          "label": "USAGE.md",
+          "path": "01-Design-Systems/paper-craft/USAGE.md"
+        }
+      ],
+      "css": "/* 纸艺定格 · 设计令牌（AI署名: Claude | 2026-12-02） */\n:root {\n  --pc-ink: #1e1a16;\n  --pc-cream: #f2e9da;\n  --pc-sticker: #fbf6ec;\n  --pc-gray: #b3b1ab;\n  --pc-gray-mid: #9b9994;\n  --pc-navy: #1f3349;\n  --pc-gold: #d8b25e;\n  --pc-world: #2f7f76;\n  --pc-time: #dfa03c;\n  --pc-era: #d0472f;\n  --pc-style: #33559f;\n  --pc-sound: #8a4a86;\n  --pc-red: #c63a2c;\n  --pc-table: #5a4231;\n\n  --pc-stage-w: 1920px;\n  --pc-stage-h: 1080px;\n  --pc-subtitle-size: 48px;\n  --pc-title-size: 64px;\n  --pc-body-size: 34px;\n  --pc-serif: \"Songti SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"SimSun\", serif;\n\n  --pc-fps: 12;\n  --pc-jitter: 1;\n  --pc-boil: 0.55;\n  --pc-matter: 1;\n  --pc-flicker: 1;\n  --pc-exposure: 0.88;\n  --pc-vignette: 0.62;\n  --pc-grain: 0.034;\n}"
+    }
+  ]
+}

@@ -1,16 +1,18 @@
 // AI署名: doubao | 2026-12-04 | 首屏瘦身：初始化接口并行、不再为取动效计数引入整套动效实现、资产卡分批渲染
+// AI署名: doubao | 2026-12-04 | 侧栏「场景 / 组合」换成「风格库」，删掉 scenes 路由与读写
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AssetCard } from "./components/AssetCard";
 import { DetailDrawer } from "./components/DetailDrawer";
 import { Gallery } from "./components/Gallery";
 import { ImageLibrary } from "./components/ImageLibrary";
-import { Scenes } from "./components/Scenes";
+import { Styles } from "./components/Styles";
 import { allTags, applyAssetOverride, mergeAssets, searchAssets, SEEDED_OVERRIDES, type OverrideMap } from "./lib/assets";
 import { initStore, modeLabel, store, type StorageMode } from "./lib/store";
+import { loadStyles } from "./lib/styles";
 import { KeyboardFullDemo } from "./assets/ui-motion/KeyboardFullDemo";
-import type { AssetManifest, AssetType, SceneRecord, Variant } from "./lib/types";
+import type { AssetManifest, AssetType, StyleRecord, Variant } from "./lib/types";
 
-type View = "all" | "component" | "motion" | "library" | "scenes" | "gallery" | "keyboard-demo";
+type View = "all" | "component" | "motion" | "library" | "styles" | "gallery" | "keyboard-demo";
 
 /** 资产卡首屏先渲染这么多张，滚到底部再按批追加 */
 const CARD_PAGE = 60;
@@ -69,7 +71,7 @@ function parseHash(hash: string): Route {
   const value = hash.replace(/^#\//, "") || "all";
   if (value === "keyboard-demo") return { view: "keyboard-demo" };
   if (value.startsWith("gallery/")) return { view: "gallery", assetId: decodeURIComponent(value.slice("gallery/".length)) };
-  if (value === "component" || value === "motion" || value === "library" || value === "scenes") return { view: value };
+  if (value === "component" || value === "motion" || value === "library" || value === "styles") return { view: value };
   return { view: "all" };
 }
 
@@ -78,7 +80,7 @@ const NAV: Array<{ key: View; label: string; sub: string; types?: AssetType[] }>
   { key: "component", label: "组件库", sub: "可参数化界面部件", types: ["component"] },
   { key: "motion", label: "动效库", sub: "本地动效与来源登记", types: ["motion"] },
   { key: "library", label: "素材库", sub: "本地图片与文件索引" },
-  { key: "scenes", label: "场景 / 组合", sub: "组件 + 动效的简单组合" },
+  { key: "styles", label: "风格库", sub: "可复制的视觉约束" },
 ];
 
 export function App() {
@@ -86,7 +88,7 @@ export function App() {
   const [images, setImages] = useState<AssetManifest[]>([]);
   const [overrides, setOverrides] = useState<OverrideMap>(SEEDED_OVERRIDES);
   const [counts, setCounts] = useState<Record<string, number>>({});
-  const [scenes, setScenes] = useState<SceneRecord[]>([]);
+  const [styles, setStyles] = useState<StyleRecord[]>([]);
   const [mode, setMode] = useState<StorageMode>("browser");
   const [ready, setReady] = useState(false);
   const [query, setQuery] = useState("");
@@ -136,18 +138,18 @@ export function App() {
       if (cancelled) return;
       setMode(storageMode);
       // 四个读取互不依赖，并行发起；任何一个失败都只影响自己那部分
-      const [library, saved, variantCounts, sceneList] = await Promise.all([
+      const [library, saved, variantCounts, styleList] = await Promise.all([
         store.loadLibrary().catch(() => null),
         store.loadAssetOverrides().catch(() => null),
         store.countVariants().catch(() => null),
-        store.loadScenes().catch(() => null),
+        loadStyles().catch(() => null),
       ]);
       if (cancelled) return;
       if (library) setImages(library);
       else notify("素材索引读取失败，已使用内置空索引");
       if (saved) setOverrides({ ...SEEDED_OVERRIDES, ...saved });
       if (variantCounts) setCounts(variantCounts);
-      if (sceneList) setScenes(sceneList);
+      if (styleList) setStyles(styleList);
       setReady(true);
     })();
     return () => {
@@ -300,8 +302,8 @@ export function App() {
                 ? assets.length
                 : item.key === "library"
                   ? images.length
-                  : item.key === "scenes"
-                    ? scenes.length
+                  : item.key === "styles"
+                    ? styles.length
                     : assets.filter((asset) => asset.type === (item.types?.[0] || "component")).length;
             const active = route.view === item.key || (item.key === "all" && route.view === "all");
             return (
@@ -341,8 +343,8 @@ export function App() {
             }}
             onToast={notify}
           />
-        ) : route.view === "scenes" ? (
-          <Scenes assets={assets} scenes={scenes} onScenesChange={setScenes} onToast={notify} />
+        ) : route.view === "styles" ? (
+          <Styles items={styles} onToast={notify} />
         ) : (
           <main className="aw-assets">
             <header className="aw-assets-head">

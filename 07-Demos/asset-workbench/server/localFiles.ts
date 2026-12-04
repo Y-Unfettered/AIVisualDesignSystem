@@ -1,4 +1,5 @@
 // AI署名: 豆包 | 2026-12-02 | 新增工作台本地文件 API（变体、素材库、扫描与导入）
+// AI署名: doubao | 2026-12-04 | 移除「场景 / 组合」的 /__wb/scenes 读写接口
 import type { Plugin } from "vite";
 import type { ServerResponse, IncomingMessage } from "node:http";
 import fs from "node:fs/promises";
@@ -491,27 +492,6 @@ export function workbenchFiles(): Plugin {
             res.setHeader("Cache-Control", "no-cache");
             fsSync.createReadStream(abs).pipe(res);
             return;
-          }
-
-          if (route === "/scenes" && method === "GET") {
-            const file = path.join(ctx.dataDir, "scenes.json");
-            try {
-              return sendJson(res, 200, { ok: true, scenes: JSON.parse(await fs.readFile(file, "utf8")).scenes || [] });
-            } catch {
-              return sendJson(res, 200, { ok: true, scenes: [] });
-            }
-          }
-
-          if (route === "/scenes" && method === "POST") {
-            const body = await readBody(req);
-            const scenes = Array.isArray(body?.scenes) ? body.scenes : [];
-            const file = path.join(ctx.dataDir, "scenes.json");
-            await fs.writeFile(
-              file,
-              `${JSON.stringify({ schemaVersion: "0.1.0", updatedAt: new Date().toISOString(), scenes }, null, 2)}\n`,
-              "utf8",
-            );
-            return sendJson(res, 200, { ok: true, scenes });
           }
 
           if (route === "/asset-overrides" && method === "GET") {

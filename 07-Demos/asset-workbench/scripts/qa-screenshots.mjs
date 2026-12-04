@@ -17,7 +17,7 @@ const CASES = [
   { name: "gallery-component", hash: "#/gallery/component.ai-chat-dialog", width: 1440, height: 900 },
   { name: "gallery-component-narrow", hash: "#/gallery/component.ai-chat-dialog", width: 390, height: 844 },
   { name: "library", hash: "#/library", width: 1440, height: 900 },
-  { name: "scenes", hash: "#/scenes", width: 1440, height: 900 },
+  { name: "styles", hash: "#/styles", width: 1440, height: 900 },
 ];
 
 const browser = await puppeteer.connect({ browserURL: "http://127.0.0.1:9222", defaultViewport: null });
