@@ -60,7 +60,8 @@
     { "id": "ui-animated-list", "source": "reactbits", "registry": "AnimatedList-TS-CSS" },
     { "id": "ui-dock", "source": "reactbits", "registry": "Dock-TS-CSS" },
     { "id": "ui-ticker-marquee", "source": "cybr", "registry": "ticker-marquee" },
-    { "id": "ui-keyboard", "source": "aceternity", "registry": "keyboard-demo" }
+    { "id": "ui-keyboard", "source": "aceternity", "registry": "keyboard-demo" },
+    { "id": "ui-card-swap", "source": "reactbits", "registry": "CardSwap-TS-CSS" }
   ],
   "binaryAssets": [
     {

@@ -18,6 +18,7 @@ import {
 import { AuroraDemo, BeamsDemo, DataRainDemo, DotGridDemo, MeteorsDemo, SpotlightBgDemo } from "./background";
 import {
   CardHoverGroupDemo,
+  CardSwapDemo,
   GlareHoverDemo,
   HardOffsetButtonDemo,
   MagnetDemo,
@@ -51,6 +52,7 @@ const COMPONENTS: Record<string, ComponentType<UiMotionComponentProps>> = {
   "ui-magnet": MagnetDemo,
   "ui-moving-border": MovingBorderDemo,
   "ui-tilt-card": TiltCardDemo,
+  "ui-card-swap": CardSwapDemo,
   "ui-card-hover-group": CardHoverGroupDemo,
   "ui-hard-offset-button": HardOffsetButtonDemo,
   "ui-infinite-cards": InfiniteCardsDemo,

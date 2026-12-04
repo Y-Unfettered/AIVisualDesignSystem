@@ -5,6 +5,7 @@ import SpotlightCard from "../../../../../08-Third-Party/UI-Motion/reactbits/Spo
 import StarBorder from "../../../../../08-Third-Party/UI-Motion/reactbits/StarBorder";
 import GlareHover from "../../../../../08-Third-Party/UI-Motion/reactbits/GlareHover";
 import Magnet from "../../../../../08-Third-Party/UI-Motion/reactbits/Magnet/Magnet";
+import CardSwap, { Card as SwapCard } from "../../../../../08-Third-Party/UI-Motion/reactbits/CardSwap";
 import { Button as MovingBorderButton } from "../../../../../08-Third-Party/UI-Motion/aceternity/components/ui/moving-border";
 import { CardBody, CardContainer, CardItem } from "../../../../../08-Third-Party/UI-Motion/aceternity/components/ui/3d-card";
 import { HoverEffect } from "../../../../../08-Third-Party/UI-Motion/aceternity/components/ui/card-hover-effect";
@@ -220,6 +221,65 @@ export function HardOffsetButtonDemo({ params, playToken }: UiMotionComponentPro
     >
       <Replay token={playToken}>
         <HardOffsetButton style={{ fontSize: num(params.size, 17) }}>{text(params.label, "立即执行")}</HardOffsetButton>
+      </Replay>
+    </Frame>
+  );
+}
+
+const SWAP_CARDS = [
+  { tag: "Tokens", title: "设计令牌", body: "颜色、字号、间距统一收口", color: "#ff8a3d" },
+  { tag: "Motion", title: "动效资产", body: "可播放、可调参、可复制口令", color: "#6ea8fe" },
+  { tag: "Pages", title: "页面模板", body: "按场景拼装，直接交付", color: "#5ec4a0" },
+];
+
+export function CardSwapDemo({ params, playToken }: UiMotionComponentProps) {
+  return (
+    <Frame
+      id="ui-card-swap"
+      title="卡片堆叠交换"
+      en="Card Swap"
+      {...CARD_TEXT}
+      hint="自动定时交换；拖拽最上层卡片飞出，或用方向键切换，悬停时牌堆展开"
+      note="React Bits"
+    >
+      <Replay token={playToken}>
+        {/* CardSwap 需要显式高度才有舞台，示例卡片用本地内容，不依赖外网图片 */}
+        <div style={{ height: 420, width: "100%" }}>
+          <CardSwap
+            theme="dark"
+            width={num(params.width, 420)}
+            height={num(params.height, 280)}
+            cardDistance={num(params.cardDistance, 56)}
+            verticalDistance={num(params.verticalDistance, 66)}
+            depth={num(params.depth, 90)}
+            skewAmount={num(params.skewAmount, 6)}
+            visibleCards={num(params.visibleCards, 3)}
+            delay={num(params.delay, 3200)}
+            speed={num(params.speed, 1)}
+            bounce={num(params.bounce, 0.35)}
+            parallax={num(params.parallax, 0.5)}
+            hoverSpread={num(params.hoverSpread, 0.12)}
+            dim={num(params.dim, 0.5)}
+            cardRadius={num(params.cardRadius, 18)}
+            autoplay={params.autoplay !== false}
+            pauseOnHover={params.pauseOnHover !== false}
+            draggable={params.draggable !== false}
+          >
+            {SWAP_CARDS.map((card) => (
+              <SwapCard key={card.title}>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10, height: "100%", padding: 22, boxSizing: "border-box" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span style={{ width: 10, height: 10, borderRadius: 99, background: card.color }} />
+                    <span style={{ fontSize: 12, letterSpacing: 2, textTransform: "uppercase", opacity: 0.6 }}>{card.tag}</span>
+                  </div>
+                  <h4 style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>{card.title}</h4>
+                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, opacity: 0.72 }}>{card.body}</p>
+                  <span style={{ marginTop: "auto", height: 8, width: 96, borderRadius: 99, background: card.color, opacity: 0.85 }} />
+                </div>
+              </SwapCard>
+            ))}
+          </CardSwap>
+        </div>
       </Replay>
     </Frame>
   );

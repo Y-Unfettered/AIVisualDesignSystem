@@ -142,6 +142,12 @@ async function main() {
       replace:
         "import { HugeiconsIcon, type IconSvgElement, CodeIcon, FigmaIcon, File01Icon, FileZipIcon, Folder01Icon, Image01Icon, MusicNote01Icon, Note01Icon, Pdf01Icon, Presentation01Icon, Table01Icon, Video01Icon } from '@/lib/ui-motion-icons';",
     },
+    {
+      name: "CardSwap 的 Hugeicons 分行导入替换为本地最小图标集",
+      pattern: /import \{ HugeiconsIcon \} from '@hugeicons\/react';\nimport \{ BeachIcon, BridgeIcon, CloudIcon, SunsetIcon \} from '@hugeicons\/core-free-icons';/g,
+      replace:
+        "import { HugeiconsIcon, BeachIcon, BridgeIcon, CloudIcon, SunsetIcon } from '@/lib/ui-motion-icons';",
+    },
   ];
   let patchedFiles = 0;
   const walk = (dir) => {

@@ -405,6 +405,20 @@
       "manifest": "data/manifests/internal/card-hover-group.json"
     },
     {
+      "id": "motion.ui-card-swap",
+      "type": "motion",
+      "name": "卡片堆叠交换",
+      "group": "UI 动效",
+      "status": "internal",
+      "tags": [
+        "UI 动效",
+        "卡片与按钮",
+        "3D 浮屏",
+        "逐条落位"
+      ],
+      "manifest": "data/manifests/internal/card-swap.json"
+    },
+    {
       "id": "motion.card-wall-drift",
       "type": "motion",
       "name": "CardWallDrift",

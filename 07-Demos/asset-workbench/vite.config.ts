@@ -60,7 +60,7 @@ export default defineConfig({
       // 第三方 registry 源码用 shadcn 习惯的 @/lib/* 导入，这里只提供最小 shim，不改源码
       "@/lib/utils": path.resolve(here, "src/assets/ui-motion/shims/utils.ts"),
       "@/lib/use-reduced-motion": path.resolve(here, "src/assets/ui-motion/shims/use-reduced-motion.ts"),
-      // Hugeicons 整包预构建会产出 8MB 且解析失败，这里用 12 个线性图标的最小替身
+      // Hugeicons 整包预构建会产出 8MB 且解析失败，这里用 16 个线性图标的最小替身
       "@/lib/ui-motion-icons": path.resolve(here, "src/assets/ui-motion/shims/icons.tsx"),
     },
   },
