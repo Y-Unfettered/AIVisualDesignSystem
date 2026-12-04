@@ -78,6 +78,14 @@ const SITE_LABEL = {
 };
 
 const cache = new Map();
+async function fileExists(p) {
+  try {
+    return (await fs.stat(p)).isFile();
+  } catch {
+    return false;
+  }
+}
+
 async function statusOf(url) {
   if (cache.has(url)) return cache.get(url);
   let code = 0;
@@ -174,6 +182,20 @@ for (const file of files.sort()) {
     next.registry = registry;
     next.registryUrl = entry?.registryUrl || "";
     next.verified = false;
+
+    // 本地源码：落到具体文件，而不是笼统的 08-Third-Party/UI-Motion/ 目录。
+    // registry-meta 的 files 是相对该目录的路径，逐个查在不在盘上。
+    const localFiles = (entry?.files || []).map((f) => `08-Third-Party/UI-Motion/${f}`);
+    const existing = [];
+    for (const rel of localFiles) {
+      if (await fileExists(path.join(repoRoot, rel))) existing.push(rel);
+    }
+    if (existing.length) {
+      // 优先指向组件实现文件（.tsx/.ts），样式文件排在后面
+      const ordered = existing.sort((a, b) => Number(/\.(tsx|ts)$/.test(b)) - Number(/\.(tsx|ts)$/.test(a)));
+      next.path = ordered[0];
+      next.localFiles = ordered;
+    }
 
     let candidates = [];
     if (key === "reactbits") {

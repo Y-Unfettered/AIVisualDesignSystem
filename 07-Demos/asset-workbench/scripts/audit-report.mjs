@@ -27,12 +27,25 @@ const byName = new Map();
 for (const m of manifests) byName.set(m.name, m);
 
 const stateOf = new Map();
-for (const r of audit.results || []) stateOf.set(r.name, r.state);
+const evidenceOf = new Map();
+for (const r of audit.results || []) {
+  stateOf.set(r.name, r.state);
+  if (r.evidence) evidenceOf.set(r.name, r.evidence);
+}
 
 // 人工复核可以覆盖截图判定：截图差分对小尺寸位移、以及指针/环境光驱动的效果会漏判
 const recheckFile = path.join(wbDir, "data", "motion-recheck.json");
 const recheck = await fs.readFile(recheckFile, "utf8").then(JSON.parse).catch(() => []);
-for (const r of recheck) if (r.state) stateOf.set(r.name, r.state);
+for (const r of recheck) {
+  if (r.state) stateOf.set(r.name, r.state);
+  if (r.evidence) evidenceOf.set(r.name, r.evidence);
+}
+
+// 台账字段落地检查：本地源码 / 文档路径是否真实存在
+const fileCheck = await fs
+  .readFile(path.join(wbDir, "data", "asset-file-check.json"), "utf8")
+  .then(JSON.parse)
+  .catch(() => null);
 
 const STATE_NOTE = {
   在动: "循环或进场后持续运动",
@@ -56,15 +69,24 @@ for (const m of manifests) {
     originalName: m.source?.originalName || m.name,
     site: m.source?.site || m.source?.project || "",
     pageUrl: m.source?.pageUrl || "",
+    localPath: m.source?.path || "",
     state,
+    evidence: evidenceOf.get(m.name) || "",
   });
 }
 
-// 审计里出现但 manifest 里没有的（历史重复卡）
+// 审计里出现但 manifest 里没有的（历史重复卡 / 卡片名与实现名不一致的）
 for (const r of audit.results || []) {
   if (seen.has(r.name)) continue;
   seen.add(r.name);
-  rows.push({ name: r.name, originalName: r.name, site: "", pageUrl: "", state: r.state });
+  rows.push({
+    name: r.name,
+    originalName: r.name,
+    site: "",
+    pageUrl: "",
+    state: stateOf.get(r.name) || r.state,
+    evidence: evidenceOf.get(r.name) || "",
+  });
 }
 
 const order = ["在动", "需悬停", "需点击", "静止", "未测", "阶段尺寸异常", "打开失败", "无画廊入口"];
@@ -80,7 +102,7 @@ const md = [
   "",
   `核对时间：${new Date(audit.checkedAt).toLocaleString("zh-CN")}　测量方法：${audit.method || "screenshot-diff"}`,
   "",
-  "方法：逐个动效进开发画廊，对 1920×1080 舞台连续截 4 帧（间隔 620 ms）做像素差分；不动再试指针扫过与点击。",
+  "方法：逐条进开发画廊，指针先移出舞台（否则悬停暂停/跟指针类会假静止），对舞台连截 4 帧（间隔 1.2s）做像素差分；同时比对 DOM 指纹（位置/尺寸/transform/透明度/文本）。仍判静止的再用真实元素悬停与点击复测。",
   "",
   "## 汇总",
   "",
@@ -101,11 +123,29 @@ const md = [
         "",
       ].join("\n")
     : "",
+  fileCheck
+    ? [
+        `## 字段落地核对（${fileCheck.total} 条，异常 ${fileCheck.bad} 条）`,
+        "",
+        "逐条检查 manifest 里的实现文件、来源副本、文档路径是否真实存在于仓库；第三方资产还要有页面链接与站点内原名。",
+        "",
+        fileCheck.bad
+          ? fileCheck.rows
+              .filter((r) => r.problems.length)
+              .map((r) => `- ${r.name}：${r.problems.join(" / ")}`)
+              .join("\n")
+          : "本库 58 条全部通过：实现文件、来源副本、文档路径均存在，第三方资产页面链接与原名齐全。",
+        "",
+      ].join("\n")
+    : "",
   "## 明细",
   "",
-  "| 动效 | 站点内原名 | 来源站点 | 来源页面 | 实测状态 |",
-  "| --- | --- | --- | --- | --- |",
-  ...rows.map((r) => `| ${r.name} | ${r.originalName} | ${r.site} | ${r.pageUrl ? `<${r.pageUrl}>` : "—"} | ${r.state} |`),
+  "| 动效 | 站点内原名 | 来源站点 | 来源页面 | 本地源码 | 实测状态 | 实测证据 |",
+  "| --- | --- | --- | --- | --- | --- | --- |",
+  ...rows.map(
+    (r) =>
+      `| ${r.name} | ${r.originalName} | ${r.site || "—"} | ${r.pageUrl ? `<${r.pageUrl}>` : "—"} | ${r.localPath ? `\`${r.localPath}\`` : "—"} | ${r.state} | ${r.evidence || "—"} |`,
+  ),
   "",
 ].join("\n");
 

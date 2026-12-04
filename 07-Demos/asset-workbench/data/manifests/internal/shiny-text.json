@@ -242,7 +242,11 @@
     "registryUrl": "https://reactbits.dev/r/ShinyText-TS-CSS.json",
     "verified": true,
     "pageUrl": "https://reactbits.dev/text-animations/shiny-text",
-    "checkedAt": "2026-12-04"
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/reactbits/ShinyText.tsx",
+      "08-Third-Party/UI-Motion/reactbits/ShinyText.css"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-shiny-text",
   "recommendedUse": "产品官网首屏标题、价格数字、按钮大标题；深色底上效果最好，浅色底需要把底色字调深。",

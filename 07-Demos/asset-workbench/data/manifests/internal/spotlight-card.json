@@ -177,7 +177,7 @@
   "source": {
     "project": "React Bits",
     "url": "https://reactbits.dev/",
-    "path": "08-Third-Party/UI-Motion/",
+    "path": "08-Third-Party/UI-Motion/reactbits/SpotlightCard.tsx",
     "version": "本地副本（未获取 commit/tag）",
     "site": "React Bits",
     "originalName": "SpotlightCard",
@@ -185,7 +185,11 @@
     "registryUrl": "https://reactbits.dev/r/SpotlightCard-TS-CSS.json",
     "verified": true,
     "pageUrl": "https://reactbits.dev/components/spotlight-card",
-    "checkedAt": "2026-12-04"
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/reactbits/SpotlightCard.tsx",
+      "08-Third-Party/UI-Motion/reactbits/SpotlightCard.css"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-spotlight-card",
   "recommendedUse": "功能卡、价格卡、作品卡；深色底最明显。",

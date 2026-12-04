@@ -226,7 +226,7 @@
   "source": {
     "project": "React Bits",
     "url": "https://reactbits.dev/",
-    "path": "08-Third-Party/UI-Motion/",
+    "path": "08-Third-Party/UI-Motion/reactbits/RotatingText.tsx",
     "version": "本地副本（未获取 commit/tag）",
     "site": "React Bits",
     "originalName": "RotatingText",
@@ -234,7 +234,11 @@
     "registryUrl": "https://reactbits.dev/r/RotatingText-TS-CSS.json",
     "verified": true,
     "pageUrl": "https://reactbits.dev/text-animations/rotating-text",
-    "checkedAt": "2026-12-04"
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/reactbits/RotatingText.tsx",
+      "08-Third-Party/UI-Motion/reactbits/RotatingText.css"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-rotating-text",
   "recommendedUse": "标题里轮换 3–5 个卖点，如“更快 / 更稳 / 更省心”，前面配一句固定前缀。",

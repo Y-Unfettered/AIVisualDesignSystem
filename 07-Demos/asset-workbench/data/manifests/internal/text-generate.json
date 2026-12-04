@@ -137,7 +137,7 @@
   "source": {
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
-    "path": "08-Third-Party/UI-Motion/",
+    "path": "08-Third-Party/UI-Motion/aceternity/components/ui/text-generate-effect.tsx",
     "version": "本地副本（未获取 commit/tag）",
     "site": "Aceternity UI",
     "originalName": "Text Generate Effect",
@@ -145,7 +145,10 @@
     "registryUrl": "https://ui.aceternity.com/registry/text-generate-effect.json",
     "verified": true,
     "pageUrl": "https://ui.aceternity.com/components/text-generate-effect",
-    "checkedAt": "2026-12-04"
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/aceternity/components/ui/text-generate-effect.tsx"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-text-generate",
   "recommendedUse": "AI 产品的回答展示、功能介绍段落、需要“正在生成”的叙事。",

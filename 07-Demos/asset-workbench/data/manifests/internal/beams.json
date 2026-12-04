@@ -120,7 +120,7 @@
   "source": {
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
-    "path": "08-Third-Party/UI-Motion/",
+    "path": "08-Third-Party/UI-Motion/aceternity/components/ui/background-beams.tsx",
     "version": "本地副本（未获取 commit/tag）",
     "site": "Aceternity UI",
     "originalName": "Background Beams",
@@ -128,7 +128,10 @@
     "registryUrl": "https://ui.aceternity.com/registry/background-beams.json",
     "verified": true,
     "pageUrl": "https://ui.aceternity.com/components/background-beams",
-    "checkedAt": "2026-12-04"
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/aceternity/components/ui/background-beams.tsx"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-beams",
   "recommendedUse": "深色技术型首屏、架构图背景、发布页。",

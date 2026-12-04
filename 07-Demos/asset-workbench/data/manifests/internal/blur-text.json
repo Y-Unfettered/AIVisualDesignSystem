@@ -244,7 +244,7 @@
   "source": {
     "project": "React Bits",
     "url": "https://reactbits.dev/",
-    "path": "08-Third-Party/UI-Motion/",
+    "path": "08-Third-Party/UI-Motion/reactbits/BlurText/BlurText.tsx",
     "version": "本地副本（未获取 commit/tag）",
     "site": "React Bits",
     "originalName": "BlurText",
@@ -252,7 +252,10 @@
     "registryUrl": "https://reactbits.dev/r/BlurText-TS-CSS.json",
     "verified": true,
     "pageUrl": "https://reactbits.dev/text-animations/blur-text",
-    "checkedAt": "2026-12-04"
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/reactbits/BlurText/BlurText.tsx"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-blur-text",
   "recommendedUse": "副标题、段落开场、需要“正在生成”氛围但不想用打字机。",
