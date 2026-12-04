@@ -508,9 +508,77 @@ select {
 
 .aw-card-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
   margin-top: auto;
   padding-top: 6px;
+}
+
+/* 卡片级 Prompt 入口：浮层贴在卡片内部右上展开（卡片自身 overflow:hidden） */
+.aw-prompt-menu {
+  position: relative;
+  margin-left: auto;
+}
+
+.aw-btn-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.aw-btn-prompt.is-open {
+  background: var(--aw-panel-soft);
+  border-color: #c3cfdf;
+}
+
+.aw-btn-caret {
+  font-size: 9px;
+  opacity: 0.6;
+  line-height: 1;
+}
+
+.aw-prompt-pop {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  width: 216px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid var(--aw-border);
+  border-radius: 10px;
+  box-shadow: 0 14px 30px #20212426;
+  z-index: 6;
+}
+
+.aw-prompt-pop button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.aw-prompt-pop button:hover {
+  background: var(--aw-panel-soft);
+}
+
+.aw-prompt-pop strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aw-prompt-pop span {
+  font-size: 10.5px;
+  color: var(--aw-muted);
 }
 
 /* ================= 按钮 ================= */
@@ -668,10 +736,28 @@ select {
 .aw-drawer-body {
   flex: 1;
   overflow: auto;
+  /* 抽屉内部自成滚动上下文：滚动到底不再带着页面一起动 */
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #c9cdd6 transparent;
   padding: 18px 22px 26px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.aw-drawer-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.aw-drawer-body::-webkit-scrollbar-thumb {
+  background: #c9cdd6;
+  border-radius: 999px;
+}
+
+.aw-drawer-body::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .aw-drawer-body h3 {
@@ -732,6 +818,9 @@ select {
 .aw-param-table-wrap {
   max-height: 240px;
   overflow: auto;
+  /* 参数表自带的滚动条不把滚动传到抽屉主体 */
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   border: 1px solid var(--aw-border);
   border-radius: 10px;
 }
@@ -777,10 +866,26 @@ select {
 
 .aw-drawer-foot {
   display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 12px 22px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 22px 14px;
   border-top: 1px solid var(--aw-border);
+  background: #fff;
+  flex: none;
+}
+
+.aw-drawer-foot-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* 抽屉打开时锁住页面滚动：避免滚轮在抽屉里滚到底后串到背后的资产列表。
+   body 由脚本钉成 position:fixed（保持当前位置），这里只收掉页面滚动条。 */
+html.aw-drawer-open {
+  overflow: hidden;
 }
 
 /* ================= 开发画廊 ================= */
@@ -1177,6 +1282,17 @@ html.aw-gallery-open .aw-toast {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
+}
+
+.aw-prompt-actions.is-compact {
+  margin-top: 0;
+  flex-wrap: nowrap;
+}
+
+.aw-prompt-actions.is-compact .aw-btn {
+  padding: 6px 11px;
+  font-size: 11.5px;
+  white-space: nowrap;
 }
 
 .aw-prompt-foot {
