@@ -1,21 +1,21 @@
-// AI署名: 豆包 | 2026-12-02 | 工作台外壳：导航、检索筛选、详情与开发画廊路由
-// AI署名: WorkBuddy | 2026-12-02 | Finder 升级为组件后移除临时演示导航项
-// AI署名: WorkBuddy | 2026-12-03 | 新增键盘原尺寸示范路由
-// AI署名: 豆包 | 2026-12-03 | 进出开发画廊、切换视图时保留列表滚动位置
-// AI署名: WorkBuddy | 2026-12-04 | 移除许可筛选与第三方表述，动效数量改为动态展示
+// AI署名: doubao | 2026-12-04 | 首屏瘦身：初始化接口并行、不再为取动效计数引入整套动效实现、资产卡分批渲染
+// AI署名: doubao | 2026-12-04 | 侧栏「场景 / 组合」换成「风格库」，删掉 scenes 路由与读写
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AssetCard } from "./components/AssetCard";
 import { DetailDrawer } from "./components/DetailDrawer";
 import { Gallery } from "./components/Gallery";
 import { ImageLibrary } from "./components/ImageLibrary";
-import { Scenes } from "./components/Scenes";
+import { Styles } from "./components/Styles";
 import { allTags, applyAssetOverride, mergeAssets, searchAssets, SEEDED_OVERRIDES, type OverrideMap } from "./lib/assets";
 import { initStore, modeLabel, store, type StorageMode } from "./lib/store";
-import { EFFECT_COUNT } from "./lib/motion";
+import { loadStyles } from "./lib/styles";
 import { KeyboardFullDemo } from "./assets/ui-motion/KeyboardFullDemo";
-import type { AssetManifest, AssetType, SceneRecord, Variant } from "./lib/types";
+import type { AssetManifest, AssetType, StyleRecord, Variant } from "./lib/types";
 
-type View = "all" | "component" | "motion" | "library" | "scenes" | "gallery" | "keyboard-demo";
+type View = "all" | "component" | "motion" | "library" | "styles" | "gallery" | "keyboard-demo";
+
+/** 资产卡首屏先渲染这么多张，滚到底部再按批追加 */
+const CARD_PAGE = 60;
 
 interface Route {
   view: View;
@@ -71,7 +71,7 @@ function parseHash(hash: string): Route {
   const value = hash.replace(/^#\//, "") || "all";
   if (value === "keyboard-demo") return { view: "keyboard-demo" };
   if (value.startsWith("gallery/")) return { view: "gallery", assetId: decodeURIComponent(value.slice("gallery/".length)) };
-  if (value === "component" || value === "motion" || value === "library" || value === "scenes") return { view: value };
+  if (value === "component" || value === "motion" || value === "library" || value === "styles") return { view: value };
   return { view: "all" };
 }
 
@@ -80,7 +80,7 @@ const NAV: Array<{ key: View; label: string; sub: string; types?: AssetType[] }>
   { key: "component", label: "组件库", sub: "可参数化界面部件", types: ["component"] },
   { key: "motion", label: "动效库", sub: "本地动效与来源登记", types: ["motion"] },
   { key: "library", label: "素材库", sub: "本地图片与文件索引" },
-  { key: "scenes", label: "场景 / 组合", sub: "组件 + 动效的简单组合" },
+  { key: "styles", label: "风格库", sub: "可复制的视觉约束" },
 ];
 
 export function App() {
@@ -88,7 +88,7 @@ export function App() {
   const [images, setImages] = useState<AssetManifest[]>([]);
   const [overrides, setOverrides] = useState<OverrideMap>(SEEDED_OVERRIDES);
   const [counts, setCounts] = useState<Record<string, number>>({});
-  const [scenes, setScenes] = useState<SceneRecord[]>([]);
+  const [styles, setStyles] = useState<StyleRecord[]>([]);
   const [mode, setMode] = useState<StorageMode>("browser");
   const [ready, setReady] = useState(false);
   const [query, setQuery] = useState("");
@@ -97,6 +97,8 @@ export function App() {
   const [detail, setDetail] = useState<AssetManifest | null>(null);
   const [detailVariants, setDetailVariants] = useState<Variant[]>([]);
   const [toast, setToast] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState(CARD_PAGE);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
   // 滚动记忆：每个列表视图各记一份位置；画廊单独记住来源视图
   const scrollMemo = useRef<Record<string, number>>({});
@@ -135,31 +137,20 @@ export function App() {
       const storageMode = await initStore();
       if (cancelled) return;
       setMode(storageMode);
-      try {
-        const library = await store.loadLibrary();
-        if (!cancelled) setImages(library);
-      } catch {
-        notify("素材索引读取失败，已使用内置空索引");
-      }
-      try {
-        const saved = await store.loadAssetOverrides();
-        if (!cancelled) setOverrides({ ...SEEDED_OVERRIDES, ...saved });
-      } catch {
-        /* 许可覆盖读取失败时沿用内置 */
-      }
-      try {
-        const variantCounts = await store.countVariants();
-        if (!cancelled) setCounts(variantCounts);
-      } catch {
-        /* 变体统计失败不阻塞工作台 */
-      }
-      try {
-        const sceneList = await store.loadScenes();
-        if (!cancelled) setScenes(sceneList);
-      } catch {
-        /* 场景读取失败不阻塞 */
-      }
-      if (!cancelled) setReady(true);
+      // 四个读取互不依赖，并行发起；任何一个失败都只影响自己那部分
+      const [library, saved, variantCounts, styleList] = await Promise.all([
+        store.loadLibrary().catch(() => null),
+        store.loadAssetOverrides().catch(() => null),
+        store.countVariants().catch(() => null),
+        loadStyles().catch(() => null),
+      ]);
+      if (cancelled) return;
+      if (library) setImages(library);
+      else notify("素材索引读取失败，已使用内置空索引");
+      if (saved) setOverrides({ ...SEEDED_OVERRIDES, ...saved });
+      if (variantCounts) setCounts(variantCounts);
+      if (styleList) setStyles(styleList);
+      setReady(true);
     })();
     return () => {
       cancelled = true;
@@ -182,6 +173,34 @@ export function App() {
 
   const galleryAsset = route.view === "gallery" ? assets.find((asset) => asset.id === route.assetId) : null;
   const galleryOpen = route.view === "gallery" && Boolean(galleryAsset);
+
+  // 侧栏「动效实现 N 张」直接数资产，不再为拿一个常量而 import 整套动效实现
+  const motionCount = useMemo(() => assets.filter((asset) => asset.type === "motion").length, [assets]);
+
+  // 筛选条件一变就回到首批，避免残留上一轮的分批进度
+  useEffect(() => {
+    setVisibleCount(CARD_PAGE);
+  }, [query, tag, status, typeFilter]);
+
+  const visibleAssets = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
+  const hasMoreCards = visibleAssets.length < filtered.length;
+
+  // 底部哨兵进入视口就追加一批；rootMargin 提前 800px 预取，滚动时基本看不到空档
+  useEffect(() => {
+    if (!hasMoreCards) return;
+    const node = loadMoreRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisibleCount((current) => Math.min(current + CARD_PAGE, filtered.length));
+        }
+      },
+      { rootMargin: "800px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMoreCards, filtered.length, visibleCount]);
 
   const navigate = (view: View, assetId?: string) => {
     rememberScroll();
@@ -212,13 +231,16 @@ export function App() {
     const target = Math.max(0, scrollMemo.current[route.view] ?? 0);
     let frames = 0;
     let raf = 0;
-    // 列表可能还没撑开高度，逐帧重试几次，避免恢复被浏览器夹到 0
+    // 列表可能还没撑开高度，逐帧重试几次，避免恢复被浏览器夹到 0；
+    // 分批渲染下若目标位置超过当前已渲染高度，就顺手再放一批（最多几次），否则会被夹在半路
     const apply = () => {
       const max = Math.max(0, root.scrollHeight - window.innerHeight);
       const y = Math.min(target, max);
       window.scrollTo({ top: y, left: 0, behavior: "auto" });
       frames += 1;
-      if (frames < 12 && Math.abs(window.scrollY - y) > 1) raf = window.requestAnimationFrame(apply);
+      const needsMore = target > max + 1;
+      if (needsMore && frames < 8) setVisibleCount((current) => current + CARD_PAGE);
+      if (frames < 12 && (needsMore || Math.abs(window.scrollY - y) > 1)) raf = window.requestAnimationFrame(apply);
     };
     apply();
     return () => {
@@ -280,8 +302,8 @@ export function App() {
                 ? assets.length
                 : item.key === "library"
                   ? images.length
-                  : item.key === "scenes"
-                    ? scenes.length
+                  : item.key === "styles"
+                    ? styles.length
                     : assets.filter((asset) => asset.type === (item.types?.[0] || "component")).length;
             const active = route.view === item.key || (item.key === "all" && route.view === "all");
             return (
@@ -303,7 +325,7 @@ export function App() {
         </nav>
         <div className="aw-sidebar-foot">
           <p>
-            动效实现 {EFFECT_COUNT} 张 · manifest {assets.filter((asset) => asset.type !== "image").length} 份
+            动效实现 {motionCount} 张 · manifest {assets.filter((asset) => asset.type !== "image").length} 份
           </p>
           <p className="aw-storage-note">{modeLabel(mode)}</p>
           <p className="aw-muted">动效均由项目本地登记，来源与版本可在详情查看。</p>
@@ -321,8 +343,8 @@ export function App() {
             }}
             onToast={notify}
           />
-        ) : route.view === "scenes" ? (
-          <Scenes assets={assets} scenes={scenes} onScenesChange={setScenes} onToast={notify} />
+        ) : route.view === "styles" ? (
+          <Styles items={styles} onToast={notify} />
         ) : (
           <main className="aw-assets">
             <header className="aw-assets-head">
@@ -333,7 +355,7 @@ export function App() {
                 </h1>
                 <p className="aw-muted">
                   {route.view === "motion"
-                    ? `${EFFECT_COUNT} 张动效可播放、调参与保存变体；来源与版本随卡片登记。`
+                    ? `${motionCount} 张动效可播放、调参与保存变体；来源与版本随卡片登记。`
                     : "浏览组件、动效与素材，进详情看参数与来源，进开发画廊调参与保存变体。"}
                 </p>
               </div>
@@ -374,17 +396,24 @@ export function App() {
             </div>
 
             {ready && filtered.length ? (
-              <section className="aw-grid" aria-label="资产列表">
-                {filtered.map((asset) => (
-                  <AssetCard
-                    key={asset.id}
-                    asset={asset}
-                    variantCount={counts[asset.id] || 0}
-                    onOpenDetail={openDetail}
-                    onOpenGallery={openGallery}
-                  />
-                ))}
-              </section>
+              <>
+                <section className="aw-grid" aria-label="资产列表">
+                  {visibleAssets.map((asset) => (
+                    <AssetCard
+                      key={asset.id}
+                      asset={asset}
+                      variantCount={counts[asset.id] || 0}
+                      onOpenDetail={openDetail}
+                      onOpenGallery={openGallery}
+                    />
+                  ))}
+                </section>
+                {hasMoreCards ? (
+                  <div className="aw-load-more" ref={loadMoreRef} role="status">
+                    正在加载更多 · 已显示 {visibleAssets.length} / {filtered.length}
+                  </div>
+                ) : null}
+              </>
             ) : ready ? (
               <div className="aw-empty-state">
                 <h2>没有匹配的资产</h2>

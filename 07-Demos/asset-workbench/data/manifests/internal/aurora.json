@@ -136,8 +136,18 @@
   "source": {
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
-    "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "path": "08-Third-Party/UI-Motion/aceternity/components/ui/aurora-background.tsx",
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "Aceternity UI",
+    "originalName": "Aurora Background",
+    "registry": "aurora-background",
+    "registryUrl": "https://ui.aceternity.com/registry/aurora-background.json",
+    "verified": true,
+    "pageUrl": "https://ui.aceternity.com/components/aurora-background",
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/aceternity/components/ui/aurora-background.tsx"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-aurora",
   "recommendedUse": "深色首屏、发布页、AI 产品落地页的底层氛围；上方压一个高对比标题。",

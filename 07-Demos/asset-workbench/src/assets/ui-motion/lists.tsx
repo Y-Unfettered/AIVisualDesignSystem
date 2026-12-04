@@ -117,11 +117,20 @@ export function AnimatedListDemo({ params, playToken }: UiMotionComponentProps) 
           <AnimatedList
             items={items}
             animation={text(params.animation, "pop") as "pop" | "slide" | "fade"}
-            stagger={num(params.stagger, 70)}
+            /* 第三方 stagger 的单位是「秒」（默认 0.05），manifest 里按毫秒登记（默认 70），
+               要除以 1000 再传。之前直接传 70，第 2/3/4 条的入场延迟变成 70/140/210 秒，
+               表现就是「只显示一条」，其余停在 opacity: 0 的隐藏姿态。 */
+            stagger={num(params.stagger, 70) / 1000}
             showGradients
             displayScrollbar={false}
             enableArrowNavigation
             selectOnHover
+            /* 第三方 width 默认 420、maxHeight 默认 440：不显式传就只按 420 宽渲染，
+               再加上视口高度和渐变遮罩，4 条里只有 1 条落在可见区，其余停在 opacity 0 的入场姿态。
+               这里让列表撑满外层 720×420，并把视口高度对齐容器，保证 4 条都进视野。 */
+            width="100%"
+            maxHeight={420}
+            fadeSize={28}
           />
         </div>
       </Replay>

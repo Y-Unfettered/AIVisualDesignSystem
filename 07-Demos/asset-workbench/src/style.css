@@ -199,8 +199,7 @@ select {
 
 .aw-title-block h1,
 .aw-library-head h1,
-.aw-gallery-title h1,
-.aw-scenes h1 {
+.aw-gallery-title h1 {
   font-size: 30px;
   letter-spacing: -0.035em;
   margin: 6px 0 8px;
@@ -508,9 +507,77 @@ select {
 
 .aw-card-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
   margin-top: auto;
   padding-top: 6px;
+}
+
+/* 卡片级 Prompt 入口：浮层贴在卡片内部右上展开（卡片自身 overflow:hidden） */
+.aw-prompt-menu {
+  position: relative;
+  margin-left: auto;
+}
+
+.aw-btn-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.aw-btn-prompt.is-open {
+  background: var(--aw-panel-soft);
+  border-color: #c3cfdf;
+}
+
+.aw-btn-caret {
+  font-size: 9px;
+  opacity: 0.6;
+  line-height: 1;
+}
+
+.aw-prompt-pop {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  width: 216px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid var(--aw-border);
+  border-radius: 10px;
+  box-shadow: 0 14px 30px #20212426;
+  z-index: 6;
+}
+
+.aw-prompt-pop button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.aw-prompt-pop button:hover {
+  background: var(--aw-panel-soft);
+}
+
+.aw-prompt-pop strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aw-prompt-pop span {
+  font-size: 10.5px;
+  color: var(--aw-muted);
 }
 
 /* ================= 按钮 ================= */
@@ -576,6 +643,14 @@ select {
 }
 
 /* ================= 空状态 ================= */
+
+.aw-load-more {
+  margin: 24px 0 8px;
+  padding: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--aw-muted);
+}
 
 .aw-empty-state {
   padding: 64px 24px;
@@ -660,10 +735,28 @@ select {
 .aw-drawer-body {
   flex: 1;
   overflow: auto;
+  /* 抽屉内部自成滚动上下文：滚动到底不再带着页面一起动 */
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #c9cdd6 transparent;
   padding: 18px 22px 26px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.aw-drawer-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.aw-drawer-body::-webkit-scrollbar-thumb {
+  background: #c9cdd6;
+  border-radius: 999px;
+}
+
+.aw-drawer-body::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .aw-drawer-body h3 {
@@ -724,6 +817,9 @@ select {
 .aw-param-table-wrap {
   max-height: 240px;
   overflow: auto;
+  /* 参数表自带的滚动条不把滚动传到抽屉主体 */
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   border: 1px solid var(--aw-border);
   border-radius: 10px;
 }
@@ -769,10 +865,26 @@ select {
 
 .aw-drawer-foot {
   display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 12px 22px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 22px 14px;
   border-top: 1px solid var(--aw-border);
+  background: #fff;
+  flex: none;
+}
+
+.aw-drawer-foot-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* 抽屉打开时锁住页面滚动：避免滚轮在抽屉里滚到底后串到背后的资产列表。
+   body 由脚本钉成 position:fixed（保持当前位置），这里只收掉页面滚动条。 */
+html.aw-drawer-open {
+  overflow: hidden;
 }
 
 /* ================= 开发画廊 ================= */
@@ -1161,6 +1273,38 @@ html.aw-gallery-open .aw-toast {
   font-size: 11px;
   color: var(--aw-muted);
   margin: 8px 0 0;
+}
+
+/* AI 复刻提示词：两个复制入口 */
+.aw-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.aw-prompt-actions.is-compact {
+  margin-top: 0;
+  flex-wrap: nowrap;
+}
+
+.aw-prompt-actions.is-compact .aw-btn {
+  padding: 6px 11px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.aw-prompt-foot {
+  font-size: 11px;
+  color: var(--aw-muted);
+  margin: 8px 0 0;
+}
+
+.aw-chip-warn {
+  margin-left: 6px;
+  background: var(--aw-warn-soft);
+  color: var(--aw-warn);
+  border: 1px solid #efd9b4;
 }
 
 /* ================= 参数检查器 ================= */
@@ -1594,7 +1738,9 @@ html.aw-gallery-open .aw-toast {
 .aw-media-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* 立绘多为竖图，用 contain 保证整张可见，不再截掉头或脚 */
+  object-fit: contain;
+  background: #fff;
 }
 
 .aw-media-card.is-missing .aw-media-thumb {
@@ -1614,6 +1760,22 @@ html.aw-gallery-open .aw-toast {
   color: #4d5058;
 }
 
+/* 画面说明：两行截断，避免长句把卡片撑高 */
+.aw-media-desc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #3f444c;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.aw-media-desc:hover {
+  -webkit-line-clamp: 6;
+}
+
 .aw-media-path {
   margin: 0;
   font-size: 10px;
@@ -1625,15 +1787,15 @@ html.aw-gallery-open .aw-toast {
 
 .aw-media-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   margin-top: 4px;
 }
 
 .aw-media-foot .aw-card-actions {
   padding: 0;
-  margin: 0;
+  margin: 0 0 0 auto;
 }
 
 .aw-scan-list {
@@ -1685,171 +1847,129 @@ html.aw-gallery-open .aw-toast {
   grid-column: 1 / -1;
 }
 
-/* ================= 场景 ================= */
+/* ================= 风格库 ================= */
 
-.aw-scenes {
-  padding: 30px clamp(18px, 3vw, 42px) 48px;
-}
-
-.aw-scene-boundary {
-  margin: 0 0 18px;
-  padding: 12px 14px;
-  border: 1px solid #ead9b8;
-  border-left: 3px solid #b9822f;
-  border-radius: 10px;
-  background: #fdf8ee;
-  color: #5f4a25;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.aw-scene-form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px 16px;
-  padding: 18px;
-  background: #fff;
-  border: 1px solid var(--aw-border);
-  border-radius: 14px;
-  margin-bottom: 24px;
-}
-
-.aw-scene-form .aw-field-span,
-.aw-scene-form .aw-modal-actions {
-  grid-column: 1 / -1;
-}
-
-.aw-scene-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
-  gap: 18px;
-}
-
-.aw-scene-card {
-  background: #fff;
-  border: 1px solid var(--aw-border);
-  border-radius: 14px;
-  padding: 16px;
+.aw-style-card {
+  padding: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
-.aw-scene-card header {
+.aw-style-palette {
   display: flex;
+  height: 46px;
+  flex: none;
+  border-bottom: 1px solid var(--aw-border);
+}
+
+.aw-style-palette span {
+  flex: 1 1 0;
+  min-width: 0;
+  /* 浅色块之间需要一道极细的分隔，否则白/灰会糊成一片 */
+  box-shadow: inset -1px 0 0 #00000012;
+}
+
+.aw-style-palette span:first-child {
+  border-top-left-radius: 12px;
+}
+
+.aw-style-palette span:last-child {
+  border-top-right-radius: 12px;
+}
+
+.aw-style-head {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
-.aw-scene-card h3 {
+.aw-style-head .aw-card-title {
   margin: 0;
-  font-size: 15px;
 }
 
-.aw-scene-body {
+.aw-style-meta-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  align-items: start;
+  gap: 3px;
+  margin: 8px 0 2px;
 }
 
-.aw-scene-dialog {
-  height: 210px;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #f4f5f8;
-  display: flex;
-  justify-content: center;
-}
-
-.aw-scene-dialog > div {
-  transform: scale(0.46);
-  transform-origin: top center;
-}
-
-.aw-scene-motion {
-  height: 210px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--aw-stage-bg);
-  position: relative;
-}
-
-.aw-scene-meta {
-  font-size: 11px;
-  color: var(--aw-muted);
-}
-
-.aw-scene-meta-static {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: #f1f3f6;
-  color: #6b7280;
-}
-
-.aw-scene-empty-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 210px;
-  border: 1px dashed #d7dbe2;
-  border-radius: 10px;
-  background: #fafbfc;
-  color: #9aa0ac;
-  font-size: 12px;
-}
-
-.aw-scene-warning {
-  margin: 0;
-  color: #9a6b1c;
+.aw-style-meta {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 8px;
   font-size: 11.5px;
   line-height: 1.5;
 }
 
-.aw-scene-params {
-  padding: 10px 12px;
-  border: 1px solid #e5e8ed;
-  border-radius: 10px;
-  background: #fbfcfd;
+.aw-style-meta span {
+  color: var(--aw-muted);
 }
 
-.aw-scene-params > summary {
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-  color: #374151;
-}
-
-.aw-scene-params-count {
-  margin-left: 8px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: #fdf3e2;
-  color: #9a6b1c;
-  font-size: 10.5px;
+.aw-style-meta strong {
   font-weight: 500;
+  color: #3a3f48;
+  /* 字号档一长串，允许换行而不是截断成省略号 */
+  overflow-wrap: anywhere;
+  line-height: 1.45;
 }
 
-.aw-scene-params .aw-inspector {
-  height: auto;
-  min-height: 0;
-  overflow: visible;
-  padding: 0;
-  background: transparent;
-  border: 0;
+.aw-style-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
-.aw-scene-params .aw-inspector-head {
-  display: none;
+.aw-style-swatch {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-areas:
+    "chip key"
+    "chip hex";
+  column-gap: 8px;
+  align-items: center;
+  padding: 5px 7px;
+  border: 1px solid var(--aw-border);
+  border-radius: 8px;
+  background: #fbfbfc;
 }
 
-.aw-scene-params .aw-inspector-body {
-  overflow: visible;
-  padding: 4px 0 8px;
+.aw-style-swatch span {
+  grid-area: chip;
+  width: 20px;
+  height: 28px;
+  border-radius: 5px;
+  border: 1px solid #cfd3da;
 }
+
+.aw-style-swatch code {
+  grid-area: key;
+  font-size: 10.5px;
+  color: #3a3f48;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aw-style-swatch em {
+  grid-area: hex;
+  font-style: normal;
+  font-size: 10px;
+  color: var(--aw-muted);
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+}
+
+.aw-style-stack {
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+  font-size: 11px;
+  word-break: break-word;
+  background: #f7f8fa;
+  border: 1px solid var(--aw-border);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
 
 /* ================= 提示 ================= */
 
@@ -2376,10 +2496,6 @@ html.aw-gallery-open .aw-toast {
 
   .aw-library-grid {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .aw-scene-body {
-    grid-template-columns: 1fr;
   }
 }
 

@@ -183,9 +183,20 @@
   },
   "source": {
     "project": "React Bits",
-    "url": "https://www.reactbits.dev/",
-    "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "url": "https://reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/reactbits/StarBorder.tsx",
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "React Bits",
+    "originalName": "StarBorder",
+    "registry": "StarBorder-TS-CSS",
+    "registryUrl": "https://reactbits.dev/r/StarBorder-TS-CSS.json",
+    "verified": true,
+    "pageUrl": "https://reactbits.dev/animations/star-border",
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/reactbits/StarBorder.tsx",
+      "08-Third-Party/UI-Motion/reactbits/StarBorder.css"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-star-border",
   "recommendedUse": "主 CTA、订阅按钮、卡片外框；一个页面最多一个。",

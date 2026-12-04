@@ -1,7 +1,7 @@
-// AI署名: 豆包 | 2026-12-02 | 变体与素材索引持久化：本地文件 API 优先，浏览器存储回退
-import type { AssetManifest, AssetStatus, SceneRecord, Variant } from "./types";
+// AI署名: doubao | 2026-12-04 | 图片兜底索引改为按需动态加载，首屏不再解析 205 KB 的 JSON 模块
+// AI署名: doubao | 2026-12-04 | 删除「场景 / 组合」的本地读写，该模块改为风格库
+import type { AssetManifest, AssetStatus, Variant } from "./types";
 import type { OverrideMap } from "./assets";
-import fallbackLibrary from "../../data/library/images.json";
 
 export type StorageMode = "file" | "browser";
 
@@ -10,7 +10,6 @@ let mode: StorageMode = "browser";
 const KEY = {
   variants: "aw.variants.v1",
   library: "aw.library.v1",
-  scenes: "aw.scenes.v1",
 };
 
 function readLocal<T>(key: string, fallback: T): T {
@@ -138,7 +137,10 @@ export const store = {
       return data.library.entries || [];
     }
     const stored = readLocal<AssetManifest[] | null>(KEY.library, null);
-    return stored || (fallbackLibrary as { entries: AssetManifest[] }).entries || [];
+    if (stored) return stored;
+    // 内置兜底索引 205 KB（dev 下会膨胀成约 756 KB 的 JS 模块），只在没有本地文件 API 时才需要
+    const fallback = (await import("../../data/library/images.json")).default as { entries?: AssetManifest[] };
+    return fallback?.entries || [];
   },
 
   async saveImage(entry: AssetManifest): Promise<AssetManifest[]> {
@@ -272,28 +274,6 @@ export const store = {
     if (mode !== "file") return [];
     const data = await api<{ missing: string[] }>("/__wb/library/check", { method: "POST", body: "{}" });
     return data.missing || [];
-  },
-
-  async loadScenes(): Promise<SceneRecord[]> {
-    await ensureReady();
-    if (mode === "file") {
-      const data = await api<{ scenes: SceneRecord[] }>("/__wb/scenes");
-      return data.scenes || [];
-    }
-    return readLocal<SceneRecord[]>(KEY.scenes, []);
-  },
-
-  async saveScenes(scenes: SceneRecord[]): Promise<SceneRecord[]> {
-    await ensureReady();
-    if (mode === "file") {
-      const data = await api<{ scenes: SceneRecord[] }>("/__wb/scenes", {
-        method: "POST",
-        body: JSON.stringify({ scenes }),
-      });
-      return data.scenes || [];
-    }
-    writeLocal(KEY.scenes, scenes);
-    return scenes;
   },
 };
 

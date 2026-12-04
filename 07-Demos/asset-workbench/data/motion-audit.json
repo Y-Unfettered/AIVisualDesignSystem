@@ -1,0 +1,500 @@
+{
+  "checkedAt": "2026-12-04T11:22:54.481Z",
+  "method": "screenshot-diff+dom-fingerprint",
+  "window": "4.8s",
+  "total": 57,
+  "counts": {
+    "打开错卡": 1,
+    "未在列表": 7,
+    "在动": 40,
+    "需点击": 5,
+    "需悬停": 1,
+    "静止": 3
+  },
+  "results": [
+    {
+      "name": "编辑内容共创计划",
+      "state": "打开错卡",
+      "evidence": "画廊标题是「CardWallDrift」，与目标不符"
+    },
+    {
+      "name": "CardWallDrift",
+      "state": "未在列表",
+      "evidence": "动效库里没找到同名卡片"
+    },
+    {
+      "name": "Checklist",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "StepTimeline",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "CaptionTrack",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "ChapterBar",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "PinBoard",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "FocusCard",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "Terminal3D",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "VersusCard",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "TermCard",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "UICallout",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "PunchPill",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "QuoteLockup",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "EntityChips",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "PopupBook",
+      "state": "在动",
+      "evidence": "画面像素变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "DonutSplit",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "GrowthBars",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "GrowthCurve",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "Odometer",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "RadarProfile",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "RankBars",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "RingMetric",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "WaffleFill",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "WaterfallBridge",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "BlurText",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "TypeShift",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "StatProof",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "3D 倾斜卡片",
+      "state": "需点击",
+      "evidence": "指针离场时 4.8s 无任何变化，悬停与点击也无反应",
+      "pixelsMoved": false,
+      "hover": true,
+      "click": true,
+      "anims": 0
+    },
+    {
+      "name": "词翻转",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化；运行中 CSS 动画 5 条",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 5
+    },
+    {
+      "name": "词轮换",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化；运行中 CSS 动画 4 条",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 4
+    },
+    {
+      "name": "磁吸按钮",
+      "state": "需点击",
+      "evidence": "指针离场时 4.8s 无任何变化，悬停与点击也无反应",
+      "pixelsMoved": false,
+      "hover": true,
+      "click": true,
+      "anims": 0
+    },
+    {
+      "name": "顶部聚光",
+      "state": "未在列表",
+      "evidence": "动效库里没找到同名卡片"
+    },
+    {
+      "name": "故障标题",
+      "state": "需悬停",
+      "evidence": "运行中 CSS 动画 2 条",
+      "pixelsMoved": false,
+      "hover": true,
+      "click": false,
+      "anims": 2
+    },
+    {
+      "name": "光束",
+      "state": "未在列表",
+      "evidence": "动效库里没找到同名卡片"
+    },
+    {
+      "name": "光泽掠过",
+      "state": "静止",
+      "evidence": "指针离场时 4.8s 无任何变化，悬停与点击也无反应",
+      "pixelsMoved": false,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "滚动条",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；运行中 CSS 动画 1 条",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 1
+    },
+    {
+      "name": "呼吸点阵",
+      "state": "未在列表",
+      "evidence": "动效库里没找到同名卡片"
+    },
+    {
+      "name": "机械键盘",
+      "state": "在动",
+      "evidence": "画面像素变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "极光背景",
+      "state": "未在列表",
+      "evidence": "动效库里没找到同名卡片"
+    },
+    {
+      "name": "解码文字",
+      "state": "在动",
+      "evidence": "画面像素变化；运行中 CSS 动画 5 条",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 5
+    },
+    {
+      "name": "聚光卡片",
+      "state": "在动",
+      "evidence": "画面像素变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "列表逐条进入",
+      "state": "需点击",
+      "evidence": "运行中 CSS 动画 6 条",
+      "pixelsMoved": false,
+      "hover": false,
+      "click": true,
+      "anims": 6
+    },
+    {
+      "name": "流光描边",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "流光文字",
+      "state": "在动",
+      "evidence": "画面像素变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "流星",
+      "state": "未在列表",
+      "evidence": "动效库里没找到同名卡片"
+    },
+    {
+      "name": "模糊聚焦",
+      "state": "静止",
+      "evidence": "指针离场时 4.8s 无任何变化，悬停与点击也无反应",
+      "pixelsMoved": false,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "数据雨",
+      "state": "未在列表",
+      "evidence": "动效库里没找到同名卡片"
+    },
+    {
+      "name": "无缝跑马灯",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "无限卡片",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；运行中 CSS 动画 1 条",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 1
+    },
+    {
+      "name": "星轨描边",
+      "state": "在动",
+      "evidence": "画面像素变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "悬停卡片组",
+      "state": "需点击",
+      "evidence": "指针离场时 4.8s 无任何变化，悬停与点击也无反应",
+      "pixelsMoved": false,
+      "hover": true,
+      "click": true,
+      "anims": 0
+    },
+    {
+      "name": "硬偏移按钮",
+      "state": "静止",
+      "evidence": "指针离场时 4.8s 无任何变化，悬停与点击也无反应",
+      "pixelsMoved": false,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "终端打字",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；文本变化；运行中 CSS 动画 1 条",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 1
+    },
+    {
+      "name": "逐词淡入",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化；运行中 CSS 动画 24 条",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 24
+    },
+    {
+      "name": "逐字上浮",
+      "state": "在动",
+      "evidence": "画面像素变化；位置/尺寸/透明度/transform 变化",
+      "pixelsMoved": true,
+      "hover": false,
+      "click": false,
+      "anims": 0
+    },
+    {
+      "name": "Dock 放大",
+      "state": "需点击",
+      "evidence": "指针离场时 4.8s 无任何变化，悬停与点击也无反应",
+      "pixelsMoved": false,
+      "hover": false,
+      "click": true,
+      "anims": 0
+    }
+  ],
+  "errors": [
+    "`NaN` is an invalid value for the `%s` css style property. opacity"
+  ]
+}

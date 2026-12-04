@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5199",
     "manifests": "node scripts/gen-manifests.mjs",
+    "styles": "node scripts/build-styles.mjs",
     "build": "npm run manifests && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",

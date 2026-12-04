@@ -116,8 +116,18 @@
   "source": {
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
-    "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "path": "08-Third-Party/UI-Motion/aceternity/components/ui/spotlight.tsx",
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "Aceternity UI",
+    "originalName": "Spotlight",
+    "registry": "spotlight",
+    "registryUrl": "https://ui.aceternity.com/registry/spotlight.json",
+    "verified": true,
+    "pageUrl": "https://ui.aceternity.com/components/spotlight",
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/aceternity/components/ui/spotlight.tsx"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-spotlight",
   "recommendedUse": "深色 hero 标题上方，给视线一个落点；发布会、SaaS 首屏。",

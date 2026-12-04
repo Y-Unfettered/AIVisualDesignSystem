@@ -588,7 +588,13 @@
   "source": {
     "project": "AIVisualDesignSystem",
     "path": "07-Demos/asset-workbench/src/assets/finder/",
-    "version": "本地副本（未获取 commit/tag）"
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "AIVisualDesignSystem",
+    "originalName": "Finder 文件窗口",
+    "pageUrl": "",
+    "verified": true,
+    "checkedAt": "2026-12-04",
+    "note": "项目自有资产，无外部来源页面"
   },
   "knownIssues": [
     "原静态示例 preview.html 仍保留，演示入口与组件实现共用同一视觉规则但代码不共享",

@@ -1,7 +1,9 @@
 // AI署名: 豆包 | 2026-12-02 | 资产卡片：缩略预览、许可与变体标识、详情与画廊入口
 // AI署名: WorkBuddy | 2026-12-02 | 预览按组件注册表渲染；移除临时 demo 分支
+// AI署名: doubao | 2026-12-04 | 操作区增加 Prompt 入口，与详情、开发画廊并排
 import React, { useEffect, useRef, useState } from "react";
 import { MotionStage } from "./MotionStage";
+import { PromptMenu } from "./PromptActions";
 import { assetFileUrl } from "../lib/store";
 import { resolveComponent } from "../lib/componentRegistry";
 import { defaultParams } from "../lib/params";
@@ -147,6 +149,7 @@ export function AssetCard({ asset, variantCount, onOpenDetail, onOpenGallery }: 
               开发画廊
             </button>
           ) : null}
+          <PromptMenu asset={asset} />
         </div>
       </div>
     </article>

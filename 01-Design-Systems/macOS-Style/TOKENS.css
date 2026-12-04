@@ -1,2 +1,59 @@
 /* AI署名: Codex | 2026-12-01 | 定义 Finder 示例视觉令牌 */
-:root{--canvas:#f5f5f7;--surface:#fff;--sidebar:#ededf0;--line:#d9d9df;--text:#202124;--muted:#777982;--blue:#087cff;--blue-soft:#e5f1ff;--radius:12px;--radius-sm:8px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--shadow:0 12px 36px #20212418;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+/* AI署名: doubao | 2026-12-04 | 补齐字体栈、字号档、圆角分档、阴影层级与动效基调 */
+:root {
+  /* 颜色 */
+  --canvas: #f5f5f7;
+  --surface: #ffffff;
+  --sidebar: #ededf0;
+  --line: #d9d9df;
+  --text: #202124;
+  --muted: #777982;
+  --blue: #087cff;
+  --blue-soft: #e5f1ff;
+  --traffic-red: #ff6259;
+  --traffic-yellow: #ffbf3e;
+  --traffic-green: #30c94b;
+  --tag-text: #08733f;
+  --tag-bg: #e3f6eb;
+
+  /* 字体：只用系统字族与开源字族，不随项目分发字体文件 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --fs-group: 11px;
+  --fs-meta: 12px;
+  --fs-body: 14px;
+  --fs-crumb: 16px;
+  --fs-title: 24px;
+  --lh-base: 1.45;
+  --fw-regular: 400;
+  --fw-medium: 600;
+  --fw-semibold: 650;
+  --fw-bold: 700;
+
+  /* 形状：窗口 > 卡片 > 控件 > 导航 */
+  --radius: 12px;
+  --radius-card: 10px;
+  --radius-sm: 8px;
+  --radius-nav: 7px;
+  --radius-pill: 999px;
+
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  /* 阴影：只有窗口级与浮层级 */
+  --shadow: 0 12px 36px #20212418;
+  --shadow-popover: 0 8px 24px #2021241a;
+
+  /* 动效 */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 240ms;
+  --ease-standard: ease-out;
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+
+  font: var(--fs-body) / var(--lh-base) var(--font-sans);
+  color: var(--text);
+}

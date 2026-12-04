@@ -7,6 +7,12 @@
 > AI署名: WorkBuddy | 2026-12-03 | 登记 UI 动效库机械键盘接入
 > AI署名: 豆包 | 2026-12-03 | 登记 28 条网页 UI 动效、口令表与许可边界
 > AI署名: WorkBuddy | 2026-12-04 | 登记资产状态规则调整：统一项目自有、草稿可标记、来源版本登记
+> AI署名: doubao | 2026-12-04 | 登记工作台首屏加载修复：键盘动效的 tabler 图标改为本地替身
+> AI署名: doubao | 2026-12-04 | 登记工作台冷启动卡顿修复：测试浏览器 profile 移出仓库并加监听忽略
+> AI署名: doubao | 2026-12-04 | 登记动效来源台账、可用性审计与 AI 复刻提示词
+> AI署名: doubao | 2026-12-04 | 修复流光描边外框矩形与列表逐条进入只显示一条
+> AI署名: doubao | 2026-12-04 | 卡片新增 Prompt 入口、抽屉提示词常驻底栏、修滚动条冲突
+> AI署名: doubao | 2026-12-04 | 素材库可读命名与画面说明，AI 免识图
 
 ## 0.1.0 — 2026-12-01
 - 建立核心规则、Finder 风格草案、组件展示和静态预览。
@@ -106,3 +112,53 @@
 - `data/asset-overrides.json` 的 25 条历史许可覆盖清空，schema 升到 0.2.0；原 `LICENSE` 文件与第三方源码目录未改动。
 - 清理两组重复 manifest（`motion.ui-keyboard`、`motion.ui-shiny-text` 各有两个文件，导致画廊把「机械键盘」「流光文字」各显示两遍并报 React 重复 key）：按字段合并为单份后删除副本，资产索引从 59 条降到 57 条，动效卡从 58 张降到 56 张。
 - 验收：`npm run typecheck` 与 `npm run build` 通过；`scripts/qa-status-source.mjs` 12 项全过（无「第三方受限 / 使用限制」字样、状态筛选三项、动效说明 56、卡片无重复、详情有「来源与版本」与「资产标记」、素材库无「授权状态」），四个页面控制台零报错；实测草稿改「项目自有」写入 `images.json`、动效改「已验收」写入 `asset-overrides.json`，测试数据已还原。
+
+## 后续更新 — 2026-12-04（工作台首屏加载修复）
+- 工作台首屏加载从 7109 个请求降到 208 个，DOMContentLoaded 由 5.86 s 降到 0.69 s，资产卡可用约 1.2 s（无头 Chrome、禁缓存、同机测量）。
+- 根因：机械键盘动效（`08-Third-Party/UI-Motion/aceternity/components/ui/keyboard.tsx`）从 `@tabler/icons-react` 桶文件只导入 19 个图标，而该包被 `optimizeDeps.exclude` 排除预构建，dev 下整包 6966 个图标文件被逐个当 ES 模块请求（6903 个请求、约 44 MB JS）。
+- 修法：新增自包含替身 `src/assets/ui-motion/shims/tabler-icons.tsx`（19 个图标的 SVG 定义落地到项目内，零运行时依赖，outline/filled 两套默认属性与 color/size/stroke/title/className 透传与官方一致），`vite.config.ts` 用精确匹配的 `resolveId` 插件把裸包名改写到替身；不用字符串 alias 是因为它按「等值或前缀 + /」匹配，会把替身内部路径一起改写。
+- `optimizeDeps.exclude` 保留：依赖扫描器读原始源码时仍会看到这个包，排除可避免冷启动时把整包拉进预构建。
+- 验收：`npm run typecheck`、`npm run build` 通过；`#/keyboard-demo` 与动效库「机械键盘」卡片实测 20 个 `svg.tabler-icon` 全部带 path、4 个 filled 变体正常、控制台零报错；资产数仍为 232（组件 2 / 动效 56 / 素材 174），第三方源码零改动。
+
+## 后续更新 — 2026-12-04（工作台首屏瘦身第二批）
+- 首屏请求数 208 → 102，DOMContentLoaded 0.69 s → 0.33 s，资产卡可用 1.19 s → 0.60 s（同机、无头 Chrome、禁缓存）；构建产物从单个 1.48 MB 包拆成 `index` 773 KB + 按需的 `motion` 579 KB、`images` 131 KB。
+- 动效实现按需加载：新增 `src/lib/motionLoader.ts`，`MotionStage` 第一次真正挂载动效时才 `import("../lib/motion")`，加载期间渲染同尺寸空舞台；首屏不再为「动效实现 56 张」这个文案把 56 个实现、约 78 个模块一起拉进来。侧栏与动效库文案改用资产里的 motion 数量。
+- 图片兜底索引按需加载：`store.loadLibrary()` 不再静态 import `data/library/images.json`（205 KB，dev 下膨胀成约 756 KB 的 JS 模块），只在浏览器存储模式、且本地没有已存索引时才动态加载。
+- 资产列表分批渲染：首批 60 张，底部哨兵进入 800px 预取区再追加 60，筛选条件变化时重置；返回列表恢复滚动位置时若目标位置超过已渲染高度，会继续补批次，实测 2400px 位置原样恢复。
+- 初始化接口并行：`initStore` 之后 health 之外的 library / overrides / variants / scenes 四个读取改为 `Promise.all`，任一失败只影响自己那部分。
+- 验收：`npm run typecheck`、`npm run build` 通过；首屏 60 张卡、滚到底 232 张、加载更多提示消失；机械键盘卡片预览 20 个图标与舞台正常；开发画廊打开、播放控件、参数检查器正常，返回列表滚动位置 2400 → 2400；组件库、动效库、素材库（174 张）、场景视图均无控制台报错；第三方源码零改动。
+
+## 后续更新 — 2026-12-04（工作台冷启动卡顿：测试 profile 拖垮 dev server）
+- 现象：关掉服务后双击 `start.bat`，第一次进页面要将近一分钟（用户侧 DevTools：`DOMContentLoaded 34.6 s`、`Finish 53.3 s`、108 个请求，其中大量 304 单条耗时 8.44 s）；前两批优化把请求数降到 102 后问题依旧，说明瓶颈在 dev server 响应速度，不在页面代码量。
+- 根因：`07-Demos/asset-workbench/.qa/` 下堆了 9 个无人值守浏览器 profile（`edge-profile*`）与一个废弃 cacheDir，合计 7.6 GB、6.4 万个文件，位置正好在 Vite 的 `root` 内。dev server 启动后要爬完这棵目录树，事件循环被占满，所有模块请求排队——实测冷启动后首个 `/src/style.css` 请求 48.4 s（同一文件只有 45.9 KB 纯 CSS，无 Tailwind 指令、无 `@import`、无 `url()`）。
+- 修法：`vite.config.ts` 的 `server.watch.ignored` 增加 `**/.qa/**`、`**/dist/**`；`AGENTS.md` 新增「本地测试产物」约定——浏览器 profile 一律放 `%TEMP%`，不落仓库。已把现有 7.6 GB profile 移到 `%TEMP%\aw-qa-archive` 后删除（C 盘释放 7.63 GB）。
+- 效果（同机、冷启动 dev server、禁缓存）：`/src/style.css` 首次 48 431 ms → 12–612 ms、二次 7 252 ms → 8–10 ms；真实浏览器冷访问 `DOMContentLoaded` 34.6 s → **0.78 s**、`Load` 0.78 s、资产卡可用 **1.21 s**，首屏仍 60 张、滚动到底 232 张。
+- 验收：`npm run typecheck`、`npm run build` 通过（产物与第二批一致：index 773 KB / motion 579 KB / images 131 KB）；`verify-batch2.mjs` 分批、键盘卡 20 图标、画廊、参数检查器、滚动恢复 2400→2400、四视图全部通过且零报错；HMR 实测改 `src/style.css` 圆角变量 207 ms 生效、不整页刷新，证明忽略规则未误伤源码监听。
+## 后续更新 — 2026-12-04（动效来源台账与可用性审计）
+- 动效资产补来源台账：58 条全部登记站点、站点内原名与精确页面链接（`scripts/enrich-sources.mjs` 逐条 HTTP 校验，58/58 通过）；修正 React Bits 13 条此前退化为 `/r/*.json` 的链接。
+- 新增实测可用性台账 `docs/动效可用性台账.md`：截图差分 + 探针复核，在动 49 / 需悬停 3 / 需点击 3 / 静止 1 / 无画廊入口 1；「悬停卡片组」仍无视觉变化，标为待排查。
+- 修好用户点名的失效动效：无限卡片（补 `aw-scroll-x` keyframes）、流光描边（光点固定类名 + 加宽留白让光斑可见）、聚光卡片（打开 ambient 环境漂移）。
+- 资产详情新增「AI 复刻提示词」：一键复制网页复刻 / 视频画面两份 prompt，含来源、参数表与验收要求。
+## 后续更新 — 2026-12-04（动效失真修复）
+- 流光描边：第三方 `<Component style={{borderRadius}} {...otherProps}>` 会被我们传入的 style 整体覆盖，导致外圈圆角丢失、露出浏览器默认 `2px outset` 边框，渲染成直角矩形。改为把 `borderRadius` 一并透传、加 `border-0` 并在 `.uim-mb-frame` 兜底，恢复「比内侧按钮大一圈的胶囊描边」。
+- 列表逐条进入：`stagger` 组件按秒计、manifest 按毫秒登记，直接传 70 导致第 2/3/4 条延迟 70–210 秒、停在透明状态，看起来只有一条。改为 `ms / 1000`，并显式传 `width="100%"`、`maxHeight`、`fadeSize`，4 条全部可见。
+## 后续更新 — 2026-12-04（提示词入口与抽屉滚动）
+- 资产卡片操作区新增「Prompt」入口，与「详情」「开发画廊」并排：展开可选「网页复刻 Prompt」「视频画面 Prompt」，复制后即时反馈，点外部或 Esc 收起。
+- 详情抽屉的两个提示词按钮从滚动内容区移到固定底栏，与「关闭」「在开发画廊打开」同排，滚到任何位置都能直接点。
+- 修详情抽屉与页面的滚动条冲突：抽屉与参数表各自 `overscroll-behavior: contain` 不再把滚动传给页面；打开抽屉时页面滚动条收掉，同时用 `position:fixed` 锁住 body，背景不再跳回页首，关闭后滚动位置还原。
+## 后续更新 — 2026-12-04（素材库命名与画面说明）
+- 新增 `data/library/image-notes.json`：76 条正式素材按内容标注中文名、一句画面说明、关键词、适合用途、图上文字；`scripts/apply-image-notes.mjs` 回写索引并生成 `docs/素材库清单.md`，AI 读清单即可认图，不必再调识图工具。
+- 素材库列表：名称从 `BG_01`/`PR_01` 改为「背景 · 工位（虚化）」这类可读名；卡片显示画面说明与分类；缩略图与源文件标为衍生、默认折叠（174 → 76），可一键展开。
+- 分类按目录语义重排：参考图 / 背景 / 人物 / 道具 / UI 元素 / 版式 / 生成素材 / 试单；搜索覆盖画面说明、关键词、适合用途与图上文字。
+- 图片详情抽屉新增「画面说明」分区；竖图缩略图改 `contain`，不再截掉头脚。
+> AI署名: doubao | 2026-12-04 | 登记「场景 / 组合」下线与风格库上线（含 macOS 风格补齐）
+
+## 后续更新 — 2026-12-04（场景 / 组合 → 风格库）
+- 删掉「场景 / 组合」模块：侧栏入口、`src/components/Scenes.tsx`、`data/scenes.json`（空数组）、`store.ts` 的读写、`server/localFiles.ts` 的 `/__wb/scenes` 接口、`types.ts` 的 `SceneRecord` 一并移除；旧 `#/scenes` 回落到全部资产。理由：风格是给模型的约束、组件动效是按需取的零件，而「场景」是把一次成品存成资产，只在同一套画面要重复几十次时才划算。
+- 新增「风格库」：`scripts/build-styles.mjs` 扫 `01-Design-Systems/*/TOKENS.json` 归一成 `data/library/styles.json`（色板、字号档、圆角、阴影、动效、字体许可、原始 CSS），并生成 `docs/风格库清单.md` 供 AI 直接读。侧栏计数取风格数。
+- 风格卡：真实色板条 + 一句话定义 + 状态 + 字体/字号/圆角/动效摘要，按钮「复制风格 Prompt」「详情」。详情抽屉分色板表、字体、形状、阴影、动效基调、适用与不适用、已验证搭配、字体许可、原始文档；底栏可复制网页风格 Prompt / 视频风格 Prompt / 原样 TOKENS.css。
+- 补齐 `macOS-Style`（0.1.0 → 0.2.0）：按 `07-Demos/finder/preview.html` 实测与 `03-Motion-Design/macos-finder-motion.md` 的 120–180ms 建议，补字体栈与五档字号、四档圆角、窗口/浮层两级阴影、120/180/240ms 动效基调，并写明哪些是派生值。
+- 字体许可全部可免费商用：两套风格都只声明系统字族与 SIL OFL 1.1 开源字族，不随仓库打包任何字体文件；`TOKENS.json` 的 `fonts` 逐条登记许可与「是否随仓库打包」。
+- 抽屉滚动锁抽成 `useDrawerScrollLock`，资产详情与风格详情共用；`qa-round4.mjs`、`qa-screenshots.mjs` 的 `#/scenes` 同步改成 `#/styles`。
+- 验收：`tsc --noEmit` 与 `vite build` 通过；`22/22` 项浏览器实测通过（色板 13/14 色、三个复制按钮剪贴板 3082/1654/1421 字符、抽屉锁滚动、关闭回原位、1024 宽零溢出、风格库页面零控制台错误）。
+- 已知问题（既有，不属本次改动）：动效卡片的 `@hugeicons/core-free-icons` 预构建包在 dev 下返回 500（`#/all`、`#/motion` 各报一条），不影响页面渲染。

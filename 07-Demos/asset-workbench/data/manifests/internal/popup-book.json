@@ -223,7 +223,13 @@
   "source": {
     "project": "AIVisualDesignSystem",
     "version": "0.1.0",
-    "path": "07-Demos/popup-book-stop-motion/"
+    "path": "07-Demos/popup-book-stop-motion/",
+    "site": "AIVisualDesignSystem",
+    "originalName": "PopupBook",
+    "pageUrl": "",
+    "verified": true,
+    "checkedAt": "2026-12-04",
+    "note": "项目自有资产，无外部来源页面"
   },
   "variantsDir": "data/variants/motion.popup-book",
   "recommendedUse": "适合知识讲解片头、方法论/清单类内容、需要手工质感压住 AI 感的品牌短片。一条约束的信息量上限是「一个标签 + 一格画面 + 一句字幕」，超过五层就必须拆段。",

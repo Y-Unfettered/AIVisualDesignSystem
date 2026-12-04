@@ -213,7 +213,13 @@
     "project": "jeszhou/overlay-studio",
     "version": "本地副本（未获取 commit/tag）",
     "url": "https://github.com/jeszhou/overlay-studio",
-    "path": "08-Third-Party/OverlayStudioFree/effects/"
+    "path": "08-Third-Party/OverlayStudioFree/effects/hud/TermCard.tsx",
+    "site": "jeszhou/overlay-studio",
+    "originalName": "TermCard",
+    "pageUrl": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/TermCard.tsx",
+    "verified": true,
+    "repoFile": "motion-playground/src/effects/hud/TermCard.tsx",
+    "checkedAt": "2026-12-04"
   },
   "variantsDir": "data/variants/motion.term-card",
   "recommendedUse": "适合「教程标注」场景；参数与默认值以第三方组件声明为准。",

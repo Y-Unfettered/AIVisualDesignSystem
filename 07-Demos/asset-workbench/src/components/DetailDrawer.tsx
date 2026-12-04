@@ -1,13 +1,17 @@
 // AI署名: 豆包 | 2026-12-02 | 资产详情抽屉：完整预览、参数清单、来源与许可
 // AI署名: WorkBuddy | 2026-12-04 | 许可标记改为状态与来源登记，移除使用限制
 // AI署名: WorkBuddy | 2026-12-02 | 预览按组件注册表渲染；移除临时 demo 分支
-import React, { useState } from "react";
+// AI署名: doubao | 2026-12-04 | 提示词按钮移到固定底栏；抽屉打开时锁住页面滚动
+// AI署名: doubao | 2026-12-04 | 滚动锁抽成 useDrawerScrollLock，供风格库详情复用
+import React, { useEffect, useState } from "react";
 import { MotionStage } from "./MotionStage";
 import { defaultParams } from "../lib/params";
 import { resolveComponent } from "../lib/componentRegistry";
 import { assetFileUrl } from "../lib/store";
+import { useDrawerScrollLock } from "../lib/useDrawerScrollLock";
 import { ASSET_TYPE_LABEL } from "../lib/assets";
 import { STATUS_LABEL, type AssetManifest, type AssetStatus, type Variant } from "../lib/types";
+import { PromptButtons, usePromptCopy } from "./PromptActions";
 
 interface Props {
   asset: AssetManifest;
@@ -36,6 +40,7 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
         ? `data/manifests/internal/${legacyId}.json`
         : `data/manifests/${asset.type}/${asset.id.replace(`${asset.type}.`, "")}.json`;
   const [markOpen, setMarkOpen] = useState(false);
+  const { copied, copy } = usePromptCopy(asset);
   const [form, setForm] = useState({
     status: asset.status as AssetStatus,
     project: asset.source?.project || "",
@@ -44,6 +49,10 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
     note: "",
     reason: "",
   });
+
+  // 抽屉铺满视口高度，页面自身不能再滚：否则滚轮到底会串到背后的列表。
+  // 具体锁法见 useDrawerScrollLock（position:fixed 钉住原位，而不是 overflow:hidden）。
+  useDrawerScrollLock();
 
   const openMark = () => {
     setForm({
@@ -115,13 +124,35 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
         </div>
 
         <div className="aw-drawer-body">
-          <section>
-            <h3>用途与边界</h3>
-            <p>{asset.description}</p>
-            {(asset as AssetManifest & { recommendedUse?: string }).recommendedUse ? (
-              <p className="aw-muted">{(asset as AssetManifest & { recommendedUse?: string }).recommendedUse}</p>
-            ) : null}
-          </section>
+          {asset.visual ? (
+            <section>
+              <h3>画面说明</h3>
+              <p>{asset.visual.summary}</p>
+              <dl className="aw-kv">
+                <dt>关键词</dt>
+                <dd>{asset.visual.keywords?.length ? asset.visual.keywords.join("、") : "—"}</dd>
+                <dt>适合用途</dt>
+                <dd>{asset.visual.usage || "—"}</dd>
+                <dt>图上文字</dt>
+                <dd>{asset.visual.textInImage || "无"}</dd>
+                <dt>标注方式</dt>
+                <dd className="aw-muted">
+                  {asset.visual.by === "ai-vision" ? "AI 看图标注" : asset.visual.by || "人工"} · {asset.visual.updatedAt || "未记"}
+                </dd>
+              </dl>
+              <p className="aw-hint">这段文字写进索引，AI 读清单就能理解这张图，不必再调识图工具。</p>
+            </section>
+          ) : null}
+
+          {asset.description && asset.description !== asset.visual?.summary ? (
+            <section>
+              <h3>用途与边界</h3>
+              <p>{asset.description}</p>
+              {(asset as AssetManifest & { recommendedUse?: string }).recommendedUse ? (
+                <p className="aw-muted">{(asset as AssetManifest & { recommendedUse?: string }).recommendedUse}</p>
+              ) : null}
+            </section>
+          ) : null}
 
           <section>
             <h3>状态与标识</h3>
@@ -232,29 +263,54 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
           <section>
             <h3>来源与版本</h3>
             <dl className="aw-kv">
-              <dt>来源项目</dt>
-              <dd>{asset.source?.project || "未登记"}</dd>
-              <dt>来源版本</dt>
-              <dd>{asset.source?.version || "未登记"}</dd>
-              {asset.source?.url ? (
+              <dt>来源站点</dt>
+              <dd>{asset.source?.site || asset.source?.project || "未登记"}</dd>
+              <dt>站点内原名</dt>
+              <dd>{asset.source?.originalName || "未登记"}</dd>
+              {asset.source?.pageUrl ? (
                 <>
-                  <dt>来源链接</dt>
+                  <dt>精确页面</dt>
                   <dd>
-                    <a href={asset.source.url} target="_blank" rel="noreferrer">
-                      {asset.source.url}
+                    <a href={asset.source.pageUrl} target="_blank" rel="noreferrer">
+                      {asset.source.pageUrl}
+                    </a>
+                    {asset.source.verified === false ? <span className="aw-chip aw-chip-warn">待复核</span> : null}
+                  </dd>
+                </>
+              ) : (
+                <>
+                  <dt>精确页面</dt>
+                  <dd className="aw-muted">项目自有，无外部页面</dd>
+                </>
+              )}
+              {asset.source?.registryUrl ? (
+                <>
+                  <dt>registry</dt>
+                  <dd>
+                    <a href={asset.source.registryUrl} target="_blank" rel="noreferrer">
+                      {asset.source.registry || asset.source.registryUrl}
                     </a>
                   </dd>
                 </>
               ) : null}
+              <dt>来源版本</dt>
+              <dd>{asset.source?.version || "未登记"}</dd>
               {asset.source?.path ? (
                 <>
-                  <dt>来源路径</dt>
+                  <dt>本地源码</dt>
                   <dd>
                     <code>{asset.source.path}</code>
                   </dd>
                 </>
               ) : null}
+              {asset.source?.checkedAt ? (
+                <>
+                  <dt>核对日期</dt>
+                  <dd>{asset.source.checkedAt}</dd>
+                </>
+              ) : null}
             </dl>
+            {asset.source?.note ? <p className="aw-hint">{asset.source.note}</p> : null}
             {asset.assetMarked ? (
               <p className="aw-hint">这是手动登记的标记，保存在 data/asset-overrides.json，不改动原 manifest。</p>
             ) : null}
@@ -263,6 +319,14 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
                 资产标记
               </button>
             ) : null}
+          </section>
+
+          <section>
+            <h3>AI 复刻提示词</h3>
+            <p className="aw-hint">
+              提示词按钮固定在底部栏，不随内容滚动。复制后粘给编码 AI 复刻成网页组件，或粘给视频模型还原这个画面。
+            </p>
+            <p className="aw-prompt-foot">英文正文 + 中文说明行；参数、动效节奏与验收标准都写进去了。</p>
           </section>
 
           {asset.knownIssues?.length ? (
@@ -358,14 +422,17 @@ export function DetailDrawer({ asset, variants, onClose, onOpenGallery, onImageM
         ) : null}
 
         <footer className="aw-drawer-foot">
-          <button type="button" className="aw-btn aw-btn-ghost" onClick={onClose}>
-            关闭
-          </button>
-          {asset.type === "component" || asset.type === "motion" ? (
-            <button type="button" className="aw-btn aw-btn-primary" onClick={() => onOpenGallery(asset)}>
-              在开发画廊打开
+          <PromptButtons asset={asset} copied={copied} onCopy={copy} compact />
+          <div className="aw-drawer-foot-actions">
+            <button type="button" className="aw-btn aw-btn-ghost" onClick={onClose}>
+              关闭
             </button>
-          ) : null}
+            {asset.type === "component" || asset.type === "motion" ? (
+              <button type="button" className="aw-btn aw-btn-primary" onClick={() => onOpenGallery(asset)}>
+                在开发画廊打开
+              </button>
+            ) : null}
+          </div>
         </footer>
       </aside>
     </div>

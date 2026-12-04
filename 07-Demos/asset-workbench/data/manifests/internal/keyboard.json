@@ -146,10 +146,20 @@
   "source": {
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
-    "path": "08-Third-Party/UI-Motion/aceternity/components/ui/keyboard.tsx",
+    "path": "08-Third-Party/UI-Motion/aceternity/components/keyboard-demo.tsx",
     "sound": "07-Demos/asset-workbench/public/sounds/sound.ogg",
-    "registry": "https://ui.aceternity.com/registry/keyboard-demo.json",
-    "version": "本地副本（未获取 commit/tag）"
+    "registry": "keyboard-demo",
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "Aceternity UI",
+    "originalName": "Keyboard Demo",
+    "registryUrl": "https://ui.aceternity.com/registry/keyboard-demo.json",
+    "verified": true,
+    "pageUrl": "https://ui.aceternity.com/components/keyboard",
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/aceternity/components/keyboard-demo.tsx",
+      "08-Third-Party/UI-Motion/aceternity/components/ui/keyboard.tsx"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-keyboard",
   "knownIssues": [

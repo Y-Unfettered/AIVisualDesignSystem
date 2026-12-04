@@ -121,8 +121,18 @@
   "source": {
     "project": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
-    "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "path": "08-Third-Party/UI-Motion/aceternity/components/ui/3d-card.tsx",
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "Aceternity UI",
+    "originalName": "3d Card",
+    "registry": "3d-card",
+    "registryUrl": "https://ui.aceternity.com/registry/3d-card.json",
+    "verified": true,
+    "pageUrl": "https://ui.aceternity.com/components/3d-card-effect",
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/aceternity/components/ui/3d-card.tsx"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-tilt-card",
   "recommendedUse": "产品展示、作品封面、硬件/潮玩卡片。",

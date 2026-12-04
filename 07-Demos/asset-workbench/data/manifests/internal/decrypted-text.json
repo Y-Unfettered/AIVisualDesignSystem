@@ -218,9 +218,19 @@
   },
   "source": {
     "project": "React Bits",
-    "url": "https://www.reactbits.dev/",
-    "path": "08-Third-Party/UI-Motion/",
-    "version": "本地副本（未获取 commit/tag）"
+    "url": "https://reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/reactbits/DecryptedText/DecryptedText.tsx",
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "React Bits",
+    "originalName": "DecryptedText",
+    "registry": "DecryptedText-TS-CSS",
+    "registryUrl": "https://reactbits.dev/r/DecryptedText-TS-CSS.json",
+    "verified": true,
+    "pageUrl": "https://reactbits.dev/text-animations/decrypted-text",
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/reactbits/DecryptedText/DecryptedText.tsx"
+    ]
   },
   "variantsDir": "data/variants/motion.ui-decrypted-text",
   "recommendedUse": "科技、安全、AI 主题的首屏标题，HUD 状态字，视频里的系统启动字样。",
