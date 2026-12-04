@@ -30,7 +30,6 @@ export const ASSET_TYPE_LABEL: Record<AssetType, string> = {
   image: "图片",
   video: "视频",
   audio: "音效",
-  scene: "场景",
 };
 
 export function applyAssetOverride(asset: AssetManifest, override?: AssetOverride): AssetManifest {

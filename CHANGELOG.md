@@ -162,3 +162,12 @@
 - 抽屉滚动锁抽成 `useDrawerScrollLock`，资产详情与风格详情共用；`qa-round4.mjs`、`qa-screenshots.mjs` 的 `#/scenes` 同步改成 `#/styles`。
 - 验收：`tsc --noEmit` 与 `vite build` 通过；`22/22` 项浏览器实测通过（色板 13/14 色、三个复制按钮剪贴板 3082/1654/1421 字符、抽屉锁滚动、关闭回原位、1024 宽零溢出、风格库页面零控制台错误）。
 - 已知问题（既有，不属本次改动）：动效卡片的 `@hugeicons/core-free-icons` 预构建包在 dev 下返回 500（`#/all`、`#/motion` 各报一条），不影响页面渲染。
+> AI署名: WorkBuddy | 2026-12-04 | 登记卡片堆叠交换（CardSwap）动效入库
+
+## 后续更新 — 2026-12-04（卡片堆叠交换入库）
+- UI 动效库新增 `ui-card-swap`（卡片堆叠交换，来源 React Bits `CardSwap-TS-CSS`，MIT + Commons Clause，源码仅本地隔离保存、不随公开仓库分发）：一组卡片斜向层叠成牌堆，定时把最上层送出、后排依次弹簧补位；支持拖拽飞卡、悬停展开、方向键切换。
+- 工作台画廊实测通过：卡片堆渲染正常、17 项参数（宽高、横向/纵向错位、景深、斜切角、可见张数、交换间隔、速度、回弹、视差、悬停展开、压暗、圆角与三个开关）实时生效，相隔 4 秒两帧像素不同（自动交换在跑），控制台零报错。
+- 示例卡片改用本地内容，不用组件自带的 Unsplash 外链图片，画廊预览不再依赖外网。
+- 顺带修掉既有隐患：CardSwap 按分行的写法引入 `@hugeicons/core-free-icons`，会触发整包预构建（8MB）并在 dev 下 500 报错；`scripts/fetch-ui-motion.mjs` 新增一条改写规则把它换成本地最小图标集，并在 `src/assets/ui-motion/shims/icons.tsx` 补 Beach / Bridge / Cloud / Sunset 四个线性图标（12 → 16）。
+- 验收：`tsc --noEmit` 对本次改动文件零报错（`src/App.tsx` 另有与本次无关的报错，属另一条进行中的任务）；`npm run ui:fetch`、`ui:docs`、`manifests` 全部成功，动效库条目 29 → 30，总索引 58 条。
+
