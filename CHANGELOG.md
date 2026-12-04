@@ -7,6 +7,7 @@
 > AI署名: WorkBuddy | 2026-12-03 | 登记 UI 动效库机械键盘接入
 > AI署名: 豆包 | 2026-12-03 | 登记 28 条网页 UI 动效、口令表与许可边界
 > AI署名: WorkBuddy | 2026-12-04 | 登记资产状态规则调整：统一项目自有、草稿可标记、来源版本登记
+> AI署名: doubao | 2026-12-04 | 登记工作台首屏加载修复：键盘动效的 tabler 图标改为本地替身
 
 ## 0.1.0 — 2026-12-01
 - 建立核心规则、Finder 风格草案、组件展示和静态预览。
@@ -106,3 +107,10 @@
 - `data/asset-overrides.json` 的 25 条历史许可覆盖清空，schema 升到 0.2.0；原 `LICENSE` 文件与第三方源码目录未改动。
 - 清理两组重复 manifest（`motion.ui-keyboard`、`motion.ui-shiny-text` 各有两个文件，导致画廊把「机械键盘」「流光文字」各显示两遍并报 React 重复 key）：按字段合并为单份后删除副本，资产索引从 59 条降到 57 条，动效卡从 58 张降到 56 张。
 - 验收：`npm run typecheck` 与 `npm run build` 通过；`scripts/qa-status-source.mjs` 12 项全过（无「第三方受限 / 使用限制」字样、状态筛选三项、动效说明 56、卡片无重复、详情有「来源与版本」与「资产标记」、素材库无「授权状态」），四个页面控制台零报错；实测草稿改「项目自有」写入 `images.json`、动效改「已验收」写入 `asset-overrides.json`，测试数据已还原。
+
+## 后续更新 — 2026-12-04（工作台首屏加载修复）
+- 工作台首屏加载从 7109 个请求降到 208 个，DOMContentLoaded 由 5.86 s 降到 0.69 s，资产卡可用约 1.2 s（无头 Chrome、禁缓存、同机测量）。
+- 根因：机械键盘动效（`08-Third-Party/UI-Motion/aceternity/components/ui/keyboard.tsx`）从 `@tabler/icons-react` 桶文件只导入 19 个图标，而该包被 `optimizeDeps.exclude` 排除预构建，dev 下整包 6966 个图标文件被逐个当 ES 模块请求（6903 个请求、约 44 MB JS）。
+- 修法：新增自包含替身 `src/assets/ui-motion/shims/tabler-icons.tsx`（19 个图标的 SVG 定义落地到项目内，零运行时依赖，outline/filled 两套默认属性与 color/size/stroke/title/className 透传与官方一致），`vite.config.ts` 用精确匹配的 `resolveId` 插件把裸包名改写到替身；不用字符串 alias 是因为它按「等值或前缀 + /」匹配，会把替身内部路径一起改写。
+- `optimizeDeps.exclude` 保留：依赖扫描器读原始源码时仍会看到这个包，排除可避免冷启动时把整包拉进预构建。
+- 验收：`npm run typecheck`、`npm run build` 通过；`#/keyboard-demo` 与动效库「机械键盘」卡片实测 20 个 `svg.tabler-icon` 全部带 path、4 个 filled 变体正常、控制台零报错；资产数仍为 232（组件 2 / 动效 56 / 素材 174），第三方源码零改动。
