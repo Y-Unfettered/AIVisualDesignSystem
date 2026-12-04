@@ -1,6 +1,7 @@
 // AI署名: 豆包 | 2026-12-02 | 配置工作台 React/Vite 宿主与本地文件 API
 // AI署名: Claude | 2026-12-02 | 挂载演示直连路由（立体书定格 iframe）
 // AI署名: doubao | 2026-12-04 | 键盘动效的 tabler 图标改为精确 shim，避免整包 6966 个图标在 dev 下逐个请求
+// AI署名: doubao | 2026-12-04 | 忽略 .qa 与 dist 的文件监听，修复测试 profile 堆积导致的冷启动分钟级卡顿
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -38,7 +39,13 @@ export default defineConfig({
     fs: { allow: [repoRoot] },
     watch: {
       // 第三方目录里的 node_modules 是本地链接，只用于解析依赖，不参与热更新监听
-      ignored: ["**/08-Third-Party/UI-Motion/node_modules/**"],
+      // `.qa` 放的是测量脚本与浏览器 profile；profile 曾堆到 7.6 GB / 6.4 万文件，chokidar 爬它会把事件循环占满，
+      // 表现为「冷启动后首个 CSS 请求等 48 s」。`.qa`、`dist` 都不参与源码热更新，直接排除。
+      ignored: [
+        "**/08-Third-Party/UI-Motion/node_modules/**",
+        "**/.qa/**",
+        "**/dist/**",
+      ],
     },
   },
   optimizeDeps: {

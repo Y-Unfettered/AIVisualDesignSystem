@@ -8,6 +8,7 @@
 > AI署名: 豆包 | 2026-12-03 | 登记 28 条网页 UI 动效、口令表与许可边界
 > AI署名: WorkBuddy | 2026-12-04 | 登记资产状态规则调整：统一项目自有、草稿可标记、来源版本登记
 > AI署名: doubao | 2026-12-04 | 登记工作台首屏加载修复：键盘动效的 tabler 图标改为本地替身
+> AI署名: doubao | 2026-12-04 | 登记工作台冷启动卡顿修复：测试浏览器 profile 移出仓库并加监听忽略
 
 ## 0.1.0 — 2026-12-01
 - 建立核心规则、Finder 风格草案、组件展示和静态预览。
@@ -122,3 +123,10 @@
 - 资产列表分批渲染：首批 60 张，底部哨兵进入 800px 预取区再追加 60，筛选条件变化时重置；返回列表恢复滚动位置时若目标位置超过已渲染高度，会继续补批次，实测 2400px 位置原样恢复。
 - 初始化接口并行：`initStore` 之后 health 之外的 library / overrides / variants / scenes 四个读取改为 `Promise.all`，任一失败只影响自己那部分。
 - 验收：`npm run typecheck`、`npm run build` 通过；首屏 60 张卡、滚到底 232 张、加载更多提示消失；机械键盘卡片预览 20 个图标与舞台正常；开发画廊打开、播放控件、参数检查器正常，返回列表滚动位置 2400 → 2400；组件库、动效库、素材库（174 张）、场景视图均无控制台报错；第三方源码零改动。
+
+## 后续更新 — 2026-12-04（工作台冷启动卡顿：测试 profile 拖垮 dev server）
+- 现象：关掉服务后双击 `start.bat`，第一次进页面要将近一分钟（用户侧 DevTools：`DOMContentLoaded 34.6 s`、`Finish 53.3 s`、108 个请求，其中大量 304 单条耗时 8.44 s）；前两批优化把请求数降到 102 后问题依旧，说明瓶颈在 dev server 响应速度，不在页面代码量。
+- 根因：`07-Demos/asset-workbench/.qa/` 下堆了 9 个无人值守浏览器 profile（`edge-profile*`）与一个废弃 cacheDir，合计 7.6 GB、6.4 万个文件，位置正好在 Vite 的 `root` 内。dev server 启动后要爬完这棵目录树，事件循环被占满，所有模块请求排队——实测冷启动后首个 `/src/style.css` 请求 48.4 s（同一文件只有 45.9 KB 纯 CSS，无 Tailwind 指令、无 `@import`、无 `url()`）。
+- 修法：`vite.config.ts` 的 `server.watch.ignored` 增加 `**/.qa/**`、`**/dist/**`；`AGENTS.md` 新增「本地测试产物」约定——浏览器 profile 一律放 `%TEMP%`，不落仓库。已把现有 7.6 GB profile 移到 `%TEMP%\aw-qa-archive`（未删除，由用户决定去留）。
+- 效果（同机、冷启动 dev server、禁缓存）：`/src/style.css` 首次 48 431 ms → 12–612 ms、二次 7 252 ms → 8–10 ms；真实浏览器冷访问 `DOMContentLoaded` 34.6 s → **0.78 s**、`Load` 0.78 s、资产卡可用 **1.21 s**，首屏仍 60 张、滚动到底 232 张。
+- 验收：`npm run typecheck`、`npm run build` 通过（产物与第二批一致：index 773 KB / motion 579 KB / images 131 KB）；`verify-batch2.mjs` 分批、键盘卡 20 图标、画廊、参数检查器、滚动恢复 2400→2400、四视图全部通过且零报错；HMR 实测改 `src/style.css` 圆角变量 207 ms 生效、不整页刷新，证明忽略规则未误伤源码监听。
