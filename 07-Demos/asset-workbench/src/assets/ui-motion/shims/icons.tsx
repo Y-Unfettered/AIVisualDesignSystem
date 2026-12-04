@@ -1,5 +1,6 @@
 // AI署名: 豆包 | 2026-12-03 | Hugeicons 最小替身：只用 12 个线性图标，避免预构建 8MB 图标包
-// 第三方组件（ReactBits AnimatedList）从 @hugeicons 引入，这里提供同形 API，不改组件源码
+// AI署名: WorkBuddy | 2026-12-04 | 新增 Beach/Bridge/Cloud/Sunset 四个图标，供 ReactBits CardSwap 使用
+// 第三方组件（ReactBits AnimatedList / CardSwap）从 @hugeicons 引入，这里提供同形 API，不改组件源码
 import type { ReactNode } from "react";
 
 export type IconSvgElement = string;
@@ -17,6 +18,10 @@ const PATHS = {
   presentation: "M3 4h18v11H3V4Zm6 15 3-4 3 4",
   table: "M3 4h18v16H3V4Zm0 5h18M3 14h18M10 4v16",
   video: "M3 6h12v12H3V6Zm12 4 6-3v10l-6-3",
+  beach: "M22 12a10 10 0 1 0-20 0Zm-10 0v8a2 2 0 0 0 4 0m-4-18v1",
+  bridge: "M3 18h18m-16 0v-5a7 7 0 0 1 14 0v5m-10 0v-4m6 4v-4m-16-5h18",
+  cloud: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z",
+  sunset: "M17 18a5 5 0 0 0-10 0m5-9V3M4.2 10.2l1.4 1.4M1 18h2m18 0h2M18.5 11.6l1.4-1.4M23 22H1",
 };
 
 export const CodeIcon = PATHS.code;
@@ -31,6 +36,10 @@ export const Pdf01Icon = PATHS.pdf;
 export const Presentation01Icon = PATHS.presentation;
 export const Table01Icon = PATHS.table;
 export const Video01Icon = PATHS.video;
+export const BeachIcon = PATHS.beach;
+export const BridgeIcon = PATHS.bridge;
+export const CloudIcon = PATHS.cloud;
+export const SunsetIcon = PATHS.sunset;
 
 export function HugeiconsIcon({
   icon,

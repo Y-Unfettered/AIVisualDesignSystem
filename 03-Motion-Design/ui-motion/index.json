@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "note": "UI 动效口令表：id 是唯一标识，aliases 是用户可能说的中文/英文口语。先按 aliases 或 keywords 命中，再读对应 manifest 的参数。",
   "library": "03-Motion-Design/ui-motion/",
   "workbench": "07-Demos/asset-workbench/#/motion",
@@ -634,6 +634,44 @@
       "docs": "03-Motion-Design/ui-motion/ui-tilt-card.md",
       "manifest": "07-Demos/asset-workbench/data/manifests/internal/tilt-card.json",
       "source": "aceternity"
+    },
+    {
+      "id": "ui-card-swap",
+      "name": "卡片堆叠交换",
+      "en": "Card Swap",
+      "category": "卡片与按钮",
+      "aliases": [
+        "卡片堆叠",
+        "卡片交换",
+        "飞卡",
+        "堆叠卡片",
+        "card swap",
+        "换卡片"
+      ],
+      "trigger": "自动定时交换；可拖拽最上层飞出，或用方向键切换",
+      "summary": "一组卡片斜向层叠成牌堆，定时把最上层送出、后排依次补位；可拖拽飞卡、悬停展开，带弹簧回弹与视差。",
+      "params": [
+        "width",
+        "height",
+        "cardDistance",
+        "verticalDistance",
+        "depth",
+        "skewAmount",
+        "visibleCards",
+        "delay",
+        "speed",
+        "bounce",
+        "parallax",
+        "hoverSpread",
+        "dim",
+        "cardRadius",
+        "autoplay",
+        "pauseOnHover",
+        "draggable"
+      ],
+      "docs": "03-Motion-Design/ui-motion/ui-card-swap.md",
+      "manifest": "07-Demos/asset-workbench/data/manifests/internal/card-swap.json",
+      "source": "reactbits"
     },
     {
       "id": "ui-card-hover-group",

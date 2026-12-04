@@ -1,0 +1,345 @@
+{
+  "id": "motion.ui-card-swap",
+  "legacyId": "ui-card-swap",
+  "name": "卡片堆叠交换",
+  "type": "motion",
+  "group": "UI 动效",
+  "description": "一组卡片斜向层叠成牌堆，定时把最上层送出、后排依次补位；可拖拽飞卡、悬停展开，带弹簧回弹与视差。",
+  "tags": [
+    "UI 动效",
+    "卡片与按钮",
+    "3D 浮屏",
+    "逐条落位"
+  ],
+  "status": "internal",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "third-party-react-wrapper",
+    "path": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "entry": "07-Demos/asset-workbench/src/assets/ui-motion/effects.ts"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/ui-motion/ui-card-swap.md",
+    "title": "卡片堆叠交换 · Card Swap",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "width",
+        "label": "卡片宽",
+        "type": "range",
+        "default": 420,
+        "description": "卡片宽；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 240,
+        "max": 640,
+        "step": 10,
+        "unit": "px",
+        "constraints": "取值 240–640 px，步长 10"
+      },
+      {
+        "key": "height",
+        "label": "卡片高",
+        "type": "range",
+        "default": 280,
+        "description": "卡片高；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 160,
+        "max": 420,
+        "step": 10,
+        "unit": "px",
+        "constraints": "取值 160–420 px，步长 10"
+      },
+      {
+        "key": "cardDistance",
+        "label": "横向错位",
+        "type": "range",
+        "default": 56,
+        "description": "横向错位；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 120,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 0–120 px，步长 2"
+      },
+      {
+        "key": "verticalDistance",
+        "label": "纵向错位",
+        "type": "range",
+        "default": 66,
+        "description": "纵向错位；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 140,
+        "step": 2,
+        "unit": "px",
+        "constraints": "取值 0–140 px，步长 2"
+      },
+      {
+        "key": "depth",
+        "label": "景深",
+        "type": "range",
+        "default": 90,
+        "description": "景深；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 200,
+        "step": 5,
+        "unit": "px",
+        "constraints": "取值 0–200 px，步长 5"
+      },
+      {
+        "key": "skewAmount",
+        "label": "斜切角",
+        "type": "range",
+        "default": 6,
+        "description": "斜切角；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 14,
+        "step": 0.5,
+        "unit": "°",
+        "constraints": "取值 0–14 °，步长 0.5"
+      },
+      {
+        "key": "visibleCards",
+        "label": "可见张数",
+        "type": "range",
+        "default": 3,
+        "description": "可见张数受卡片总数限制，超过的张数排在队尾隐藏。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 2,
+        "max": 5,
+        "step": 1,
+        "constraints": "取值 2–5，步长 1"
+      },
+      {
+        "key": "delay",
+        "label": "交换间隔",
+        "type": "range",
+        "default": 3200,
+        "description": "相邻两次自动交换的间隔，3200ms 左右观感最稳。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 1000,
+        "max": 8000,
+        "step": 100,
+        "unit": "ms",
+        "constraints": "取值 1000–8000 ms，步长 100"
+      },
+      {
+        "key": "speed",
+        "label": "动画速度",
+        "type": "range",
+        "default": 1,
+        "description": "动画速度；默认值取自第三方组件的公开 props。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "min": 0.2,
+        "max": 2,
+        "step": 0.1,
+        "constraints": "取值 0.2–2，步长 0.1"
+      },
+      {
+        "key": "bounce",
+        "label": "回弹幅度",
+        "type": "range",
+        "default": 0.35,
+        "description": "弹簧欠阻尼程度，0.35 有轻微过冲；0 是完全无回弹。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "constraints": "取值 0–1，步长 0.05"
+      },
+      {
+        "key": "parallax",
+        "label": "视差强度",
+        "type": "range",
+        "default": 0.5,
+        "description": "指针移动时整个牌堆的视差偏移量，0.5 自然不晕。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "constraints": "取值 0–1，步长 0.05"
+      },
+      {
+        "key": "hoverSpread",
+        "label": "悬停展开",
+        "type": "range",
+        "default": 0.12,
+        "description": "悬停时层叠间距放大的比例，0.1–0.2 之间像「摊牌」。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 0.5,
+        "step": 0.02,
+        "constraints": "取值 0–0.5，步长 0.02"
+      },
+      {
+        "key": "dim",
+        "label": "后排压暗",
+        "type": "range",
+        "default": 0.5,
+        "description": "后排卡片压暗程度，配合 depth 营造景深。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "constraints": "取值 0–1，步长 0.05"
+      },
+      {
+        "key": "cardRadius",
+        "label": "圆角",
+        "type": "range",
+        "default": 18,
+        "description": "圆角；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false,
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "unit": "px",
+        "constraints": "取值 0–32 px，步长 1"
+      },
+      {
+        "key": "autoplay",
+        "label": "自动交换",
+        "type": "boolean",
+        "default": true,
+        "description": "自动交换；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "pauseOnHover",
+        "label": "悬停暂停",
+        "type": "boolean",
+        "default": true,
+        "description": "悬停暂停；默认值取自第三方组件的公开 props。",
+        "group": "外观",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "draggable",
+        "label": "可拖拽",
+        "type": "boolean",
+        "default": true,
+        "description": "可拖拽；默认值取自第三方组件的公开 props。",
+        "group": "行为",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "width": 420,
+      "height": 280,
+      "cardDistance": 56,
+      "verticalDistance": 66,
+      "depth": 90,
+      "skewAmount": 6,
+      "visibleCards": 3,
+      "delay": 3200,
+      "speed": 1,
+      "bounce": 0.35,
+      "parallax": 0.5,
+      "hoverSpread": 0.12,
+      "dim": 0.5,
+      "cardRadius": 18,
+      "autoplay": true,
+      "pauseOnHover": true,
+      "draggable": true
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "动效按组件自身节奏运行或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "冻结当前帧；CSS 动画可完全暂停，JS 驱动的组件可能有残留"
+    }
+  ],
+  "timeline": {
+    "kind": "loop-or-once",
+    "steps": [
+      {
+        "key": "play",
+        "label": "播放",
+        "description": "自动定时交换；可拖拽最上层飞出，或用方向键切换"
+      },
+      {
+        "key": "replay",
+        "label": "重播",
+        "description": "递增播放令牌，重建组件，从首帧重放"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "React Bits 组件源码（本地隔离）"
+  ],
+  "license": {
+    "status": "self",
+    "label": "项目本地登记 · 来源见 source 字段"
+  },
+  "source": {
+    "project": "React Bits",
+    "url": "https://reactbits.dev/",
+    "path": "08-Third-Party/UI-Motion/reactbits/CardSwap.tsx",
+    "version": "本地副本（未获取 commit/tag）",
+    "site": "React Bits",
+    "originalName": "CardSwap",
+    "registry": "CardSwap-TS-CSS",
+    "registryUrl": "https://reactbits.dev/r/CardSwap-TS-CSS.json",
+    "verified": true,
+    "pageUrl": "https://reactbits.dev/components/card-swap",
+    "checkedAt": "2026-12-04",
+    "localFiles": [
+      "08-Third-Party/UI-Motion/reactbits/CardSwap.tsx",
+      "08-Third-Party/UI-Motion/reactbits/CardSwap.css"
+    ]
+  },
+  "variantsDir": "data/variants/motion.ui-card-swap",
+  "recommendedUse": "作品集、功能卡轮播、需要强调「一叠可翻内容」的首屏模块；深色底最有质感。",
+  "knownIssues": [
+    "组件容器必须给显式高度，否则舞台塌缩看不到卡片。"
+  ]
+}

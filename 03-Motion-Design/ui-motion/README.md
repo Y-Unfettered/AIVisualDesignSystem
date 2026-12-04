@@ -1,6 +1,7 @@
 # UI 动效库
 
 > AI署名: 豆包 | 2026-12-03 | 建立网页 UI 动效条目、口令表与 AI 调用契约
+> AI署名: WorkBuddy | 2026-12-04 | 新增卡片堆叠交换口令行，React Bits 计数 14 → 15
 
 这里收录网页界面里可复用的动效：文字、背景、卡片与按钮、列表与终端。每条同时有可交互示范、可调参数、可复制代码和一句能叫得应的口令。
 
@@ -44,6 +45,7 @@
 | 磁吸按钮 | Magnet | `ui-magnet` | 卡片与按钮 | 磁吸按钮 / 磁铁按钮 / magnet | 指针进入吸附范围 |
 | 流光描边 | Moving Border | `ui-moving-border` | 卡片与按钮 | 流光描边 / 流动边框 / moving border | 自动循环 |
 | 3D 倾斜卡片 | 3D Card | `ui-tilt-card` | 卡片与按钮 | 3D 倾斜卡片 / 倾斜卡片 / 3d card | 指针悬停 |
+| 卡片堆叠交换 | Card Swap | `ui-card-swap` | 卡片与按钮 | 卡片堆叠 / 卡片交换 / 飞卡 | 自动定时交换；可拖拽最上层飞出，或用方向键切换 |
 | 悬停卡片组 | Card Hover Effect | `ui-card-hover-group` | 卡片与按钮 | 悬停卡片组 / 卡片网格高亮 / card hover | 指针悬停 |
 | 硬偏移按钮 | Hard Offset Button | `ui-hard-offset-button` | 卡片与按钮 | 硬偏移按钮 / 实心阴影按钮 / hard offset | 悬停 / 按下 |
 | 无限卡片 | Infinite Moving Cards | `ui-infinite-cards` | 列表 | 无限卡片 / 卡片循环 / infinite cards | 循环 |
@@ -57,7 +59,7 @@
 | 站点 | 收了几条 | 许可 | 源码能否随仓库分发 |
 |---|---|---|---|
 | Aceternity UI | 9 | 禁止再分发源文件 | 否，本地 `npm run ui:fetch` 还原 |
-| React Bits | 14 | MIT + Commons Clause | 否，组件本身不得再分发 |
+| React Bits | 15 | MIT + Commons Clause | 否，组件本身不得再分发 |
 | CYBR//UI | 5 | MIT | 可 |
 | shadcn.io | 0（首批） | 账号 token 分发 | 否 |
 

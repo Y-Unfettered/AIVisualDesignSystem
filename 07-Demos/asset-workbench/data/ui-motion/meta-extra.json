@@ -2,7 +2,13 @@
   "ui-aurora": {
     "category": "背景",
     "en": "Aurora Background",
-    "aliases": ["极光", "极光背景", "aurora", "氛围渐变", "彩色雾"],
+    "aliases": [
+      "极光",
+      "极光背景",
+      "aurora",
+      "氛围渐变",
+      "彩色雾"
+    ],
     "trigger": "自动循环",
     "source": "aceternity",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
@@ -19,7 +25,13 @@
   "ui-spotlight": {
     "category": "背景",
     "en": "Spotlight",
-    "aliases": ["顶部聚光", "聚光灯", "spotlight", "斜射光", "一束光"],
+    "aliases": [
+      "顶部聚光",
+      "聚光灯",
+      "spotlight",
+      "斜射光",
+      "一束光"
+    ],
     "trigger": "进场播放一次（约 2 秒）",
     "source": "aceternity",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
@@ -35,7 +47,13 @@
   "ui-beams": {
     "category": "背景",
     "en": "Background Beams",
-    "aliases": ["光束", "背景光束", "beams", "斜线光", "光线路径"],
+    "aliases": [
+      "光束",
+      "背景光束",
+      "beams",
+      "斜线光",
+      "光线路径"
+    ],
     "trigger": "进场逐条描画一次",
     "source": "aceternity",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
@@ -51,7 +69,12 @@
   "ui-meteors": {
     "category": "背景",
     "en": "Meteors",
-    "aliases": ["流星", "流星雨", "meteors", "划过光点"],
+    "aliases": [
+      "流星",
+      "流星雨",
+      "meteors",
+      "划过光点"
+    ],
     "trigger": "循环",
     "source": "aceternity",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
@@ -67,7 +90,13 @@
   "ui-dot-grid": {
     "category": "背景",
     "en": "Dot Grid",
-    "aliases": ["点阵", "呼吸点阵", "dot grid", "互动点阵", "鼠标推开点"],
+    "aliases": [
+      "点阵",
+      "呼吸点阵",
+      "dot grid",
+      "互动点阵",
+      "鼠标推开点"
+    ],
     "trigger": "指针交互 + 点击冲击",
     "source": "reactbits",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
@@ -84,7 +113,13 @@
   "ui-data-rain": {
     "category": "背景",
     "en": "Data Rain",
-    "aliases": ["数据雨", "字符雨", "matrix", "代码雨", "黑客背景"],
+    "aliases": [
+      "数据雨",
+      "字符雨",
+      "matrix",
+      "代码雨",
+      "黑客背景"
+    ],
     "trigger": "循环",
     "source": "cybr",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/background.tsx",
@@ -101,7 +136,13 @@
   "ui-spotlight-card": {
     "category": "卡片与按钮",
     "en": "Spotlight Card",
-    "aliases": ["聚光卡片", "鼠标光斑卡片", "spotlight card", "跟随光", "卡片高光"],
+    "aliases": [
+      "聚光卡片",
+      "鼠标光斑卡片",
+      "spotlight card",
+      "跟随光",
+      "卡片高光"
+    ],
     "trigger": "指针悬停跟随",
     "source": "reactbits",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
@@ -118,7 +159,13 @@
   "ui-star-border": {
     "category": "卡片与按钮",
     "en": "Star Border",
-    "aliases": ["星轨描边", "星点边框", "star border", "跑马边框", "流光按钮"],
+    "aliases": [
+      "星轨描边",
+      "星点边框",
+      "star border",
+      "跑马边框",
+      "流光按钮"
+    ],
     "trigger": "自动循环 + 悬停增亮",
     "source": "reactbits",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
@@ -135,7 +182,13 @@
   "ui-glare-hover": {
     "category": "卡片与按钮",
     "en": "Glare Hover",
-    "aliases": ["光泽掠过", "扫光卡片", "glare hover", "反光", "高光扫过"],
+    "aliases": [
+      "光泽掠过",
+      "扫光卡片",
+      "glare hover",
+      "反光",
+      "高光扫过"
+    ],
     "trigger": "悬停触发一次",
     "source": "reactbits",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
@@ -152,7 +205,13 @@
   "ui-magnet": {
     "category": "卡片与按钮",
     "en": "Magnet",
-    "aliases": ["磁吸按钮", "磁铁按钮", "magnet", "吸附按钮", "跟手按钮"],
+    "aliases": [
+      "磁吸按钮",
+      "磁铁按钮",
+      "magnet",
+      "吸附按钮",
+      "跟手按钮"
+    ],
     "trigger": "指针进入吸附范围",
     "source": "reactbits",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
@@ -169,7 +228,13 @@
   "ui-moving-border": {
     "category": "卡片与按钮",
     "en": "Moving Border",
-    "aliases": ["流光描边", "流动边框", "moving border", "跑马灯边框", "轮廓光"],
+    "aliases": [
+      "流光描边",
+      "流动边框",
+      "moving border",
+      "跑马灯边框",
+      "轮廓光"
+    ],
     "trigger": "自动循环",
     "source": "aceternity",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
@@ -185,7 +250,13 @@
   "ui-tilt-card": {
     "category": "卡片与按钮",
     "en": "3D Card",
-    "aliases": ["3D 倾斜卡片", "倾斜卡片", "3d card", "跟随鼠标倾斜", "立体卡片"],
+    "aliases": [
+      "3D 倾斜卡片",
+      "倾斜卡片",
+      "3d card",
+      "跟随鼠标倾斜",
+      "立体卡片"
+    ],
     "trigger": "指针悬停",
     "source": "aceternity",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
@@ -201,7 +272,12 @@
   "ui-card-hover-group": {
     "category": "卡片与按钮",
     "en": "Card Hover Effect",
-    "aliases": ["悬停卡片组", "卡片网格高亮", "card hover", "跟随高亮"],
+    "aliases": [
+      "悬停卡片组",
+      "卡片网格高亮",
+      "card hover",
+      "跟随高亮"
+    ],
     "trigger": "指针悬停",
     "source": "aceternity",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
@@ -217,7 +293,13 @@
   "ui-hard-offset-button": {
     "category": "卡片与按钮",
     "en": "Hard Offset Button",
-    "aliases": ["硬偏移按钮", "实心阴影按钮", "hard offset", "赛博按钮", "按下感"],
+    "aliases": [
+      "硬偏移按钮",
+      "实心阴影按钮",
+      "hard offset",
+      "赛博按钮",
+      "按下感"
+    ],
     "trigger": "悬停 / 按下",
     "source": "cybr",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
@@ -233,7 +315,13 @@
   "ui-infinite-cards": {
     "category": "列表",
     "en": "Infinite Moving Cards",
-    "aliases": ["无限卡片", "卡片循环", "infinite cards", "口碑滚动", "自动横滑"],
+    "aliases": [
+      "无限卡片",
+      "卡片循环",
+      "infinite cards",
+      "口碑滚动",
+      "自动横滑"
+    ],
     "trigger": "循环",
     "source": "aceternity",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
@@ -249,7 +337,13 @@
   "ui-logo-loop": {
     "category": "列表",
     "en": "Logo Loop",
-    "aliases": ["无缝跑马灯", "logo 墙", "logo loop", "客户 logo 滚动", "循环滚动"],
+    "aliases": [
+      "无缝跑马灯",
+      "logo 墙",
+      "logo loop",
+      "客户 logo 滚动",
+      "循环滚动"
+    ],
     "trigger": "循环",
     "source": "reactbits",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
@@ -266,7 +360,13 @@
   "ui-animated-list": {
     "category": "列表",
     "en": "Animated List",
-    "aliases": ["列表逐条进入", "列表弹入", "animated list", "条目动画", "消息列表"],
+    "aliases": [
+      "列表逐条进入",
+      "列表弹入",
+      "animated list",
+      "条目动画",
+      "消息列表"
+    ],
     "trigger": "进场 + 悬停 / 方向键",
     "source": "reactbits",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
@@ -282,7 +382,13 @@
   "ui-dock": {
     "category": "列表",
     "en": "Dock",
-    "aliases": ["dock", "底部 dock", "图标放大", "mac dock", "磁吸图标栏"],
+    "aliases": [
+      "dock",
+      "底部 dock",
+      "图标放大",
+      "mac dock",
+      "磁吸图标栏"
+    ],
     "trigger": "指针靠近",
     "source": "reactbits",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
@@ -299,7 +405,13 @@
   "ui-ticker-marquee": {
     "category": "列表",
     "en": "Ticker Marquee",
-    "aliases": ["滚动条", "跑马灯", "ticker", "公告滚动", "循环字幕"],
+    "aliases": [
+      "滚动条",
+      "跑马灯",
+      "ticker",
+      "公告滚动",
+      "循环字幕"
+    ],
     "trigger": "循环，悬停暂停",
     "source": "cybr",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/lists.tsx",
@@ -315,7 +427,13 @@
   "ui-keyboard": {
     "category": "交互",
     "en": "Keyboard",
-    "aliases": ["键盘", "按键键盘", "键帽", "敲键盘", "keyboard"],
+    "aliases": [
+      "键盘",
+      "按键键盘",
+      "键帽",
+      "敲键盘",
+      "keyboard"
+    ],
     "trigger": "点击键帽或按实体键盘，按下与抬起各触发一次",
     "source": "aceternity",
     "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/keyboard.tsx",
@@ -373,5 +491,36 @@
         }
       ]
     }
+  },
+  "ui-card-swap": {
+    "category": "卡片与按钮",
+    "en": "Card Swap",
+    "aliases": [
+      "卡片堆叠",
+      "卡片交换",
+      "飞卡",
+      "堆叠卡片",
+      "card swap",
+      "换卡片"
+    ],
+    "trigger": "自动定时交换；可拖拽最上层飞出，或用方向键切换",
+    "source": "reactbits",
+    "implFile": "07-Demos/asset-workbench/src/assets/ui-motion/cards.tsx",
+    "appearance": "一组卡片斜向层叠成牌堆，后排按景深缩小压暗；最上定时向下飞出，后排依次弹簧补位，悬停时牌堆展开、指针带视差。",
+    "use": "作品集、功能卡轮播、需要强调「一叠可翻内容」的首屏模块；深色底最有质感。",
+    "avoid": "信息密集的表单/表格区；需要用户逐张仔细阅读的长文内容（自动换牌会打断阅读）。",
+    "impl": "自写弹簧积分器逐帧驱动 translate3d+rotate+skewY；换牌时最上层沿方向矢量飞出 clearance 距离后归入队尾。拖拽基于 pointer capture 采样速度，超过阈值按甩出方向飞走，否则弹回。",
+    "a11y": "容器 role=region 且可聚焦，方向键可切换；prefers-reduced-motion 时去掉回弹与视差，停在静态层叠。动画不改变文档流。",
+    "paramHelp": {
+      "delay": "相邻两次自动交换的间隔，3200ms 左右观感最稳。",
+      "bounce": "弹簧欠阻尼程度，0.35 有轻微过冲；0 是完全无回弹。",
+      "parallax": "指针移动时整个牌堆的视差偏移量，0.5 自然不晕。",
+      "hoverSpread": "悬停时层叠间距放大的比例，0.1–0.2 之间像「摊牌」。",
+      "dim": "后排卡片压暗程度，配合 depth 营造景深。",
+      "visibleCards": "可见张数受卡片总数限制，超过的张数排在队尾隐藏。"
+    },
+    "knownIssues": [
+      "组件容器必须给显式高度，否则舞台塌缩看不到卡片。"
+    ]
   }
 }
