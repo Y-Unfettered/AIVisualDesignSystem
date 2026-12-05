@@ -157,4 +157,11 @@ workbuddy（当前产品/环境名，小写英文；与看板、git 分支、署
 ### git 收尾记录
 
 - 分支：`agent/workbuddy/five-motion-assets`，本地提交 `6071284`（34 文件，6507 行新增）。按路径精确 `git add`，未用 `-A` / `.`。
-- 远端推送失败：首次 `Error in the HTTP2 framing layer`，改用 HTTP/1.1 后 `CONNECT tunnel failed, response 502`。属网络/代理阻断，非代码问题；按规则停止重试。分支保留在本地，待网络恢复后由用户执行 `git push -u origin agent/workbuddy/five-motion-assets`，或直接合并本地分支。
+- 远端推送：首次遇 HTTP2 framing / 502 代理错误，网络恢复后重试成功。分支 `agent/workbuddy/five-motion-assets` 已推到 origin 并设为 upstream，含入库提交 `98e6b92` 与舞台适配修复 `b4dc158`；未直接合 main，交用户合并。
+
+### 用户验收返工（2026-12-05 23:20，workbuddy）
+
+- 用户反馈：画廊预览里扇形卡、加缪翻牌等内容只占舞台左上角一小块，右侧和下方大片黑边。
+- 原因：`TimelineDemoStage` 的 iframe 按演示原始尺寸设成 1280×720，被放进工作台固定的 1920×1080 舞台，未铺满。
+- 修法：宿主 iframe 固定 1920×1080、移除分演示尺寸参数；前 3 个 1280×720 演示在 `?embed=1` 下去掉 body padding/gap 与 stage-shell 的 max-width，靠原有 `resizeStage()` 按 clientWidth/1280 等比放大 1.5 倍铺满，16:9 不变形。
+- 验收：5 个演示填充率均 1.0（1920×1080 铺满），参数联动回归 4/4 通过，typecheck 通过，控制台零报错。截图在 `.qa/workbench-fill-motion.*.png`。

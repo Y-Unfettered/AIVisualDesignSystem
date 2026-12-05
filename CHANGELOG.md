@@ -180,3 +180,9 @@
 - 素材处理：`3d.html` 两张内嵌 PNG 抽为独立文件；`comic-editor-demo.html` 的 27 处 base64 引用去重为 4 张唯一 JPEG（约 2.4MB），HTML 从 22MB 降到约 52KB；`content-workflow` 移除 GSAP CDN 与 Google Fonts 外链，改走内置零依赖引擎与系统 serif 栈，离线可用。
 - 来源口径：5 个演示均为用户提供、原由其他 Agent 制作，按项目自有资产登记；带 C2PA 签名的 4 张插画与两张人物 PNG 的授权未独立核实，已在文档与 manifest 的 knownIssues 里注明「商用前请用户复核」。
 - 注意：`npm run manifests` 会重写 25 份既有第三方 manifest 的 source 增强字段（site/originalName/pageUrl/verified/repoFile/checkedAt），本次已 git checkout 还原，仅保留 assets.json 的 5 条新增；该生成器隐患仍待单独任务修复。
+> AI署名: workbuddy | 2026-12-05 | 登记叙事演示舞台尺寸黑边修复
+
+## 后续更新 — 2026-12-05（叙事演示舞台适配修复）
+- 修复用户验收反馈：画廊里扇形卡、加缪翻牌等演示只占舞台左上角一小块。根因是 iframe 按演示原始 1280×720 设定，与工作台固定 1920×1080 舞台不匹配。
+- 宿主 iframe 统一为 1920×1080；前 3 个 1280×720 演示在 embed 模式下等比放大 1.5 倍铺满，保持 16:9 不变形。
+- 验收：5 张卡填充率均 1.0、参数联动回归 4/4 通过、typecheck 通过、控制台零报错。

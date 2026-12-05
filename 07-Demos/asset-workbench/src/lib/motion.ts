@@ -1,5 +1,6 @@
 // AI署名: 豆包 | 2026-12-02 | 第三方动效 + 项目自有动效的统一查找表
 // AI署名: workbuddy | 2026-12-05 | 注册 5 个叙事型演示的通用宿主
+// AI署名: workbuddy | 2026-12-05 | 统一宿主为 1920×1080 舞台，移除分演示的尺寸参数
 import React from "react";
 import type { ComponentType } from "react";
 import { EFFECT_GROUPS } from "../../../../08-Third-Party/OverlayStudioFree/effects/registry";
@@ -19,8 +20,6 @@ function timelineEffect(
   defaults: Record<string, unknown>,
   controls: EffectDef<Record<string, unknown>>["controls"],
   tags: EffectDef<Record<string, unknown>>["tags"],
-  stageWidth = 1280,
-  stageHeight = 720,
 ): EffectDef<Record<string, unknown>> {
   const SlugStage = (props: { params: Record<string, unknown>; playToken?: number; playing?: boolean }) =>
     React.createElement(TimelineDemoStage, {
@@ -28,8 +27,6 @@ function timelineEffect(
       params: props.params,
       playToken: props.playToken,
       playing: props.playing,
-      stageWidth,
-      stageHeight,
     });
   return {
     id,
@@ -227,8 +224,6 @@ export const INTERNAL_EFFECTS: EffectDef<Record<string, unknown>>[] = [
       { key: "accentColor", label: "荧光色", type: "color" },
     ],
     ["生长描画", "逐条落位"],
-    1920,
-    1080,
   ),
   timelineEffect(
     "comic-editor-demo",
@@ -237,8 +232,6 @@ export const INTERNAL_EFFECTS: EffectDef<Record<string, unknown>>[] = [
     { showBubbles: true },
     [{ key: "showBubbles", label: "显示角色气泡", type: "toggle" }],
     ["逐条落位", "对撞并置"],
-    1920,
-    1080,
   ),
   ...UI_MOTION_EFFECTS,
 ];

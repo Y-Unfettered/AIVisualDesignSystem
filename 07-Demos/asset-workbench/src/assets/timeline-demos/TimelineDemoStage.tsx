@@ -1,4 +1,5 @@
 // AI署名: workbuddy | 2026-12-05 | 叙事型演示通用 iframe 宿主：一套 postMessage 协议服务 5 个 demo
+// AI署名: workbuddy | 2026-12-05 | 修复 iframe 尺寸与工作台 1920×1080 舞台不匹配导致的黑边
 import React, { useEffect, useRef } from "react";
 
 /**
@@ -16,9 +17,12 @@ interface Props {
   playToken?: number;
   playing?: boolean;
   speed?: number;
-  stageWidth?: number;
-  stageHeight?: number;
 }
+
+// 与工作台 MotionStage 的舞台尺寸一致；不同演示的内部画布（1280×720 / 1920×1080）
+// 在各自 index.html 里按 iframe 宽度等比缩放铺满，宿主不再按演示分别设尺寸。
+const STAGE_W = 1920;
+const STAGE_H = 1080;
 
 const PARAM_KEYS: Record<string, string[]> = {
   "molecule-fan-reveal": ["titleOutline", "titleSolid", "subtitle", "cardItems", "fanSpread", "fanArc", "fanRot"],
@@ -33,8 +37,6 @@ export function TimelineDemoStage({
   params,
   playToken = 0,
   playing = true,
-  stageWidth = 1280,
-  stageHeight = 720,
 }: Props) {
   const frameRef = useRef<HTMLIFrameElement | null>(null);
   const readyRef = useRef(false);
@@ -96,7 +98,7 @@ export function TimelineDemoStage({
         readyRef.current = true;
         syncAll();
       }}
-      style={{ width: stageWidth, height: stageHeight, border: 0, display: "block", background: "#18181b" }}
+      style={{ width: STAGE_W, height: STAGE_H, border: 0, display: "block", background: "#18181b" }}
     />
   );
 }

@@ -62,6 +62,7 @@
 - manifest：`07-Demos/asset-workbench/data/manifests/internal/molecule-fan-reveal.json`
 - 宿主：`src/assets/timeline-demos/TimelineDemoStage.tsx`（5 个演示共用），注册在 `src/lib/motion.ts`
 - 可调参数 7 项，分两组：内容（标题三段、卡片内容）、运动（扇形间距、弧度、旋转）
+- 工作台 iframe 固定 1920×1080；本演示的 1280×720 设计画布在 `?embed=1` 时去掉 body 内边距与 stage-shell 的 max-width，靠 `resizeStage()` 按 clientWidth/1280 等比放大 1.5 倍铺满，不变形。
 - 构建产物由 `server/demoRoutes.ts` 的 `closeBundle` 把演示目录拷入 dist，否则 `vite preview` 里 iframe 404
 
 ## 演进记录

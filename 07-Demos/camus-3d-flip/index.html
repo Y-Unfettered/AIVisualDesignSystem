@@ -302,9 +302,16 @@
       background: rgba(212, 166, 74, 0.14);
     }
   
-    /* 工作台 iframe 嵌入时隐藏自带控制条，只保留工作台的控制条 */
+    /* 工作台 iframe 嵌入：隐藏自带控制条，并把 1280×720 设计画布等比放大铺满 1920×1080 舞台 */
+    body.embed-mode { padding: 0; gap: 0; }
     body.embed-mode .controls-panel,
     body.embed-mode .hud-controls { display: none !important; }
+    body.embed-mode .stage-shell {
+      max-width: none;
+      width: 100%;
+      border-radius: 0;
+      box-shadow: none;
+    }
 </style>
 </head>
 <body>
