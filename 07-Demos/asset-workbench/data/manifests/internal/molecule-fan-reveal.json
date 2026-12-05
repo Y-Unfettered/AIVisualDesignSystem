@@ -1,0 +1,206 @@
+{
+  "id": "motion.molecule-fan-reveal",
+  "legacyId": "molecule-fan-reveal",
+  "name": "化学小分子扇形卡",
+  "type": "motion",
+  "group": "卡片与按钮",
+  "description": "圆形光圈展开，镜头推近到局部特写后拉远并浮现标题，最后八张分子卡扇形定格；标题与卡面内容可换。",
+  "tags": [
+    "卡片与按钮",
+    "聚散飞行",
+    "3D 浮屏",
+    "可换文案"
+  ],
+  "status": "approved",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1280x720"
+  },
+  "implementation": {
+    "kind": "internal-demo-frame",
+    "path": "07-Demos/asset-workbench/src/assets/timeline-demos/TimelineDemoStage.tsx",
+    "entry": "07-Demos/asset-workbench/src/lib/motion.ts",
+    "demo": "07-Demos/molecule-fan-reveal/index.html"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/molecule-fan-reveal.md",
+    "title": "化学小分子扇形卡 · 动效条目",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "titleOutline",
+        "label": "标题前半",
+        "type": "text",
+        "default": "化学",
+        "description": "",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "titleSolid",
+        "label": "标题后半",
+        "type": "text",
+        "default": "小分子药物",
+        "description": "",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "subtitle",
+        "label": "英文副标题",
+        "type": "text",
+        "default": "SMALL MOLECULE DRUGS",
+        "description": "",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "cardItems",
+        "label": "卡片内容",
+        "type": "textarea",
+        "default": "",
+        "description": "每行一张卡：名称 | 通用名 | 年份 | 内容。内容支持 img:图片路径 / text:文字 / 留空。留空整栏恢复内置 8 个分子。",
+        "group": "内容",
+        "editable": true,
+        "required": false,
+        "rows": 8,
+        "constraints": "至少 1 行；图片建议 ≤ 2MB",
+        "help": "每行一张卡：名称 | 通用名 | 年份 | 内容\n内容可用 img:图片路径 或 text:文字，留空只显示标题\n留空整栏则恢复内置 8 个分子卡"
+      },
+      {
+        "key": "fanSpread",
+        "label": "扇形横向间距",
+        "type": "range",
+        "default": 124,
+        "description": "相邻卡片的水平间距，越大扇形越宽。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "unit": "px",
+        "min": 60,
+        "max": 200,
+        "step": 4,
+        "constraints": "取值 60–200 px"
+      },
+      {
+        "key": "fanArc",
+        "label": "扇形弧度",
+        "type": "range",
+        "default": 68,
+        "description": "两侧卡片下沉的弧线高度。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "unit": "px",
+        "min": 0,
+        "max": 160,
+        "step": 4,
+        "constraints": "取值 0–160 px"
+      },
+      {
+        "key": "fanRot",
+        "label": "卡片旋转",
+        "type": "range",
+        "default": 7.2,
+        "description": "相邻卡片的旋转角增量。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "unit": "°",
+        "min": 0,
+        "max": 16,
+        "step": 0.2,
+        "constraints": "取值 0–16 °"
+      }
+    ],
+    "defaults": {
+      "titleOutline": "化学",
+      "titleSolid": "小分子药物",
+      "subtitle": "SMALL MOLECULE DRUGS",
+      "cardItems": "",
+      "fanSpread": 124,
+      "fanArc": 68,
+      "fanRot": 7.2
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "演示时间轴按自身节奏推进或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "iframe 内停在当前帧"
+    },
+    {
+      "key": "replay",
+      "label": "重播",
+      "description": "回到首帧重新播放"
+    }
+  ],
+  "timeline": {
+    "kind": "scripted-scene",
+    "duration": 3.9,
+    "steps": [
+      {
+        "key": "iris",
+        "label": "光圈展开",
+        "at": 0,
+        "description": "圆形光圈从中心展开露出画面"
+      },
+      {
+        "key": "focus",
+        "label": "局部特写",
+        "at": 0.8,
+        "description": "镜头推近到中部两张分子卡"
+      },
+      {
+        "key": "pullback",
+        "label": "拉远与标题",
+        "at": 1.75,
+        "description": "镜头拉远，标题上浮出现"
+      },
+      {
+        "key": "fan",
+        "label": "扇形定格",
+        "at": 2.6,
+        "description": "八张卡扇形展开并定格，可点击抬升"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "iframe 直连 07-Demos/molecule-fan-reveal"
+  ],
+  "license": {
+    "status": "self",
+    "label": "项目本地登记 · 来源见 source 字段"
+  },
+  "source": {
+    "project": "AIVisualDesignSystem",
+    "version": "0.1.0",
+    "path": "07-Demos/molecule-fan-reveal/",
+    "site": "AIVisualDesignSystem",
+    "originalName": "化学小分子扇形卡",
+    "pageUrl": "",
+    "verified": true,
+    "checkedAt": "2026-12-05",
+    "note": "用户提供，原由其他 Agent 制作；2026-12-05 按项目自有资产登记，分子结构 SVG 为演示用示意式，不代表真实药物结构。"
+  },
+  "variantsDir": "data/variants/motion.molecule-fan-reveal",
+  "recommendedUse": "适合知识科普、产品/案例卡片集的片头或转场；卡面换成自有内容后可作为通用「多卡片扇形亮相」模板。需要逐条阅读的正文不要放进卡面。",
+  "knownIssues": [
+    "卡面内容用 img: 指向图片时，相对路径以演示目录 07-Demos/molecule-fan-reveal/ 为基准；单张建议 ≤ 2MB，过大时 postMessage 与变体 JSON 膨胀。",
+    "卡片张数由 cardItems 行数决定，扇形角度/间距按实际张数重算；但镜头特写的起止时间点固定，卡片过多时特写阶段可能只覆盖中间一部分。",
+    "内置 8 个分子 SVG 是示意结构，不是药物化学结构的精确表达，不作为医药专业参考。"
+  ]
+}

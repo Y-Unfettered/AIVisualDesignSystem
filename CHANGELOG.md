@@ -171,3 +171,23 @@
 - 顺带修掉既有隐患：CardSwap 按分行的写法引入 `@hugeicons/core-free-icons`，会触发整包预构建（8MB）并在 dev 下 500 报错；`scripts/fetch-ui-motion.mjs` 新增一条改写规则把它换成本地最小图标集，并在 `src/assets/ui-motion/shims/icons.tsx` 补 Beach / Bridge / Cloud / Sunset 四个线性图标（12 → 16）。
 - 验收：`tsc --noEmit` 对本次改动文件零报错（`src/App.tsx` 另有与本次无关的报错，属另一条进行中的任务）；`npm run ui:fetch`、`ui:docs`、`manifests` 全部成功，动效库条目 29 → 30，总索引 58 条。
 
+> AI署名: workbuddy | 2026-12-05 | 登记 5 个叙事型网页动效完整参数化入库
+
+## 后续更新 — 2026-12-05（5 个叙事型网页动效入库）
+- 新增 5 个项目自有动效资产，均含「独立 demo + 工作台可调参卡片 + 动效条目文档 + manifest + 总索引」四件套：`motion.molecule-fan-reveal`（化学小分子扇形卡）、`motion.camus-3d-flip`（加缪 3D 翻牌）、`motion.card-keep-reshuffle`（选择性换牌）、`motion.content-workflow`（内容工作流贝塞尔连线）、`motion.comic-editor-demo`（小克剪辑分镜）。
+- 前 4 个按用户要求做了内容参数化：标题、卡面文字/图片、牌标签/保留项/重组顺序/字幕、节点标签/坐标全部可通过工作台参数面板替换，数量变化时布局按实际项数重算；第 5 个按用户要求保持原样入库，只保留气泡开关。
+- 新增通用 `TimelineDemoStage` iframe 宿主（5 个演示共用一套 postMessage 协议），注册进 `motion.ts`；`demoRoutes.ts` 的构建白名单加入 5 个演示目录，`npm run manifests` 后总索引 58 → 63 条。
+- 素材处理：`3d.html` 两张内嵌 PNG 抽为独立文件；`comic-editor-demo.html` 的 27 处 base64 引用去重为 4 张唯一 JPEG（约 2.4MB），HTML 从 22MB 降到约 52KB；`content-workflow` 移除 GSAP CDN 与 Google Fonts 外链，改走内置零依赖引擎与系统 serif 栈，离线可用。
+- 来源口径：5 个演示均为用户提供、原由其他 Agent 制作，按项目自有资产登记；带 C2PA 签名的 4 张插画与两张人物 PNG 的授权未独立核实，已在文档与 manifest 的 knownIssues 里注明「商用前请用户复核」。
+- 注意：`npm run manifests` 会重写 25 份既有第三方 manifest 的 source 增强字段（site/originalName/pageUrl/verified/repoFile/checkedAt），本次已 git checkout 还原，仅保留 assets.json 的 5 条新增；该生成器隐患仍待单独任务修复。
+> AI署名: workbuddy | 2026-12-05 | 登记叙事演示舞台尺寸黑边修复
+
+## 后续更新 — 2026-12-05（叙事演示舞台适配修复）
+- 修复用户验收反馈：画廊里扇形卡、加缪翻牌等演示只占舞台左上角一小块。根因是 iframe 按演示原始 1280×720 设定，与工作台固定 1920×1080 舞台不匹配。
+- 宿主 iframe 统一为 1920×1080；前 3 个 1280×720 演示在 embed 模式下等比放大 1.5 倍铺满，保持 16:9 不变形。
+- 验收：5 张卡填充率均 1.0、参数联动回归 4/4 通过、typecheck 通过、控制台零报错。
+> AI署名: workbuddy | 2026-12-05 | 登记 5 个叙事型动效正式验收并合入 main
+
+## 后续更新 — 2026-12-05（正式验收与合并）
+- 用户正式验收通过：5 个叙事型动效资产状态由 `internal` 统一改为 `approved`，manifest、总索引 `assets.json`、动效条目文档三处一致。
+- 分支 `agent/workbuddy/five-motion-assets` 合入 `main` 并推送远端。

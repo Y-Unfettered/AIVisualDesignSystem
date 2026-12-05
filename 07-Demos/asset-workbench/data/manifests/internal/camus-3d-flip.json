@@ -1,0 +1,198 @@
+{
+  "id": "motion.camus-3d-flip",
+  "legacyId": "camus-3d-flip",
+  "name": "加缪 3D 翻牌",
+  "type": "motion",
+  "group": "卡片与按钮",
+  "description": "两侧「加缪」字符淡出，左卡平移到左侧，右卡旋入后沿 Y 轴翻转揭示背面；两张卡图片与文案可换。",
+  "tags": [
+    "卡片与按钮",
+    "翻转轮换",
+    "对撞并置",
+    "可换文案"
+  ],
+  "status": "approved",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1280x720"
+  },
+  "implementation": {
+    "kind": "internal-demo-frame",
+    "path": "07-Demos/asset-workbench/src/assets/timeline-demos/TimelineDemoStage.tsx",
+    "entry": "07-Demos/asset-workbench/src/lib/motion.ts",
+    "demo": "07-Demos/camus-3d-flip/index.html"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/camus-3d-flip.md",
+    "title": "加缪 3D 翻牌 · 动效条目",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "leftCardImage",
+        "label": "左卡图片",
+        "type": "text",
+        "default": "assets/camus-portrait.png",
+        "description": "左卡正面图片，相对演示目录或 data URL。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "backCardImage",
+        "label": "背面图片",
+        "type": "text",
+        "default": "assets/sisyphus.png",
+        "description": "右卡翻面后的图片，相对演示目录或 data URL。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "frontTitleZh",
+        "label": "正面中文",
+        "type": "text",
+        "default": "痛 苦<br>的 人",
+        "description": "右卡正面中文标题，支持 <br> 换行。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "frontTitleEn",
+        "label": "正面英文",
+        "type": "text",
+        "default": "SUFFERING PERSON",
+        "description": "",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "sideChars",
+        "label": "两侧字符",
+        "type": "text",
+        "default": "加|缪",
+        "description": "左右两侧大字，格式「左|右」。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "moveX",
+        "label": "卡片横移",
+        "type": "range",
+        "default": 276,
+        "description": "两卡分离后距中心的距离。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "unit": "px",
+        "min": 160,
+        "max": 380,
+        "step": 4,
+        "constraints": "取值 160–380 px"
+      },
+      {
+        "key": "flipAngle",
+        "label": "翻牌角度",
+        "type": "range",
+        "default": 180,
+        "description": "右卡翻面的目标角度。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "unit": "°",
+        "min": 90,
+        "max": 360,
+        "step": 15,
+        "constraints": "取值 90–360 °"
+      }
+    ],
+    "defaults": {
+      "leftCardImage": "assets/camus-portrait.png",
+      "backCardImage": "assets/sisyphus.png",
+      "frontTitleZh": "痛 苦<br>的 人",
+      "frontTitleEn": "SUFFERING PERSON",
+      "sideChars": "加|缪",
+      "moveX": 276,
+      "flipAngle": 180
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "演示时间轴按自身节奏推进或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "iframe 内停在当前帧"
+    },
+    {
+      "key": "replay",
+      "label": "重播",
+      "description": "回到首帧重新播放"
+    }
+  ],
+  "timeline": {
+    "kind": "scripted-scene",
+    "duration": 6.57,
+    "steps": [
+      {
+        "key": "intro",
+        "label": "加缪登场",
+        "at": 0,
+        "description": "两侧字符与居中卡片出现"
+      },
+      {
+        "key": "split",
+        "label": "卡片左移",
+        "at": 2.7,
+        "description": "字符淡出，左卡平移，右卡旋入"
+      },
+      {
+        "key": "front",
+        "label": "痛苦的人",
+        "at": 3.9,
+        "description": "双卡就位，右卡正面朝向观众"
+      },
+      {
+        "key": "flip",
+        "label": "3D 翻牌",
+        "at": 5.2,
+        "description": "右卡沿 Y 轴翻转揭示背面"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "iframe 直连 07-Demos/camus-3d-flip"
+  ],
+  "license": {
+    "status": "self",
+    "label": "项目本地登记 · 来源见 source 字段"
+  },
+  "source": {
+    "project": "AIVisualDesignSystem",
+    "version": "0.1.0",
+    "path": "07-Demos/camus-3d-flip/",
+    "site": "AIVisualDesignSystem",
+    "originalName": "加缪 3D 翻牌",
+    "pageUrl": "",
+    "verified": true,
+    "checkedAt": "2026-12-05",
+    "note": "用户提供，原由其他 Agent 制作；2026-12-05 按项目自有资产登记。两张内嵌 PNG 已抽为独立文件，来源与授权未独立核实，商用前请用户复核。"
+  },
+  "variantsDir": "data/variants/motion.camus-3d-flip",
+  "recommendedUse": "适合人物介绍、前后对比、概念翻转揭示；把两张卡换成自有图文后可作为通用 3D 翻牌模板。文字量建议每张卡不超过两行。",
+  "knownIssues": [
+    "两张图片按项目自有资产登记，来源与授权未独立核实；商用前请用户复核素材授权。",
+    "图片参数相对路径以演示目录 07-Demos/camus-3d-flip/ 为基准；data URL 单张建议 ≤ 2MB。",
+    "翻牌角度超过 180° 时会继续同向旋转，不是回到正面；需要往复请配合手动翻牌按钮。"
+  ]
+}

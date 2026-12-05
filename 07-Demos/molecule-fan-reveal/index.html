@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>化学小分子药物 · 扇形卡牌拉远动效复刻</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #18181b;
+      color: #f4f4f5;
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 14px;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* 16:9 Stage Shell */
+    .stage-shell {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #e5e5e7;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Virtual 1280x720 Canvas */
+    .stage-canvas {
+      width: 1280px;
+      height: 720px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #f4f4f5 0%, #e4e4e7 70%, #d4d4d8 100%);
+    }
+
+    /* Soft bottom studio shadow */
+    .stage-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0) 26%);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Iris Clip Container */
+    .iris-layer {
+      position: absolute;
+      inset: 0;
+      will-change: clip-path, opacity;
+    }
+
+    /* Hero Title: 化学 小分子药物 / SMALL MOLECULE DRUGS */
+    .hero-title-wrap {
+      position: absolute;
+      top: 96px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 15;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+    }
+
+    .title-outline {
+      color: transparent;
+      -webkit-text-stroke: 2px #71717a;
+    }
+
+    .title-solid {
+      color: #18181b;
+    }
+
+    .hero-subtitle {
+      margin-top: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: #52525b;
+      text-transform: uppercase;
+    }
+
+    /* Camera Rig for Zoom-out & Fan */
+    .camera-rig {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 56%;
+      will-change: transform, opacity;
+      z-index: 10;
+    }
+
+    /* Individual Molecule Card */
+    .mol-card {
+      position: absolute;
+      width: 224px;
+      height: 360px;
+      left: 50%;
+      top: 50%;
+      margin-left: -112px;
+      margin-top: -180px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      box-shadow:
+        0 14px 32px rgba(15, 23, 42, 0.09),
+        0 2px 6px rgba(15, 23, 42, 0.05);
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transform-origin: 50% 130%;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      will-change: transform;
+    }
+
+    .mol-card:hover {
+      border-color: #38bdf8;
+      box-shadow:
+        0 20px 44px rgba(14, 165, 233, 0.16),
+        0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .mol-card.focused {
+      border-color: #0284c7;
+      box-shadow:
+        0 24px 52px rgba(2, 132, 199, 0.24),
+        0 6px 16px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Soft Watercolor Blobs behind SVG Molecule */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(22px);
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .blob.cyan {
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, #7dd3fc 0%, rgba(125, 211, 252, 0) 72%);
+      top: 90px;
+      left: 24px;
+    }
+
+    .blob.slate {
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, #cbd5e1 0%, rgba(203, 213, 225, 0) 72%);
+      bottom: 58px;
+      right: 16px;
+    }
+
+    .mol-header {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mol-name {
+      font-size: 23px;
+      font-weight: 800;
+      color: #18181b;
+      letter-spacing: -0.02em;
+    }
+
+    .mol-generic {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #71717a;
+      margin-top: 2px;
+    }
+
+    .mol-svg-wrap {
+      width: 100%;
+      height: 195px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mol-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .mol-art-img {
+      width: 100%;
+      max-height: 195px;
+      object-fit: contain;
+      display: block;
+    }
+    .mol-art-text {
+      width: 100%;
+      max-height: 195px;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #18181b;
+      padding: 8px;
+      white-space: pre-wrap;
+    }
+    .mol-footer {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #71717a;
+      align-self: flex-start;
+      padding-left: 4px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Controls Bar */
+    .controls-panel {
+      width: 100%;
+      max-width: 1120px;
+      background: #27272a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7dd3fc;
+      min-width: 78px;
+    }
+
+    .scrubber {
+      flex: 1;
+      accent-color: #38bdf8;
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: #3f3f46;
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #52525b;
+      border-color: rgba(125, 211, 252, 0.65);
+    }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .ctrl-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38bdf8;
+      color: #e0f2fe;
+    }
+
+    .phase-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .phase-pill {
+      background: transparent;
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .phase-pill.current,
+    .phase-pill:hover {
+      color: #e0f2fe;
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.18);
+    }
+  
+    /* 工作台 iframe 嵌入：隐藏自带控制条，并把 1280×720 设计画布等比放大铺满 1920×1080 舞台 */
+    body.embed-mode { padding: 0; gap: 0; }
+    body.embed-mode .controls-panel,
+    body.embed-mode .hud-controls { display: none !important; }
+    body.embed-mode .stage-shell {
+      max-width: none;
+      width: 100%;
+      border-radius: 0;
+      box-shadow: none;
+    }
+</style>
+</head>
+<body>
+
+  <div class="stage-shell" id="stageShell">
+    <div class="stage-canvas" id="stageCanvas">
+      <div class="iris-layer" id="irisLayer">
+        <div class="hero-title-wrap" id="heroTitle">
+          <div class="hero-title-row">
+            <span class="title-outline">化学</span>
+            <span class="title-solid">小分子药物</span>
+          </div>
+          <div class="hero-subtitle">SMALL MOLECULE DRUGS</div>
+        </div>
+
+        <div class="camera-rig" id="cameraRig"></div>
+      </div>
+      <div class="stage-vignette"></div>
+    </div>
+  </div>
+
+  <div class="controls-panel">
+    <div class="timeline-row">
+      <span class="time-readout" id="timeReadout">0.0s / 3.9s</span>
+      <input type="range" min="0" max="3.9" step="0.02" value="0" class="scrubber" id="scrubber" aria-label="动画时间轴" />
+    </div>
+    <div class="buttons-row">
+      <div class="btn-group">
+        <button class="ctrl-btn primary" id="playPauseBtn">暂停</button>
+        <button class="ctrl-btn" id="replayBtn">重播</button>
+        <button class="ctrl-btn active" id="loopBtn">循环: 开</button>
+        <button class="ctrl-btn" id="speedBtn">1.0x</button>
+      </div>
+      <div class="phase-pills" id="phasePills">
+        <button class="phase-pill current" data-time="0">1. 圆形光圈展开</button>
+        <button class="phase-pill" data-time="0.8">2. 局部特写</button>
+        <button class="phase-pill" data-time="1.75">3. 镜头拉远 + 标题</button>
+        <button class="phase-pill" data-time="2.6">4. 八卡扇形定格</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 工作台嵌入模式：隐藏自带控制条 =====
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+      document.body.classList.add('embed-mode');
+    }
+
+    (function () {
+      const DURATION = 3.9;
+
+      // 8 Small Molecule Drug Cards with crisp skeletal SVG paths
+      const MOLECULES = [
+        {
+          id: 'vitrakvi',
+          name: 'Vitrakvi',
+          generic: '(larotrectinib)',
+          footer: 'INVENTED IN 2018',
+          svg: `<svg viewBox="0 0 200 180">
+            <g stroke="#18181b" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <polygon points="34,75 56,62 78,75 78,100 56,113 34,100"/>
+              <line x1="40" y1="79" x2="56" y2="69"/><line x1="72" y1="79" x2="72" y2="96"/>
+              <line x1="78" y1="100" x2="100" y2="112"/><line x1="100" y1="112" x2="118" y2="95"/>
+              <polygon points="118,95 142,88 156,108 140,128 116,120"/>
+              <line x1="142" y1="88" x2="162" y2="74"/><line x1="34" y1="75" x2="18" y2="64"/>
+            </g>
+            <g font-size="13" font-weight="800" fill="#0284c7" font-family="Inter,sans-serif">
+              <text x="10" y="64">F</text><text x="95" y="128">N</text><text x="164" y="75">OH</text><text x="148" y="142">NH</text>
+            </g>
+          </svg>`
+        },
+        {
+          id: 'adempas',
+          name: 'Adempas',
+          generic: '(riociguat)',
+          footer: 'INVENTED IN 2013',
+          svg: `<svg viewBox="0 0 200 180">
+            <g stroke="#18181b" stroke-width="2.2" fill="none" stroke-linejoin="round">
+              <polygon points="30,68 52,55 74,68 74,93 52,106 30,93"/>
+              <line x1="36" y1="72" x2="52" y2="62"/>
+              <line x1="74" y1="93" x2="96" y2="106"/>
+              <polygon points="96,106 118,93 140,106 140,131 118,144 96,131"/>
+              <line x1="140" y1="106" x2="164" y2="94"/>
+              <line x1="164" y1="94" x2="180" y2="108"/>
+            </g>
+            <g font-size="12" font-weight="800" fill="#0284c7" font-family="Inter,sans-serif">
+              <text x="20" y="122">F</text><text x="88" y="152">N</text><text x="160" y="88">NH₂</text><text x="176" y="122">O</text>
+            </g>
+          </svg>`
+        },
+        {
+          id: 'xarelto',
+          name: 'Xarelto',
+          generic: '(rivaroxaban)',
+          footer: 'INVENTED IN 2008',
+          svg: `<svg viewBox="0 0 200 180">
+            <g stroke="#18181b" stroke-width="2.2" fill="none" stroke-linejoin="round">
+              <polygon points="24,84 44,72 64,84 64,108 44,120 24,108"/>
+              <line x1="64" y1="84" x2="84" y2="72"/>
+              <polygon points="84,72 106,80 106,104 84,112 72,92"/>
+              <line x1="106" y1="80" x2="128" y2="68"/>
+              <line x1="128" y1="68" x2="148" y2="80"/>
+              <polygon points="148,80 168,68 184,82 178,104 154,104"/>
+            </g>
+            <g font-size="12" font-weight="800" fill="#0284c7" font-family="Inter,sans-serif">
+              <text x="14" y="80">O</text><text x="88" y="66">N</text><text x="122" y="58">O</text><text x="164" y="118">Cl</text><text x="180" y="72">S</text>
+            </g>
+          </svg>`
+        },
+        {
+          id: 'retrovir',
+          name: 'Retrovir',
+          generic: '(azidothymidine, AZT)',
+          footer: 'INVENTED IN 1987',
+          svg: `<svg viewBox="0 0 200 180">
+            <g stroke="#18181b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <!-- Pyrimidine ring -->
+              <polygon points="94,24 120,38 120,68 94,82 68,68 68,38"/>
+              <line x1="74" y1="42" x2="74" y2="64"/>
+              <line x1="94" y1="24" x2="94" y2="10"/>
+              <line x1="120" y1="38" x2="136" y2="28"/>
+              <line x1="68" y1="38" x2="52" y2="28"/>
+              <!-- Ribose pentagon -->
+              <polygon points="94,82 118,104 106,134 74,134 62,104"/>
+              <line x1="62" y1="104" x2="40" y2="92"/>
+              <line x1="106" y1="134" x2="116" y2="154"/>
+            </g>
+            <g font-size="13" font-weight="800" fill="#0284c7" font-family="Inter,sans-serif">
+              <text x="124" y="42">NH</text>
+              <text x="138" y="28">O</text>
+              <text x="40" y="28">O</text>
+              <text x="86" y="100">O</text>
+              <text x="18" y="94">HO</text>
+              <text x="112" y="168">N₃</text>
+            </g>
+          </svg>`
+        },
+        {
+          id: 'enovid1',
+          name: 'Enovid',
+          generic: '(mestranol)',
+          footer: 'INVENTED IN 1960',
+          svg: `<svg viewBox="0 0 200 180">
+            <g stroke="#18181b" stroke-width="2.2" fill="none" stroke-linejoin="round">
+              <!-- Steroid 4-ring backbone -->
+              <polygon points="24,96 44,84 64,96 64,120 44,132 24,120"/>
+              <line x1="29" y1="100" x2="44" y2="91"/><line x1="59" y1="100" x2="59" y2="116"/>
+              <polygon points="64,96 84,84 104,96 104,120 84,132 64,120"/>
+              <polygon points="84,84 104,72 124,84 124,108 104,120 84,108"/>
+              <polygon points="124,84 148,78 158,98 142,114 124,108"/>
+              <line x1="148" y1="78" x2="164" y2="62"/>
+              <line x1="148" y1="78" x2="174" y2="82"/>
+              <line x1="172" y1="78" x2="184" y2="78"/>
+            </g>
+            <g font-size="12" font-weight="800" fill="#0284c7" font-family="Inter,sans-serif">
+              <text x="10" y="128">O</text>
+              <text x="160" y="58">OH</text>
+              <text x="98" y="120">H</text>
+              <text x="120" y="114">H</text>
+            </g>
+          </svg>`
+        },
+        {
+          id: 'enovid2',
+          name: 'Enovid',
+          generic: '(norethynodrel)',
+          footer: 'INVENTED IN 1960',
+          svg: `<svg viewBox="0 0 200 180">
+            <g stroke="#18181b" stroke-width="2.2" fill="none" stroke-linejoin="round">
+              <polygon points="24,96 44,84 64,96 64,120 44,132 24,120"/>
+              <polygon points="64,96 84,84 104,96 104,120 84,132 64,120"/>
+              <polygon points="84,84 104,72 124,84 124,108 104,120 84,108"/>
+              <polygon points="124,84 148,78 158,98 142,114 124,108"/>
+              <line x1="24" y1="120" x2="10" y2="128"/>
+              <line x1="148" y1="78" x2="164" y2="62"/>
+            </g>
+            <g font-size="12" font-weight="800" fill="#0284c7" font-family="Inter,sans-serif">
+              <text x="4" y="140">O</text>
+              <text x="162" y="58">OH</text>
+              <text x="98" y="120">H</text>
+              <text x="120" y="114">H</text>
+            </g>
+          </svg>`
+        },
+        {
+          id: 'penicillin',
+          name: 'Penicillin G',
+          generic: '(benzylpenicillin)',
+          footer: 'INVENTED IN 1928',
+          svg: `<svg viewBox="0 0 200 180">
+            <g stroke="#18181b" stroke-width="2.2" fill="none" stroke-linejoin="round">
+              <polygon points="24,78 44,66 64,78 64,102 44,114 24,102"/>
+              <line x1="64" y1="102" x2="86" y2="112"/>
+              <rect x="86" y="92" width="32" height="32"/>
+              <polygon points="118,92 146,84 162,108 144,130 118,124"/>
+              <line x1="144" y1="130" x2="156" y2="148"/>
+            </g>
+            <g font-size="12" font-weight="800" fill="#0284c7" font-family="Inter,sans-serif">
+              <text x="72" y="126">NH</text>
+              <text x="148" y="84">S</text>
+              <text x="114" y="138">N</text>
+              <text x="156" y="158">OH</text>
+            </g>
+          </svg>`
+        },
+        {
+          id: 'aspirin',
+          name: 'Aspirin',
+          generic: '(acetylsalicylic acid)',
+          footer: 'INVENTED IN 1897',
+          svg: `<svg viewBox="0 0 200 180">
+            <g stroke="#18181b" stroke-width="2.2" fill="none" stroke-linejoin="round">
+              <polygon points="48,78 74,63 100,78 100,108 74,123 48,108"/>
+              <line x1="55" y1="82" x2="74" y2="71"/><line x1="93" y1="82" x2="93" y2="104"/>
+              <line x1="100" y1="78" x2="124" y2="64"/>
+              <line x1="124" y1="64" x2="146" y2="76"/>
+              <line x1="100" y1="108" x2="124" y2="122"/>
+              <line x1="124" y1="122" x2="146" y2="110"/>
+            </g>
+            <g font-size="12" font-weight="800" fill="#0284c7" font-family="Inter,sans-serif">
+              <text x="148" y="80">OH</text>
+              <text x="120" y="54">O</text>
+              <text x="120" y="138">O</text>
+              <text x="148" y="114">O</text>
+            </g>
+          </svg>`
+        }
+      ];
+
+      const stageShell = document.getElementById('stageShell');
+      const stageCanvas = document.getElementById('stageCanvas');
+      const irisLayer = document.getElementById('irisLayer');
+      const heroTitle = document.getElementById('heroTitle');
+      const cameraRig = document.getElementById('cameraRig');
+      const scrubber = document.getElementById('scrubber');
+      const timeReadout = document.getElementById('timeReadout');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      const loopBtn = document.getElementById('loopBtn');
+      const speedBtn = document.getElementById('speedBtn');
+      const phasePills = Array.from(document.querySelectorAll('.phase-pill'));
+
+      function resizeStage() {
+        const w = stageShell.clientWidth;
+        stageCanvas.style.transform = `scale(${w / 1280})`;
+      }
+      window.addEventListener('resize', resizeStage);
+      resizeStage();
+
+      // Build 8 Molecule Cards
+      const cardEls = [];
+      let focusedIndex = null;
+
+      var WB = { fanSpread: 124, fanArc: 68, fanRot: 7.2 };
+
+      function getCardFanPose(idx, total) {
+        const mid = (total - 1) / 2;
+        const offset = idx - mid;
+        const norm = mid === 0 ? 0 : offset / mid;
+        return {
+          x: offset * WB.fanSpread,
+          y: norm * norm * WB.fanArc,
+          rot: offset * WB.fanRot
+        };
+      }
+
+      function artHtml(mol) {
+        if (mol.art && mol.art.type === 'img') {
+          return '<img class="mol-art-img" src="' + mol.art.value + '" alt="">';
+        }
+        if (mol.art && mol.art.type === 'text') {
+          return '<div class="mol-art-text">' + mol.art.value + '</div>';
+        }
+        return mol.svg || '';
+      }
+
+      function buildCards(items) {
+        cameraRig.innerHTML = '';
+        cardEls.length = 0;
+        focusedIndex = null;
+        items.forEach((mol, idx) => {
+          const el = document.createElement('div');
+          el.className = 'mol-card';
+          el.style.zIndex = 10 + idx;
+          el.innerHTML = `
+            <div class="blob cyan"></div>
+            <div class="blob slate"></div>
+            <div class="mol-header">
+              <div class="mol-name">${mol.name}</div>
+              <div class="mol-generic">${mol.generic}</div>
+            </div>
+            <div class="mol-svg-wrap">${artHtml(mol)}</div>
+            <div class="mol-footer">${mol.footer}</div>
+          `;
+          const pose = getCardFanPose(idx, items.length);
+          el.style.transform = `translate3d(${pose.x}px, ${pose.y}px, 0) rotate(${pose.rot}deg)`;
+          el.addEventListener('click', () => {
+            focusedIndex = focusedIndex === idx ? null : idx;
+            cardEls.forEach((c, i) => {
+              c.classList.toggle('focused', i === focusedIndex);
+              const p = getCardFanPose(i, cardEls.length);
+              const lift = i === focusedIndex ? -34 : 0;
+              c.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
+              c.style.transform = `translate3d(${p.x}px, ${p.y + lift}px, 0) rotate(${p.rot}deg) scale(${i === focusedIndex ? 1.07 : 1})`;
+            });
+          });
+          cameraRig.appendChild(el);
+          cardEls.push(el);
+        });
+      }
+
+      function parseCardItems(text) {
+        if (!text || !String(text).trim()) return null;
+        return String(text).split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+          const parts = line.split('|').map(p => p.trim());
+          const name = parts[0] || '';
+          const generic = parts[1] || '';
+          const footer = parts[2] || '';
+          const artRaw = (parts[3] || '').trim();
+          let art = null;
+          if (artRaw.indexOf('img:') === 0) art = { type: 'img', value: artRaw.slice(4).trim() };
+          else if (artRaw.indexOf('text:') === 0) art = { type: 'text', value: artRaw.slice(5).trim() };
+          return { name: name, generic: generic, footer: footer, svg: '', art: art };
+        });
+      }
+
+      function refreshFan() {
+        cardEls.forEach((c, i) => {
+          const p = getCardFanPose(i, cardEls.length);
+          c.style.transition = 'none';
+          c.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) rotate(${p.rot}deg)`;
+        });
+      }
+
+      buildCards(MOLECULES);
+
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const seg = (time, start, end, easeFn = easeInOutCubic) => {
+        if (time <= start) return 0;
+        if (time >= end) return 1;
+        return easeFn((time - start) / (end - start));
+      };
+
+      let currentTime = 0;
+      let isPlaying = true;
+      let isLooping = true;
+      const speedOptions = [1.0, 1.5, 0.5];
+      let speedIdx = 0;
+      let rafId = null;
+      let lastTs = null;
+
+      function updatePills(t) {
+        let idx = 0;
+        if (t >= 2.35) idx = 3;
+        else if (t >= 1.35) idx = 2;
+        else if (t >= 0.45) idx = 1;
+        phasePills.forEach((p, i) => p.classList.toggle('current', i === idx));
+      }
+
+      function renderAtTime(t) {
+        scrubber.value = t;
+        timeReadout.textContent = `${t.toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+        updatePills(t);
+
+        // 1. Circular Iris Reveal (0.0s -> 0.42s) & End Fade Out (3.25s -> 3.85s)
+        const pIris = seg(t, 0.0, 0.42, easeOutCubic);
+        const irisRadius = lerp(19, 115, pIris);
+        irisLayer.style.clipPath = `circle(${irisRadius}% at 50% 50%)`;
+
+        const pFadeOut = seg(t, 3.25, 3.85, easeInOutCubic);
+        irisLayer.style.opacity = (1 - pFadeOut).toFixed(3);
+
+        // 2. Camera Zoom-Out (1.35s -> 2.2s)
+        // Starts zoomed in on Retrovir & Enovid (scale 1.55, y 42px) -> pulls back to full 8-card fan (scale 0.94, y 145px)
+        const pDrift = seg(t, 0.0, 1.35, easeInOutCubic);
+        const pZoomOut = seg(t, 1.35, 2.2, easeInOutCubic);
+
+        let camScale = lerp(1.58, 1.50, pDrift);
+        let camY = lerp(32, 42, pDrift);
+        if (pZoomOut > 0) {
+          camScale = lerp(1.50, 0.94, pZoomOut);
+          camY = lerp(42, 148, pZoomOut);
+        }
+        cameraRig.style.transform = `translate3d(0, ${camY}px, 0) scale(${camScale})`;
+
+        // 3. Title Reveal (1.55s -> 2.15s)
+        const pTitle = seg(t, 1.55, 2.15, easeOutCubic);
+        heroTitle.style.opacity = pTitle.toFixed(3);
+        heroTitle.style.transform = `translate3d(0, ${lerp(24, 0, pTitle)}px, 0)`;
+      }
+
+      function tick(ts) {
+        if (!isPlaying) {
+          lastTs = null;
+          return;
+        }
+        if (lastTs === null) lastTs = ts;
+        const dt = Math.min(0.1, (ts - lastTs) / 1000) * speedOptions[speedIdx];
+        lastTs = ts;
+        currentTime += dt;
+        if (currentTime >= DURATION) {
+          if (isLooping) currentTime = 0;
+          else {
+            currentTime = DURATION;
+            isPlaying = false;
+            playPauseBtn.textContent = '播放';
+          }
+        }
+        renderAtTime(currentTime);
+        if (isPlaying) rafId = requestAnimationFrame(tick);
+      }
+
+      function startLoop() {
+        if (rafId) cancelAnimationFrame(rafId);
+        lastTs = null;
+        isPlaying = true;
+        playPauseBtn.textContent = '暂停';
+        rafId = requestAnimationFrame(tick);
+      }
+
+      playPauseBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          isPlaying = false;
+          if (rafId) cancelAnimationFrame(rafId);
+          playPauseBtn.textContent = '播放';
+        } else {
+          if (currentTime >= DURATION - 0.05) currentTime = 0;
+          startLoop();
+        }
+      });
+
+      replayBtn.addEventListener('click', () => {
+        currentTime = 0;
+        renderAtTime(0);
+        startLoop();
+      });
+
+      loopBtn.addEventListener('click', () => {
+        isLooping = !isLooping;
+        loopBtn.textContent = `循环: ${isLooping ? '开' : '关'}`;
+        loopBtn.classList.toggle('active', isLooping);
+      });
+
+      speedBtn.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % speedOptions.length;
+        speedBtn.textContent = `${speedOptions[speedIdx].toFixed(1)}x`;
+      });
+
+      scrubber.addEventListener('input', () => {
+        isPlaying = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        playPauseBtn.textContent = '播放';
+        currentTime = parseFloat(scrubber.value);
+        renderAtTime(currentTime);
+      });
+
+      phasePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          currentTime = parseFloat(pill.dataset.time);
+          renderAtTime(currentTime);
+          startLoop();
+        });
+      });
+
+      // ===== Workbench API：标题、卡片内容、扇形参数 =====
+      window.__demo = {
+        setParams: function (p) {
+          if (p.titleOutline != null) document.querySelector('.title-outline').textContent = p.titleOutline;
+          if (p.titleSolid != null) document.querySelector('.title-solid').textContent = p.titleSolid;
+          if (p.subtitle != null) document.querySelector('.hero-subtitle').textContent = p.subtitle;
+          if (p.fanSpread != null) WB.fanSpread = Number(p.fanSpread);
+          if (p.fanArc != null) WB.fanArc = Number(p.fanArc);
+          if (p.fanRot != null) WB.fanRot = Number(p.fanRot);
+          if (p.cardItems != null) {
+            var items = parseCardItems(p.cardItems);
+            if (items && items.length) buildCards(items);
+            else buildCards(MOLECULES);
+          } else {
+            refreshFan();
+          }
+          renderAtTime(currentTime);
+        },
+        play: function () { if (!isPlaying) { if (currentTime >= DURATION - 0.05) currentTime = 0; startLoop(); } },
+        pause: function () { if (isPlaying) { isPlaying = false; if (rafId) cancelAnimationFrame(rafId); playPauseBtn.textContent = '播放'; } },
+        replay: function () { currentTime = 0; renderAtTime(0); startLoop(); },
+        setSpeed: function (sp) {
+          if (!sp) return;
+          var i = speedOptions.indexOf(Number(sp));
+          if (i >= 0) { speedIdx = i; speedBtn.textContent = Number(sp).toFixed(1) + 'x'; }
+        },
+        seek: function (t) { isPlaying = false; if (rafId) cancelAnimationFrame(rafId); currentTime = Number(t); renderAtTime(currentTime); playPauseBtn.textContent = '播放'; }
+      };
+
+      renderAtTime(0);
+      startLoop();
+    })();
+  
+    // ===== Workbench bridge（资产工作台遥控：收参 / 播放控制 / ready）=====
+    (function () {
+      var SLUG = 'molecule-fan-reveal';
+      var api = window.__demo || {};
+      function ready() {
+        try { window.parent.postMessage({ type: 'demo-ready', slug: SLUG }, '*'); } catch (_) {}
+      }
+      window.addEventListener('message', function (e) {
+        var d = e.data || {};
+        if (d.type === 'params' && typeof api.setParams === 'function') api.setParams(d.params || {});
+        else if (d.type === 'play' && typeof api.play === 'function') api.play();
+        else if (d.type === 'pause' && typeof api.pause === 'function') api.pause();
+        else if (d.type === 'replay' && typeof api.replay === 'function') api.replay();
+        else if (d.type === 'speed' && typeof api.setSpeed === 'function') api.setSpeed(d.speed);
+        else if (d.type === 'seek' && typeof api.seek === 'function') api.seek(d.time);
+      });
+      ready();
+    })();
+</script>
+</body>
+</html>

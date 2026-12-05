@@ -1,0 +1,146 @@
+{
+  "id": "motion.comic-editor-demo",
+  "legacyId": "comic-editor-demo",
+  "name": "小克剪辑分镜",
+  "type": "motion",
+  "group": "叙事演示",
+  "description": "打字写代码 → 编辑器出现 → 角色把四段素材拖上时间轴 → 转场、文字、调色、卡点 → 导出完成；固定角色与叙事的分镜演示。",
+  "tags": [
+    "叙事演示",
+    "逐条落位",
+    "对撞并置"
+  ],
+  "status": "approved",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1920x1080"
+  },
+  "implementation": {
+    "kind": "internal-demo-frame",
+    "path": "07-Demos/asset-workbench/src/assets/timeline-demos/TimelineDemoStage.tsx",
+    "entry": "07-Demos/asset-workbench/src/lib/motion.ts",
+    "demo": "07-Demos/comic-editor-demo/index.html"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/comic-editor-demo.md",
+    "title": "小克剪辑分镜 · 动效条目",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "showBubbles",
+        "label": "显示角色气泡",
+        "type": "boolean",
+        "default": true,
+        "description": "角色对白气泡的显示开关；关闭后是干净版画面。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      }
+    ],
+    "defaults": {
+      "showBubbles": true
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "演示时间轴按自身节奏推进或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "iframe 内停在当前帧"
+    },
+    {
+      "key": "replay",
+      "label": "重播",
+      "description": "回到首帧重新播放"
+    }
+  ],
+  "timeline": {
+    "kind": "scripted-scene",
+    "duration": 24.0,
+    "steps": [
+      {
+        "key": "code",
+        "label": "写代码",
+        "at": 0,
+        "description": "三行代码逐字打出"
+      },
+      {
+        "key": "editor",
+        "label": "编辑器出现",
+        "at": 2.0,
+        "description": "代码窗口淡出，剪辑界面淡入"
+      },
+      {
+        "key": "drag",
+        "label": "拖素材",
+        "at": 3.1,
+        "description": "角色把四段素材拖上时间轴"
+      },
+      {
+        "key": "fix",
+        "label": "修问题",
+        "at": 5.6,
+        "description": "处理发呆与错字片段"
+      },
+      {
+        "key": "grade",
+        "label": "转场与调色",
+        "at": 8.6,
+        "description": "转场、文字、饱和度与缩放调整"
+      },
+      {
+        "key": "beat",
+        "label": "卡点",
+        "at": 17.7,
+        "description": "节拍标记依次弹出"
+      },
+      {
+        "key": "export",
+        "label": "导出",
+        "at": 19.6,
+        "description": "渲染进度到完成，角色欢呼"
+      },
+      {
+        "key": "share",
+        "label": "分享",
+        "at": 21.6,
+        "description": "便签与社交浮层出现"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "iframe 直连 07-Demos/comic-editor-demo",
+    "4 张本地 JPEG 插画（07-Demos/comic-editor-demo/assets/）"
+  ],
+  "license": {
+    "status": "self",
+    "label": "项目本地登记 · 来源见 source 字段"
+  },
+  "source": {
+    "project": "AIVisualDesignSystem",
+    "version": "0.1.0",
+    "path": "07-Demos/comic-editor-demo/",
+    "site": "AIVisualDesignSystem",
+    "originalName": "小克剪辑分镜",
+    "pageUrl": "",
+    "verified": true,
+    "checkedAt": "2026-12-05",
+    "note": "用户提供，原由其他 Agent 制作；2026-12-05 按项目自有资产登记。4 张 JPEG 插画带 Google C2PA 签名、去重后本地保存，来源与授权未独立核实，商用前请用户复核。"
+  },
+  "variantsDir": "data/variants/motion.comic-editor-demo",
+  "recommendedUse": "适合产品能力演示、创作流程叙事、角色联动分镜；作为完整案例展示，不适合当作可换内容的通用模板。",
+  "knownIssues": [
+    "4 张插画带 Google C2PA 内容凭证签名，按项目自有资产登记但来源与授权未独立核实；商用前请用户复核素材授权。",
+    "27 处 base64 引用去重为 4 张唯一 JPEG（约 2.4MB），HTML 改为相对路径引用，文件体积从 22MB 降至约 52KB。",
+    "本演示按用户要求保持原样入库，不做内容参数化；只有角色气泡显示开关可调。台词、气泡文案、剪辑片段图写死在脚本与 assets/ 中。"
+  ]
+}

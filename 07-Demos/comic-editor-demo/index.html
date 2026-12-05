@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小克剪辑 — 高精插画版角色联动分镜演示</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #1a1917;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+      user-select: none;
+    }
+
+    .viewport {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      background: #f5f2e9;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    .stage-scaler {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: top left;
+    }
+
+    .paper-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #f6f3ea;
+      background-image: radial-gradient(rgba(34, 34, 34, 0.085) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+
+    /* ================= Beat 1: 打字机代码窗口 ================= */
+    .code-window {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1020px;
+      padding-bottom: 34px;
+      transform: translate(-50%, -50%);
+      background: #fffdf7;
+      border: 3.5px solid #222;
+      border-radius: 18px;
+      box-shadow: 10px 10px 0 #222;
+      z-index: 30;
+    }
+
+    .code-titlebar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-bottom: 3px solid #222;
+      background: #ebe6d8;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .dot { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid #222; }
+    .dot.red { background: #ff6b6b; }
+    .dot.yellow { background: #ffd93d; }
+    .dot.green { background: #6bcb77; }
+
+    .code-title-text {
+      margin: 0 auto;
+      font-size: 20px;
+      font-weight: 700;
+      color: #555;
+    }
+
+    .code-body {
+      padding: 34px 44px 12px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 32px;
+      line-height: 1.75;
+      color: #222;
+      min-height: 215px;
+    }
+
+    .code-line { white-space: pre; }
+
+    /* ================= 主编辑器 UI ================= */
+    .editor-shell {
+      position: absolute;
+      inset: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      z-index: 10;
+    }
+
+    .topbar {
+      height: 72px;
+      background: #fffdf7;
+      border: 3px solid #222;
+      border-radius: 16px;
+      box-shadow: 5px 5px 0 #222;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .file-pill { font-size: 22px; font-weight: 800; color: #222; }
+    .save-hint { font-size: 16px; font-weight: 700; color: #888; }
+
+    .timecode {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      background: #f0ece1;
+      padding: 7px 18px;
+      border: 2.5px solid #222;
+      border-radius: 10px;
+    }
+
+    .res-badge {
+      margin-left: auto;
+      font-size: 19px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border: 2.5px solid #222;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .export-btn {
+      font-size: 22px;
+      font-weight: 800;
+      padding: 9px 26px;
+      border: 3px solid #222;
+      border-radius: 12px;
+      background: #4ade80;
+      color: #111;
+      box-shadow: 3px 3px 0 #222;
+    }
+
+    /* 中间工作区 */
+    .workspace {
+      display: grid;
+      grid-template-columns: 450px 1fr 450px;
+      gap: 20px;
+      height: 516px;
+    }
+
+    .panel {
+      background: #fffdf7;
+      border: 3px solid #222;
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 #222;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .tabs { display: flex; gap: 10px; }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 7px 0;
+      font-size: 19px;
+      font-weight: 800;
+      border: 2.5px solid #222;
+      border-radius: 10px;
+      background: #f2efe4;
+      color: #666;
+    }
+    .tab.active {
+      background: #ffd93d;
+      color: #111;
+      box-shadow: 2px 2px 0 #222;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .media-card {
+      border: 2.5px solid #222;
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 3px 3px 0 #222;
+    }
+
+    .media-thumb {
+      height: 118px;
+      border-bottom: 2.5px solid #222;
+      position: relative;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .media-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dur-tag {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(17, 17, 17, 0.82);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .media-name {
+      padding: 5px 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #222;
+      text-align: center;
+    }
+
+    .trans-grid {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 6px;
+    }
+
+    .trans-item {
+      border: 2.5px solid #222;
+      border-radius: 12px;
+      background: #fff;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 3px 3px 0 #222;
+    }
+
+    .trans-item.hl { background: #dbeafe; }
+
+    .text-presets {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 6px;
+    }
+
+    .text-preset-item {
+      padding: 16px 20px;
+      border: 2.5px solid #222;
+      border-radius: 12px;
+      font-size: 26px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 3px 3px 0 #222;
+    }
+
+    /* 中央手机预览器 */
+    .preview-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .phone-frame {
+      width: 274px;
+      height: 472px;
+      background: #1c1b1a;
+      border: 4px solid #222;
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: 8px 8px 0 rgba(34, 34, 34, 0.22);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 12px;
+      background: #1c1b1a;
+      border-radius: 999px;
+      z-index: 12;
+    }
+
+    .phone-screen {
+      flex: 1;
+      border-radius: 24px;
+      background: #111;
+      border: 2px solid #333;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-controls {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #444;
+    }
+
+    .phone-clip {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .phone-clip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .phone-caption {
+      position: absolute;
+      bottom: 68px;
+      left: 14px;
+      right: 14px;
+      text-align: center;
+      font-size: 25px;
+      font-weight: 900;
+      color: #ffd93d;
+      text-shadow: -2px -2px 0 #111, 2px -2px 0 #111, -2px 2px 0 #111, 2px 2px 0 #111;
+      z-index: 6;
+      opacity: 0;
+    }
+
+    .focus-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      text-shadow: 0 2px 8px #000;
+      opacity: 0;
+      z-index: 5;
+    }
+
+    .social-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 8;
+    }
+
+    .social-badge {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+      background: #ffd93d;
+      color: #111;
+      border: 3px solid #222;
+      border-radius: 14px;
+      padding: 5px 16px;
+      font-size: 28px;
+      font-weight: 900;
+      box-shadow: 4px 4px 0 #222;
+      white-space: nowrap;
+    }
+
+    .social-likes {
+      position: absolute;
+      right: 14px;
+      bottom: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      text-shadow: 0 2px 6px #000;
+    }
+
+    /* 右侧滑块 */
+    .panel-title {
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+      border-bottom: 2.5px dashed #ccc;
+      padding-bottom: 6px;
+    }
+
+    .slider-row { display: flex; flex-direction: column; gap: 7px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 19px; font-weight: 700; color: #222; }
+    .slider-val.hot { color: #ef4444; font-weight: 900; }
+
+    .slider-track {
+      position: relative;
+      height: 12px;
+      background: #e5e0d3;
+      border: 2px solid #222;
+      border-radius: 999px;
+    }
+
+    .slider-fill { height: 100%; background: #4ade80; border-radius: 999px; width: 0%; }
+    .slider-knob {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 22px;
+      height: 22px;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      border: 3px solid #222;
+      border-radius: 50%;
+      box-shadow: 2px 2px 0 #222;
+    }
+
+    /* ================= 底部三轨时间轴 ================= */
+    .timeline-panel {
+      flex: 1;
+      background: #fffdf7;
+      border: 3px solid #222;
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 #222;
+      padding: 12px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ruler {
+      display: flex;
+      justify-content: space-between;
+      padding-left: 70px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #777;
+      border-bottom: 2px solid #e5e0d3;
+      padding-bottom: 4px;
+    }
+
+    .track-row { display: flex; align-items: center; gap: 14px; height: 68px; position: relative; }
+    .track-row.compact { height: 48px; }
+
+    .track-icon {
+      width: 48px;
+      height: 48px;
+      border: 2.5px solid #222;
+      border-radius: 11px;
+      background: #f2efe4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .track-lane {
+      flex: 1;
+      height: 100%;
+      background: #f6f3ea;
+      border: 2px dashed #d4cfc0;
+      border-radius: 12px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 4px 6px;
+      gap: 6px;
+    }
+
+    /* 真·胶片缩略图片段 */
+    .tl-filmclip {
+      height: 58px;
+      border: 2.5px solid #222;
+      border-radius: 10px;
+      box-shadow: 2px 2px 0 #222;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      opacity: 0;
+      transform: scale(0.7);
+      flex-shrink: 0;
+    }
+
+    .film-frames { display: flex; width: 100%; height: 100%; }
+    .film-cell {
+      flex: 1;
+      border-right: 1.5px solid rgba(34, 34, 34, 0.35);
+      overflow: hidden;
+    }
+    .film-cell:last-child { border-right: none; }
+    .film-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .film-label {
+      position: absolute;
+      left: 6px;
+      top: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #222;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #111;
+      z-index: 2;
+    }
+
+    .trans-diamond {
+      width: 26px;
+      height: 26px;
+      background: #fef08a;
+      border: 2.5px solid #222;
+      border-radius: 6px;
+      transform: rotate(45deg) scale(0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 -10px;
+      z-index: 5;
+      flex-shrink: 0;
+    }
+
+    .tl-text-clip {
+      position: absolute;
+      left: 440px;
+      top: 4px;
+      width: 280px;
+      height: 38px;
+      background: #fef08a;
+      border: 2.5px solid #222;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 #222;
+      opacity: 0;
+    }
+
+    .audio-clip {
+      width: 100%;
+      height: 52px;
+      background: #ede9fe;
+      border: 2.5px solid #222;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+    }
+
+    .audio-label {
+      position: absolute;
+      left: 10px;
+      top: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #4c1d95;
+      z-index: 2;
+    }
+
+    .beat-markers {
+      position: absolute;
+      left: 72px;
+      right: 16px;
+      bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .beat-tri {
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 11px solid #f59e0b;
+      filter: drop-shadow(0 1px 0 #222);
+      transform: scale(0);
+    }
+
+    .playhead {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 92px;
+      width: 3px;
+      background: #ef4444;
+      z-index: 15;
+    }
+
+    .playhead::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: -8px;
+      width: 19px;
+      height: 19px;
+      background: #ef4444;
+      border: 2.5px solid #222;
+      border-radius: 4px;
+    }
+
+    /* ================= 角色与道具层 ================= */
+    .actor-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .arm-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+
+    .flying-card {
+      position: absolute;
+      width: 78px;
+      height: 56px;
+      background: #fff;
+      border: 2.5px solid #222;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 #222;
+      overflow: hidden;
+      transform: translate(-50%, -50%) scale(0);
+      z-index: 42;
+    }
+
+    .flying-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .mascot {
+      position: absolute;
+      left: 340px;
+      top: 675px;
+      width: 108px;
+      height: 108px;
+      transform: translate(-50%, -50%) scale(0);
+      z-index: 45;
+    }
+
+    .speech-bubble {
+      position: absolute;
+      padding: 9px 18px;
+      background: #fff;
+      border: 3px solid #222;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #222;
+      font-size: 23px;
+      font-weight: 800;
+      color: #222;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -100%);
+      z-index: 46;
+    }
+
+    .pencil-prop {
+      position: absolute;
+      font-size: 46px;
+      transform: translate(-50%, -50%) rotate(-35deg) scale(0);
+      z-index: 50;
+    }
+
+    .prop-trash {
+      position: absolute;
+      left: 860px;
+      top: 840px;
+      transform: translate(-50%, -50%) scale(0);
+      z-index: 44;
+    }
+
+    .prop-ctrlz {
+      position: absolute;
+      left: 370px;
+      top: 860px;
+      transform: translate(-50%, -50%) scale(0);
+      background: #fff;
+      border: 3.5px solid #222;
+      border-radius: 14px;
+      padding: 12px 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 30px;
+      font-weight: 900;
+      box-shadow: 6px 8px 0 #222;
+      z-index: 44;
+    }
+
+    .stamp-fixed {
+      position: absolute;
+      left: 1160px;
+      top: 430px;
+      transform: translate(-50%, -50%) rotate(-12deg) scale(0);
+      border: 4px solid #16a34a;
+      color: #16a34a;
+      background: rgba(240, 253, 244, 0.96);
+      padding: 7px 18px;
+      border-radius: 12px;
+      font-size: 26px;
+      font-weight: 900;
+      z-index: 44;
+    }
+
+    .sticky-note {
+      position: absolute;
+      left: 420px;
+      top: 370px;
+      width: 440px;
+      padding: 34px;
+      background: #fffbeb;
+      border: 3.5px solid #222;
+      border-radius: 8px;
+      box-shadow: 12px 12px 0 rgba(34, 34, 34, 0.25);
+      transform: translate(-50%, -50%) rotate(-4deg) scale(0);
+      z-index: 48;
+    }
+
+    .sticky-note h2 { font-size: 38px; font-weight: 900; color: #222; margin-bottom: 10px; }
+    .sticky-note p { font-size: 22px; font-weight: 700; color: #666; }
+
+    .hud-controls {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 253, 247, 0.94);
+      border: 2px solid #222;
+      box-shadow: 3px 3px 0 #222;
+      font-size: 12px;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .hud-btn {
+      background: #ffd93d;
+      color: #111;
+      border: 2px solid #222;
+      border-radius: 9999px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hud-scrub { width: 130px; accent-color: #d97757; cursor: pointer; }
+    .hud-time { min-width: 72px; text-align: right; font-variant-numeric: tabular-nums; }
+  
+    /* 工作台 iframe 嵌入时隐藏自带控制条，只保留工作台的控制条 */
+    body.embed-mode .controls-panel,
+    body.embed-mode .hud-controls { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="stage-scaler" id="stageScaler">
+      <div class="paper-bg"></div>
+
+      <!-- Beat 1: 打字机代码窗口 -->
+      <div class="code-window" id="codeWindow">
+        <div class="code-titlebar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="code-title-text">小克 · 写代码.js</span>
+        </div>
+        <div class="code-body" id="codeBody">
+          <div class="code-line" id="codeL1"></div>
+          <div class="code-line" id="codeL2"></div>
+          <div class="code-line" id="codeL3"></div>
+        </div>
+      </div>
+
+      <!-- 主剪辑软件界面 -->
+      <div class="editor-shell" id="editorShell">
+        <div class="topbar">
+          <div class="file-pill">🎬 小克剪辑_最终版_打死不改.mp4</div>
+          <div class="save-hint">· 已自动保存</div>
+          <div class="timecode" id="topTimecode">00:00:00:00</div>
+          <div class="res-badge">1080p</div>
+          <div class="export-btn" id="exportBtn">导出</div>
+        </div>
+
+        <div class="workspace">
+          <!-- 左面板：素材 / 转场 / 文字 -->
+          <div class="panel">
+            <div class="tabs">
+              <div class="tab active" id="tabMedia">素材</div>
+              <div class="tab" id="tabTrans">转场</div>
+              <div class="tab" id="tabText">文字</div>
+            </div>
+
+            <div class="media-grid" id="mediaGrid">
+              <div class="media-card">
+                <div class="media-thumb">
+                  <img src="assets/clip-1.jpg" alt="夜景" />
+                  <span class="dur-tag">2.4s</span>
+                </div>
+                <div class="media-name">夜景.mp4</div>
+              </div>
+              <div class="media-card">
+                <div class="media-thumb">
+                  <img src="assets/clip-2.jpg" alt="拉面" />
+                  <span class="dur-tag">4.6s</span>
+                </div>
+                <div class="media-name">拉面.mp4</div>
+              </div>
+              <div class="media-card">
+                <div class="media-thumb">
+                  <img src="assets/clip-3.jpg" alt="柴犬" />
+                  <span class="dur-tag">2.8s</span>
+                </div>
+                <div class="media-name">柴犬.mov</div>
+              </div>
+              <div class="media-card">
+                <div class="media-thumb">
+                  <img src="assets/clip-4.jpg" alt="小克蹦迪" />
+                  <span class="dur-tag">2.8s</span>
+                </div>
+                <div class="media-name">小克蹦迪.mp4</div>
+              </div>
+            </div>
+
+            <div class="trans-grid" id="transGrid">
+              <div class="trans-item">🔄<span>旋转</span></div>
+              <div class="trans-item">📄<span>翻页</span></div>
+              <div class="trans-item">⚡<span>故障</span></div>
+              <div class="trans-item hl">🔍<span>缩放</span></div>
+              <div class="trans-item">➡️<span>滑动</span></div>
+              <div class="trans-item">💧<span>溶解</span></div>
+            </div>
+
+            <div class="text-presets" id="textPresets">
+              <div class="text-preset-item" style="background:#fef08a;">前方高能</div>
+              <div class="text-preset-item" style="background:#fbcfe8;">好耶~</div>
+              <div class="text-preset-item" style="background:#1e1b4b; color:#38bdf8;">霓虹 NEON</div>
+            </div>
+          </div>
+
+          <!-- 中央：手机预览 -->
+          <div class="preview-stage">
+            <div class="phone-frame" id="phoneFrame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen" id="phoneScreen">
+                <div class="phone-clip" id="clipNight">
+                  <img src="assets/clip-1.jpg" alt="夜景预览" />
+                </div>
+                <div class="phone-clip" id="clipRamen">
+                  <img src="assets/clip-2.jpg" alt="拉面预览" />
+                </div>
+                <div class="phone-clip" id="clipShiba">
+                  <img src="assets/clip-3.jpg" alt="柴犬预览" />
+                </div>
+                <div class="phone-clip" id="clipDisco">
+                  <img src="assets/clip-4.jpg" alt="小克蹦迪预览" />
+                </div>
+
+                <div class="focus-overlay" id="focusOverlay">
+                  <span>🔍</span>
+                  <span>对焦中...</span>
+                </div>
+                <div class="phone-caption" id="phoneCaption">前方高能预</div>
+
+                <div class="social-overlay" id="socialOverlay">
+                  <div class="social-badge">拿捏了！</div>
+                  <div class="social-likes">
+                    <span>❤️</span>
+                    <span>2533</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-controls"><span>⏮</span><span>⏸</span><span>⏭</span></div>
+          </div>
+
+          <!-- 右面板：调整滑块 -->
+          <div class="panel">
+            <div class="panel-title">✨ 调整</div>
+            <div class="slider-row">
+              <div class="slider-head"><span>闪光</span><span class="slider-val" id="valGlow">0%</span></div>
+              <div class="slider-track"><div class="slider-fill" id="fillGlow"></div><div class="slider-knob" id="knobGlow"></div></div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>饱和度</span><span class="slider-val" id="valSat">100%</span></div>
+              <div class="slider-track"><div class="slider-fill" id="fillSat" style="width:50%"></div><div class="slider-knob" id="knobSat" style="left:50%"></div></div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>缩放冲击</span><span class="slider-val" id="valZoom">0%</span></div>
+              <div class="slider-track"><div class="slider-fill" id="fillZoom"></div><div class="slider-knob" id="knobZoom"></div></div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>速度</span><span class="slider-val">1.0x</span></div>
+              <div class="slider-track"><div class="slider-fill" style="width:45%"></div><div class="slider-knob" style="left:45%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部三轨时间轴 -->
+        <div class="timeline-panel">
+          <div class="ruler">
+            <span>0:00</span><span>0:02</span><span>0:04</span><span>0:06</span><span>0:08</span><span>0:10</span><span>0:12</span>
+          </div>
+          <div class="playhead" id="playhead"></div>
+
+          <!-- 轨 1: 文字 -->
+          <div class="track-row compact">
+            <div class="track-icon">T</div>
+            <div class="track-lane">
+              <div class="tl-text-clip" id="tlTextClip">T 前方高能预</div>
+            </div>
+          </div>
+
+          <!-- 轨 2: 真·胶片缩略图视频轨 -->
+          <div class="track-row">
+            <div class="track-icon">▶</div>
+            <div class="track-lane" id="videoLane">
+              <div class="tl-filmclip" id="clip1" style="width:230px; background:#1e293b;">
+                <div class="film-frames">
+                  <div class="film-cell"><img src="assets/clip-1.jpg" alt="" /></div>
+                  <div class="film-cell"><img src="assets/clip-1.jpg" alt="" /></div>
+                  <div class="film-cell"><img src="assets/clip-1.jpg" alt="" /></div>
+                </div>
+                <span class="film-label">夜景.mp4</span>
+              </div>
+              <div class="tl-filmclip" id="clipBad" style="width:170px; background:#cbd5e1; filter:blur(2px);">
+                <div class="film-frames">
+                  <div class="film-cell"><img src="assets/clip-2.jpg" alt="" /></div>
+                  <div class="film-cell"><img src="assets/clip-2.jpg" alt="" /></div>
+                </div>
+                <span class="film-label">模糊废片</span>
+              </div>
+              <div class="tl-filmclip" id="clip2" style="width:230px; background:#ffedd5;">
+                <div class="film-frames">
+                  <div class="film-cell"><img src="assets/clip-2.jpg" alt="" /></div>
+                  <div class="film-cell"><img src="assets/clip-2.jpg" alt="" /></div>
+                  <div class="film-cell"><img src="assets/clip-2.jpg" alt="" /></div>
+                </div>
+                <span class="film-label">拉面.mp4</span>
+              </div>
+              <div class="trans-diamond" id="transDiamond">⚡</div>
+              <div class="tl-filmclip" id="clip3" style="width:230px; background:#ccfbf1;">
+                <div class="film-frames">
+                  <div class="film-cell"><img src="assets/clip-3.jpg" alt="" /></div>
+                  <div class="film-cell"><img src="assets/clip-3.jpg" alt="" /></div>
+                  <div class="film-cell"><img src="assets/clip-3.jpg" alt="" /></div>
+                </div>
+                <span class="film-label">柴犬.mov</span>
+              </div>
+              <div class="tl-filmclip" id="clip4" style="width:270px; background:#ddd6fe;">
+                <div class="film-frames">
+                  <div class="film-cell"><img src="assets/clip-4.jpg" alt="" /></div>
+                  <div class="film-cell"><img src="assets/clip-4.jpg" alt="" /></div>
+                  <div class="film-cell"><img src="assets/clip-4.jpg" alt="" /></div>
+                </div>
+                <span class="film-label">小克蹦迪.mp4</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 轨 3: 紫色音频波形轨 + 卡点三角 -->
+          <div class="track-row compact">
+            <div class="track-icon">🎵</div>
+            <div class="track-lane">
+              <div class="audio-clip" id="audioClip">
+                <span class="audio-label">🎵 bgm_小克.wav</span>
+                <svg viewBox="0 0 1200 48" width="100%" height="48" preserveAspectRatio="none">
+                  <path d="M0 24 L20 12 L40 36 L60 18 L80 30 L100 8 L120 40 L140 16 L160 32 L180 12 L200 36 L220 20 L240 28 L260 10 L280 38 L300 18 L320 34 L340 14 L360 36 L380 20 L400 30 L420 10 L440 40 L460 16 L480 34 L500 12 L520 38 L540 22 L560 30 L580 8 L600 40 L620 14 L640 34 L660 18 L680 28 L700 10 L720 38 L740 16 L760 32 L780 12 L800 36 L820 20 L840 30 L860 10 L880 40 L900 16 L920 32 L940 14 L960 36 L980 20 L1000 30 L1020 12 L1040 38 L1060 18 L1080 32 L1100 10 L1120 40 L1140 18 L1160 30 L1180 14 L1200 24" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <div class="beat-markers" id="beatMarkers"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 角色与道具层 -->
+      <div class="actor-layer">
+        <svg class="arm-svg" viewBox="0 0 1920 1080">
+          <path id="armOutline" d="M 340 675 L 340 675" fill="none" stroke="#222" stroke-width="20" stroke-linecap="round" opacity="0" />
+          <path id="armPath" d="M 340 675 L 340 675" fill="none" stroke="#d97757" stroke-width="14" stroke-linecap="round" opacity="0" />
+        </svg>
+
+        <div class="flying-card" id="flyingCard">
+          <img id="flyingCardImg" src="assets/clip-1.jpg" alt="" />
+        </div>
+        <div class="pencil-prop" id="pencilProp">✏️</div>
+
+        <!-- 小克本体 -->
+        <div class="mascot" id="mascot">
+          <svg viewBox="0 0 120 120" width="108" height="108">
+            <g id="cheerArms" opacity="0">
+              <line x1="18" y1="54" x2="2" y2="24" stroke="#222" stroke-width="7" stroke-linecap="round"/>
+              <line x1="102" y1="54" x2="118" y2="24" stroke="#222" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <line x1="42" y1="88" x2="42" y2="112" stroke="#222" stroke-width="6" stroke-linecap="round"/>
+            <line x1="78" y1="88" x2="78" y2="112" stroke="#222" stroke-width="6" stroke-linecap="round"/>
+            <rect x="16" y="20" width="88" height="72" rx="14" fill="#d97757" stroke="#222" stroke-width="4.5"/>
+            <circle cx="44" cy="48" r="5" fill="#222"/>
+            <circle cx="76" cy="48" r="5" fill="#222"/>
+            <path d="M50 66 Q60 74 70 66" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+            <text id="sweatDrop" x="88" y="34" font-size="20" opacity="0">💦</text>
+            <g id="sunglasses" opacity="0">
+              <rect x="26" y="38" width="30" height="18" rx="4" fill="#111" stroke="#222" stroke-width="2.5"/>
+              <rect x="64" y="38" width="30" height="18" rx="4" fill="#111" stroke="#222" stroke-width="2.5"/>
+              <line x1="56" y1="45" x2="64" y2="45" stroke="#111" stroke-width="4"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="speech-bubble" id="speechBubble">开工！</div>
+
+        <div class="prop-trash" id="propTrash">
+          <svg viewBox="0 0 90 100" width="90" height="100">
+            <rect x="18" y="24" width="54" height="68" rx="8" fill="#cbd5e1" stroke="#222" stroke-width="4"/>
+            <rect x="12" y="14" width="66" height="12" rx="5" fill="#94a3b8" stroke="#222" stroke-width="4"/>
+            <line x1="34" y1="38" x2="34" y2="78" stroke="#222" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="45" y1="38" x2="45" y2="78" stroke="#222" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="56" y1="38" x2="56" y2="78" stroke="#222" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="prop-ctrlz" id="propCtrlZ">Ctrl + Z</div>
+        <div class="stamp-fixed" id="stampFixed">已修正</div>
+
+        <div class="sticky-note" id="stickyNote">
+          <h2>24 秒精修剪完！</h2>
+          <p>高精插画 · 物理抓握 · 卡点标尺</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-controls">
+      <button type="button" class="hud-btn" id="playPauseBtn">暂停</button>
+      <button type="button" class="hud-btn" id="replayBtn">重播</button>
+      <input type="range" class="hud-scrub" id="scrubber" min="0" max="24" step="0.05" value="0" aria-label="时间轴" />
+      <span class="hud-time" id="timeLabel">0.0s / 24.0s</span>
+    </div>
+  </div>
+
+  <script>
+    // ===== 工作台嵌入模式：隐藏自带控制条 =====
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+      document.body.classList.add('embed-mode');
+    }
+
+    const DURATION = 24.0;
+    const viewport = document.getElementById('viewport');
+    const scaler = document.getElementById('stageScaler');
+
+    function resizeStage() {
+      const scale = (viewport.clientWidth || window.innerWidth) / 1920;
+      scaler.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', resizeStage);
+    resizeStage();
+
+    const ASSET_SRCS = [
+      'assets/clip-1.jpg',
+      'assets/clip-2.jpg',
+      'assets/clip-3.jpg',
+      'assets/clip-4.jpg'
+    ];
+
+    const beatMarkers = document.getElementById('beatMarkers');
+    const beatTris = [];
+    for (let i = 0; i < 16; i++) {
+      const tri = document.createElement('div');
+      tri.className = 'beat-tri';
+      beatMarkers.appendChild(tri);
+      beatTris.push(tri);
+    }
+
+    const codeWindow = document.getElementById('codeWindow');
+    const codeL1 = document.getElementById('codeL1');
+    const codeL2 = document.getElementById('codeL2');
+    const codeL3 = document.getElementById('codeL3');
+    const editorShell = document.getElementById('editorShell');
+    const pencilProp = document.getElementById('pencilProp');
+    const mascot = document.getElementById('mascot');
+    const sunglasses = document.getElementById('sunglasses');
+    const sweatDrop = document.getElementById('sweatDrop');
+    const cheerArms = document.getElementById('cheerArms');
+    const speechBubble = document.getElementById('speechBubble');
+    const armPath = document.getElementById('armPath');
+    const armOutline = document.getElementById('armOutline');
+    const flyingCard = document.getElementById('flyingCard');
+    const flyingCardImg = document.getElementById('flyingCardImg');
+    const propTrash = document.getElementById('propTrash');
+    const propCtrlZ = document.getElementById('propCtrlZ');
+    const stampFixed = document.getElementById('stampFixed');
+    const stickyNote = document.getElementById('stickyNote');
+    const playhead = document.getElementById('playhead');
+    const topTimecode = document.getElementById('topTimecode');
+    const exportBtn = document.getElementById('exportBtn');
+
+    const tabMedia = document.getElementById('tabMedia');
+    const tabTrans = document.getElementById('tabTrans');
+    const tabText = document.getElementById('tabText');
+    const mediaGrid = document.getElementById('mediaGrid');
+    const transGrid = document.getElementById('transGrid');
+    const textPresets = document.getElementById('textPresets');
+
+    const clip1 = document.getElementById('clip1');
+    const clipBad = document.getElementById('clipBad');
+    const clip2 = document.getElementById('clip2');
+    const transDiamond = document.getElementById('transDiamond');
+    const clip3 = document.getElementById('clip3');
+    const clip4 = document.getElementById('clip4');
+    const tlTextClip = document.getElementById('tlTextClip');
+    const audioClip = document.getElementById('audioClip');
+
+    const clipNight = document.getElementById('clipNight');
+    const clipRamen = document.getElementById('clipRamen');
+    const clipShiba = document.getElementById('clipShiba');
+    const clipDisco = document.getElementById('clipDisco');
+    const focusOverlay = document.getElementById('focusOverlay');
+    const phoneCaption = document.getElementById('phoneCaption');
+    const phoneScreen = document.getElementById('phoneScreen');
+    const socialOverlay = document.getElementById('socialOverlay');
+
+    const fillGlow = document.getElementById('fillGlow');
+    const knobGlow = document.getElementById('knobGlow');
+    const valGlow = document.getElementById('valGlow');
+    const fillSat = document.getElementById('fillSat');
+    const knobSat = document.getElementById('knobSat');
+    const valSat = document.getElementById('valSat');
+    const fillZoom = document.getElementById('fillZoom');
+    const knobZoom = document.getElementById('knobZoom');
+    const valZoom = document.getElementById('valZoom');
+
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const scrubber = document.getElementById('scrubber');
+    const timeLabel = document.getElementById('timeLabel');
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const easeOutBack = (t) => {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+    const seg = (t, s, e) => clamp01((t - s) / (e - s));
+
+    const LINE1 = 'const 剪辑软件 = 小克.写代码();';
+    const LINE2 = '剪辑软件.画出(时间轴, 预览屏, 面板);';
+    const LINE3 = '小克.开工();';
+
+    function setArm(mx, my, tx, ty, show) {
+      if (!show) {
+        armPath.setAttribute('opacity', '0');
+        armOutline.setAttribute('opacity', '0');
+        return;
+      }
+      const d = `M ${mx} ${my} Q ${(mx + tx) / 2} ${Math.min(my, ty) - 44}, ${tx} ${ty}`;
+      armPath.setAttribute('d', d);
+      armOutline.setAttribute('d', d);
+      armPath.setAttribute('opacity', '1');
+      armOutline.setAttribute('opacity', '1');
+    }
+
+    var wbShowBubbles = true;
+    function setBubble(text, x, y, scaleVal) {
+      speechBubble.textContent = text;
+      speechBubble.style.left = `${x}px`;
+      speechBubble.style.top = `${y}px`;
+      speechBubble.style.opacity = (wbShowBubbles && scaleVal > 0.05) ? '1' : '0';
+      speechBubble.style.transform = `translate(-50%, -100%) scale(${scaleVal})`;
+    }
+
+    let lastFlyIdx = -1;
+
+    function renderAt(t) {
+      const secs = Math.floor(t);
+      const frames = Math.floor((t - secs) * 30);
+      topTimecode.textContent = `00:00:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
+      scrubber.value = t.toFixed(2);
+      timeLabel.textContent = `${t.toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+      if (t >= DURATION) playPauseBtn.textContent = '播放';
+
+      if (t < 2.0) {
+        codeWindow.style.opacity = '1';
+        codeWindow.style.transform = 'translate(-50%, -50%) scale(1)';
+        editorShell.style.opacity = '0';
+        codeL1.textContent = LINE1.slice(0, Math.floor(seg(t, 0.05, 0.75) * LINE1.length));
+        codeL2.textContent = LINE2.slice(0, Math.floor(seg(t, 0.75, 1.45) * LINE2.length));
+        codeL3.textContent = LINE3.slice(0, Math.floor(seg(t, 1.45, 1.85) * LINE3.length));
+      } else if (t < 2.5) {
+        const p = easeInOut(seg(t, 2.0, 2.5));
+        codeWindow.style.opacity = String(1 - p);
+        codeWindow.style.transform = `translate(-50%, -50%) scale(${1 + p * 0.14})`;
+        editorShell.style.opacity = String(p);
+      } else {
+        codeWindow.style.opacity = '0';
+        editorShell.style.opacity = '1';
+      }
+
+      if (t >= 2.1 && t < 3.0) {
+        const p = seg(t, 2.1, 3.0);
+        pencilProp.style.left = `${lerp(220, 1740, p)}px`;
+        pencilProp.style.top = `${lerp(240, 480, Math.sin(p * Math.PI))}px`;
+        pencilProp.style.transform = `translate(-50%, -50%) rotate(${-35 + Math.sin(p * 18) * 14}deg) scale(1)`;
+      } else {
+        pencilProp.style.transform = 'translate(-50%, -50%) scale(0)';
+      }
+
+      let mx = 340, my = 675, mScale = 0;
+      let armShow = false, ax = mx, ay = my;
+      let bubbleText = '', bx = mx, by = my - 72, bScale = 0;
+      let flyShow = false, fx = 0, fy = 0;
+      sunglasses.setAttribute('opacity', '0');
+      sweatDrop.setAttribute('opacity', '0');
+      cheerArms.setAttribute('opacity', '0');
+
+      if (t >= 2.5) mScale = easeOutBack(seg(t, 2.5, 2.95));
+      if (t >= 2.8 && t < 3.7) {
+        bubbleText = '开工！';
+        bScale = easeOutBack(seg(t, 2.8, 3.1));
+      }
+
+      if (t >= 3.1 && t < 5.5) {
+        armShow = true;
+        const cycle = (t - 3.1) % 0.6;
+        const cp = clamp01(cycle / 0.6);
+        const idx = Math.min(3, Math.floor((t - 3.1) / 0.6));
+        const srcCoords = [[140, 260], [340, 260], [140, 410], [340, 410]];
+        const dstX = [240, 610, 880, 1140];
+        const s = srcCoords[idx];
+        const dx = dstX[idx];
+        if (cp < 0.45) {
+          const k = easeOut(cp / 0.45);
+          ax = lerp(mx, s[0], k); ay = lerp(my, s[1], k);
+        } else {
+          const k = easeInOut((cp - 0.45) / 0.55);
+          ax = lerp(s[0], dx, k); ay = lerp(s[1], 795, k);
+          flyShow = true; fx = ax; fy = ay;
+          if (lastFlyIdx !== idx) {
+            flyingCardImg.src = ASSET_SRCS[idx];
+            lastFlyIdx = idx;
+          }
+        }
+      }
+
+      flyingCard.style.left = `${fx}px`;
+      flyingCard.style.top = `${fy}px`;
+      flyingCard.style.transform = `translate(-50%, -50%) scale(${flyShow ? 1 : 0})`;
+
+      audioClip.style.opacity = String(easeOut(seg(t, 2.8, 3.3)));
+      [
+        [clip1, 3.4],
+        [clipBad, 3.9],
+        [clip2, 4.3],
+        [clip3, 4.7],
+        [clip4, 5.1]
+      ].forEach(([el, start]) => {
+        const p = easeOutBack(seg(t, start, start + 0.35));
+        el.style.opacity = String(clamp01(p));
+        el.style.transform = `scale(${0.7 + 0.3 * p})`;
+      });
+
+      if (t >= 5.6 && t < 8.6) {
+        mx = lerp(340, 480, easeInOut(seg(t, 5.6, 6.2)));
+        my = 675 - Math.abs(Math.sin(seg(t, 5.6, 6.2) * Math.PI * 2)) * 18;
+        if (t < 6.6) {
+          bubbleText = '这段在发呆 zzz'; bx = mx; by = my - 72;
+          bScale = easeOutBack(seg(t, 5.7, 6.0));
+        } else if (t < 7.9) {
+          bubbleText = '哐当！'; bx = 860; by = 760;
+          bScale = easeOutBack(seg(t, 6.9, 7.2));
+          armShow = true;
+          const p = seg(t, 6.6, 7.7);
+          ax = lerp(420, 860, p);
+          ay = lerp(805, 810, Math.sin(p * Math.PI));
+        } else {
+          bubbleText = '清爽！'; bx = mx; by = my - 72;
+          bScale = easeOutBack(seg(t, 7.9, 8.15));
+        }
+      }
+
+      if (t >= 6.2 && t < 8.4) {
+        const tin = easeOutBack(seg(t, 6.2, 6.5));
+        const tout = t > 8.0 ? 1 - seg(t, 8.0, 8.4) : 1;
+        const shake = (t >= 7.1 && t <= 7.6) ? Math.sin(t * 48) * 10 : 0;
+        propTrash.style.transform = `translate(-50%, -50%) rotate(${shake}deg) scale(${tin * tout})`;
+      } else {
+        propTrash.style.transform = 'translate(-50%, -50%) scale(0)';
+      }
+
+      if (t >= 6.7 && t < 7.6) {
+        const p = seg(t, 6.7, 7.6);
+        clipBad.style.opacity = String(1 - p);
+        clipBad.style.transform = `translate(${p * 180}px, ${-p * 45}px) scale(${1 - p * 0.5})`;
+      } else if (t >= 7.6) {
+        clipBad.style.display = 'none';
+      } else {
+        clipBad.style.display = 'flex';
+      }
+
+      const isTransTab = (t >= 8.6 && t < 10.6);
+      const isTextTab = (t >= 10.6 && t < 13.8);
+      tabMedia.classList.toggle('active', !isTransTab && !isTextTab);
+      tabTrans.classList.toggle('active', isTransTab);
+      tabText.classList.toggle('active', isTextTab);
+      mediaGrid.style.display = (!isTransTab && !isTextTab) ? 'grid' : 'none';
+      transGrid.style.display = isTransTab ? 'grid' : 'none';
+      textPresets.style.display = isTextTab ? 'flex' : 'none';
+
+      if (t >= 9.0) {
+        transDiamond.style.transform = `rotate(45deg) scale(${easeOutBack(seg(t, 9.0, 9.4))})`;
+      } else {
+        transDiamond.style.transform = 'rotate(45deg) scale(0)';
+      }
+      if (t >= 9.1 && t < 10.4) {
+        mx = 680;
+        bubbleText = '空心入网！'; bx = 1140; by = 520;
+        bScale = easeOutBack(seg(t, 9.1, 9.4));
+      }
+
+      if (t >= 10.6 && t < 13.8) {
+        mx = 680;
+        tlTextClip.style.opacity = String(easeOut(seg(t, 10.7, 11.1)));
+        if (t >= 11.2 && t < 12.6) {
+          sweatDrop.setAttribute('opacity', '1');
+          bubbleText = '撤销！错字了'; bx = mx; by = my - 72;
+          bScale = easeOutBack(seg(t, 11.2, 11.5));
+        }
+      } else {
+        tlTextClip.style.opacity = t >= 13.8 ? '1' : '0';
+      }
+
+      if (t >= 11.6 && t < 13.1) {
+        const p = easeOutBack(seg(t, 11.6, 11.9));
+        const out = t > 12.7 ? 1 - seg(t, 12.7, 13.1) : 1;
+        propCtrlZ.style.transform = `translate(-50%, -50%) scale(${p * out})`;
+      } else {
+        propCtrlZ.style.transform = 'translate(-50%, -50%) scale(0)';
+      }
+
+      tlTextClip.textContent = t >= 12.4 ? 'T 前方高能预警' : 'T 前方高能预';
+      phoneCaption.textContent = t >= 12.4 ? '前方高能预警' : '前方高能预';
+
+      if (t >= 12.5 && t < 13.8) {
+        const p = easeOutBack(seg(t, 12.5, 12.8));
+        const out = t > 13.4 ? 1 - seg(t, 13.4, 13.8) : 1;
+        stampFixed.style.transform = `translate(-50%, -50%) rotate(-12deg) scale(${p * out})`;
+      } else {
+        stampFixed.style.transform = 'translate(-50%, -50%) rotate(-12deg) scale(0)';
+      }
+
+      let glowPct = 0, satPct = 100, zoomPct = 0;
+      if (t >= 13.8) {
+        sunglasses.setAttribute('opacity', '1');
+        mx = 960;
+      }
+      if (t >= 14.0 && t < 17.6) {
+        armShow = true;
+        if (t < 15.1) {
+          const p = easeInOut(seg(t, 14.0, 15.1));
+          glowPct = Math.round(lerp(0, 70, p));
+          ax = lerp(1460, 1730, p); ay = 215;
+        } else if (t < 16.6) {
+          glowPct = 70;
+          const p = easeInOut(seg(t, 15.1, 15.9));
+          const pBack = seg(t, 15.9, 16.6);
+          satPct = Math.round(t < 15.9 ? lerp(100, 142, p) : lerp(142, 110, pBack));
+          ax = lerp(1640, 1810, t < 15.9 ? p : 1 - pBack * 0.5); ay = 300;
+          if (t >= 15.5 && t < 16.4) {
+            bubbleText = '饱和度拉满！'; bx = 1120; by = 180;
+            bScale = easeOutBack(seg(t, 15.5, 15.8));
+          }
+        } else {
+          glowPct = 70; satPct = 110;
+          const p = easeInOut(seg(t, 16.6, 17.6));
+          zoomPct = Math.round(lerp(0, 58, p));
+          ax = lerp(1460, 1680, p); ay = 385;
+        }
+      } else if (t >= 17.6) {
+        glowPct = 70; satPct = 110; zoomPct = 58;
+      }
+
+      if (t >= 17.7 && t < 19.6) {
+        armShow = true;
+        const p = seg(t, 17.7, 19.3);
+        ax = lerp(180, 1820, p);
+        ay = 965;
+        bubbleText = '卡点！'; bx = 1740; by = 920;
+        bScale = easeOutBack(seg(t, 18.8, 19.1));
+      }
+
+      beatTris.forEach((tri, i) => {
+        const appearAt = 17.75 + i * 0.09;
+        const s = t >= appearAt ? easeOutBack(seg(t, appearAt, appearAt + 0.15)) : 0;
+        tri.style.transform = `scale(${s})`;
+      });
+
+      fillGlow.style.width = `${glowPct}%`; knobGlow.style.left = `${glowPct}%`; valGlow.textContent = `${glowPct}%`;
+      const satVisual = clamp01((satPct - 50) / 100) * 100;
+      fillSat.style.width = `${satVisual}%`; knobSat.style.left = `${satVisual}%`;
+      valSat.textContent = satPct >= 135 ? `${satPct}% 爆表!!` : `${satPct}%`;
+      valSat.classList.toggle('hot', satPct >= 135);
+      fillSat.style.background = satPct >= 135 ? '#ef4444' : '#4ade80';
+      fillZoom.style.width = `${zoomPct}%`; knobZoom.style.left = `${zoomPct}%`; valZoom.textContent = `${zoomPct}%`;
+
+      if (t >= 19.6 && t < 21.4) {
+        armShow = true;
+        const p = easeInOut(seg(t, 19.6, 20.3));
+        ax = lerp(mx, 1790, p);
+        ay = lerp(my, 64, p);
+        const pct = Math.min(99, Math.floor(seg(t, 20.1, 21.4) * 100));
+        exportBtn.textContent = t > 20.1 ? `渲染中 ${pct}%` : '导出';
+        exportBtn.style.background = '#ffd93d';
+      } else if (t >= 21.4) {
+        exportBtn.textContent = '完成 ✓';
+        exportBtn.style.background = '#4ade80';
+        cheerArms.setAttribute('opacity', '1');
+      } else {
+        exportBtn.textContent = '导出';
+        exportBtn.style.background = '#4ade80';
+      }
+
+      if (t >= 21.6) {
+        const p = easeOutBack(seg(t, 21.6, 22.1));
+        stickyNote.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${p})`;
+        socialOverlay.style.opacity = String(clamp01(p));
+      } else {
+        stickyNote.style.transform = 'translate(-50%, -50%) rotate(-4deg) scale(0)';
+        socialOverlay.style.opacity = '0';
+      }
+
+      clipNight.style.opacity = (t >= 2.8 && t < 5.6) ? '1' : '0';
+      focusOverlay.style.opacity = (t >= 5.6 && t < 7.3) ? '1' : '0';
+      clipRamen.style.opacity = (t >= 5.6 && t < 9.3) ? '1' : '0';
+      clipShiba.style.opacity = (t >= 9.3 && t < 13.8) ? '1' : '0';
+      clipDisco.style.opacity = (t >= 13.8) ? '1' : '0';
+      phoneCaption.style.opacity = (t >= 10.7 && t < 13.8) ? '1' : '0';
+
+      const zoomScale = 1 + (zoomPct / 100) * 0.12 * Math.sin(t * 8);
+      phoneScreen.style.filter = `saturate(${satPct}%) brightness(${100 + glowPct * 0.18}%)`;
+      clipNight.style.transform = `scale(${1 + seg(t, 2.8, 5.6) * 0.08})`;
+      clipRamen.style.transform = `scale(${1 + Math.sin(t * 3) * 0.02})`;
+      clipShiba.style.transform = `scale(${1 + Math.sin(t * 4) * 0.025})`;
+      clipDisco.style.transform = `scale(${zoomScale})`;
+
+      const phLeft = 92 + clamp01((t - 2.5) / (DURATION - 2.5)) * 1280;
+      playhead.style.left = `${phLeft}px`;
+      mascot.style.left = `${mx}px`;
+      mascot.style.top = `${my}px`;
+      mascot.style.transform = `translate(-50%, -50%) scale(${mScale})`;
+      setArm(mx, my, ax, ay, armShow);
+      setBubble(bubbleText, bx, by, bScale);
+    }
+
+    let currentTime = 0;
+    let isPaused = false;
+    let lastTs = null;
+    let rafId = null;
+
+    function tick(ts) {
+      if (isPaused) return;
+      if (lastTs === null) lastTs = ts;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      currentTime = Math.min(DURATION, currentTime + dt);
+      renderAt(currentTime);
+      if (currentTime >= DURATION) {
+        isPaused = true;
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      if (currentTime >= DURATION) {
+        currentTime = 0; isPaused = false; lastTs = null;
+        playPauseBtn.textContent = '暂停';
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+      isPaused = !isPaused;
+      if (!isPaused) {
+        lastTs = null;
+        playPauseBtn.textContent = '暂停';
+        rafId = requestAnimationFrame(tick);
+      } else {
+        if (rafId) cancelAnimationFrame(rafId);
+        playPauseBtn.textContent = '播放';
+      }
+    });
+
+    replayBtn.addEventListener('click', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      currentTime = 0; isPaused = false; lastTs = null;
+      playPauseBtn.textContent = '暂停';
+      renderAt(0);
+      rafId = requestAnimationFrame(tick);
+    });
+
+    scrubber.addEventListener('input', () => {
+      isPaused = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      currentTime = parseFloat(scrubber.value);
+      playPauseBtn.textContent = '播放';
+      renderAt(currentTime);
+    });
+
+    window.__hfRenderAt = renderAt;
+    // ===== Workbench API：只暴露播放控制，内容保持原样 =====
+    window.__demo = {
+      setParams: function (p) {
+        if (typeof p.showBubbles === 'boolean') {
+          wbShowBubbles = p.showBubbles;
+          if (!wbShowBubbles) setBubble('', 0, 0, 0);
+        }
+      },
+      play: function () { if (isPaused) playPauseBtn.click(); },
+      pause: function () { if (!isPaused) playPauseBtn.click(); },
+      replay: function () { replayBtn.click(); },
+      setSpeed: function () { /* 原演示无倍速，忽略 */ },
+      seek: function (t) {
+        scrubber.value = t;
+        scrubber.dispatchEvent(new Event('input'));
+      }
+    };
+    renderAt(0);
+    rafId = requestAnimationFrame(tick);
+  
+    // ===== Workbench bridge（资产工作台遥控：收参 / 播放控制 / ready）=====
+    (function () {
+      var SLUG = 'comic-editor-demo';
+      var api = window.__demo || {};
+      function ready() {
+        try { window.parent.postMessage({ type: 'demo-ready', slug: SLUG }, '*'); } catch (_) {}
+      }
+      window.addEventListener('message', function (e) {
+        var d = e.data || {};
+        if (d.type === 'params' && typeof api.setParams === 'function') api.setParams(d.params || {});
+        else if (d.type === 'play' && typeof api.play === 'function') api.play();
+        else if (d.type === 'pause' && typeof api.pause === 'function') api.pause();
+        else if (d.type === 'replay' && typeof api.replay === 'function') api.replay();
+        else if (d.type === 'speed' && typeof api.setSpeed === 'function') api.setSpeed(d.speed);
+        else if (d.type === 'seek' && typeof api.seek === 'function') api.seek(d.time);
+      });
+      ready();
+    })();
+</script>
+</body>
+</html>

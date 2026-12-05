@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>选择性换牌 · 保留、洗牌与重组动效复刻</title>
+  <style>
+    :root {
+      --bg-base: #110f15;
+      --purple-neon: #a855f7;
+      --purple-deep: #3b0764;
+      --purple-mid: #6b21a8;
+      --text-sub-en: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #09080c;
+      color: #f4f4f5;
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 14px;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Responsive 16:9 Stage Wrapper */
+    .stage-shell {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-base);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(168, 85, 247, 0.22);
+    }
+
+    /* Virtual 1280x720 canvas scaled proportionally */
+    .stage-canvas {
+      width: 1280px;
+      height: 720px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 42% 32% at 10% 0%, rgba(126, 34, 206, 0.42) 0%, rgba(126, 34, 206, 0) 100%),
+        radial-gradient(ellipse 42% 32% at 90% 0%, rgba(126, 34, 206, 0.42) 0%, rgba(126, 34, 206, 0) 100%),
+        radial-gradient(ellipse 80% 60% at 50% 55%, #191522 0%, #100e14 70%, #0b0a0e 100%);
+    }
+
+    /* Subtle background HUD frame seen in 00:00-00:01 */
+    .bg-hud-frame {
+      position: absolute;
+      width: 580px;
+      height: 290px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -52%);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    /* Glowing lavender-purple orb */
+    .halo-orb {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      left: 50%;
+      top: 50%;
+      margin-left: -195px;
+      margin-top: -195px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        #f5e8ff 0%,
+        #e2b8ff 24%,
+        #b86bff 58%,
+        #8b3dff 84%,
+        rgba(126, 34, 206, 0) 100%
+      );
+      box-shadow:
+        0 0 70px 18px rgba(168, 85, 247, 0.42),
+        0 0 130px 40px rgba(126, 34, 206, 0.28);
+      opacity: 0;
+      transform: translate3d(290px, 0, 0) scale(0.35);
+      pointer-events: none;
+      z-index: 2;
+      will-change: transform, opacity;
+    }
+
+    /* Card Layer */
+    .cards-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .card {
+      position: absolute;
+      width: 214px;
+      height: 312px;
+      left: 50%;
+      top: 50%;
+      margin-left: -107px;
+      margin-top: -156px;
+      border-radius: 16px;
+      background: linear-gradient(
+        172deg,
+        #0c0615 0%,
+        #160929 36%,
+        #361066 72%,
+        #5b1fa8 94%,
+        #7328c9 100%
+      );
+      border: 2.2px solid rgba(178, 98, 255, 0.9);
+      box-shadow:
+        0 0 18px rgba(147, 51, 234, 0.45),
+        inset 0 0 22px rgba(168, 85, 247, 0.22),
+        0 18px 36px rgba(0, 0, 0, 0.72);
+      transform-origin: 50% 82%;
+      will-change: transform, opacity, filter;
+      pointer-events: auto;
+      cursor: default;
+    }
+
+    .stage-canvas.interactive-pick .card {
+      cursor: pointer;
+    }
+
+    .stage-canvas.interactive-pick .card:hover {
+      box-shadow:
+        0 0 26px rgba(216, 180, 254, 0.75),
+        inset 0 0 24px rgba(192, 132, 252, 0.35),
+        0 20px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .card.is-kept {
+      border-color: #e9d5ff;
+      box-shadow:
+        0 0 28px rgba(192, 132, 252, 0.8),
+        inset 0 0 22px rgba(216, 180, 254, 0.32),
+        0 18px 38px rgba(0, 0, 0, 0.75);
+    }
+
+    .card-label {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      font-weight: 800;
+      font-size: 20px;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Keep badge in interactive mode */
+    .keep-badge {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(233, 213, 255, 0.2);
+      border: 1px solid rgba(233, 213, 255, 0.65);
+      color: #f3e8ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+    }
+
+    .card.is-kept .keep-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Reference Outlier text on initial center card */
+    .outlier-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+
+    .outlier-sub {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #7e22ce;
+      line-height: 1.1;
+    }
+
+    .outlier-main {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #9333ea;
+      line-height: 1.0;
+      text-shadow: 0 0 24px rgba(147, 51, 234, 0.45);
+    }
+
+    /* Subtitles matching the video */
+    .subtitle-box {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 42px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 20;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .subtitle-box.hidden {
+      opacity: 0;
+    }
+
+    .sub-zh {
+      font-size: 27px;
+      font-weight: 900;
+      color: #ffffff;
+      background: rgba(15, 10, 22, 0.55);
+      padding: 2px 14px;
+      border-radius: 6px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      letter-spacing: 0.03em;
+    }
+
+    .sub-en {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--text-sub-en);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      -webkit-text-stroke: 0.8px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Interactive Hint Banner */
+    .interactive-banner {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      background: rgba(24, 16, 38, 0.88);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      backdrop-filter: blur(8px);
+      padding: 8px 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #f3e8ff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .interactive-banner.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .btn-mini {
+      background: linear-gradient(135deg, #9333ea, #6b21a8);
+      color: #fff;
+      border: 1px solid rgba(216, 180, 254, 0.5);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      filter: brightness(1.15);
+    }
+
+    .btn-mini:active {
+      transform: scale(0.96);
+    }
+
+    /* Controls Bar below Stage */
+    .controls-panel {
+      width: 100%;
+      max-width: 1120px;
+      background: #15121c;
+      border: 1px solid rgba(168, 85, 247, 0.22);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c4b5fd;
+      min-width: 86px;
+    }
+
+    .scrubber {
+      flex: 1;
+      accent-color: #a855f7;
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: #211b2e;
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #2e2442;
+      border-color: rgba(192, 132, 252, 0.65);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, #9333ea, #7e22ce);
+      border-color: #c084fc;
+      color: #ffffff;
+    }
+
+    .ctrl-btn.active {
+      background: rgba(168, 85, 247, 0.25);
+      border-color: #c084fc;
+      color: #ffffff;
+    }
+
+    .phase-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .phase-pill {
+      background: transparent;
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .phase-pill:hover,
+    .phase-pill.current {
+      color: #f3e8ff;
+      border-color: #a855f7;
+      background: rgba(168, 85, 247, 0.18);
+    }
+  
+    /* 工作台 iframe 嵌入：隐藏自带控制条，并把 1280×720 设计画布等比放大铺满 1920×1080 舞台 */
+    body.embed-mode { padding: 0; gap: 0; }
+    body.embed-mode .controls-panel,
+    body.embed-mode .hud-controls { display: none !important; }
+    body.embed-mode .stage-shell {
+      max-width: none;
+      width: 100%;
+      border-radius: 0;
+      box-shadow: none;
+    }
+</style>
+</head>
+<body>
+
+  <div class="stage-shell" id="stageShell">
+    <div class="stage-canvas" id="stageCanvas">
+      <div class="bg-hud-frame"></div>
+      <div class="halo-orb" id="haloOrb"></div>
+
+      <div class="interactive-banner" id="interactiveBanner">
+        <span>点击卡牌选择要保留的元素（已选 <strong id="keptCount">2</strong> 张）</span>
+        <button class="btn-mini" id="runCustomShuffleBtn">洗牌重组</button>
+        <button class="btn-mini" id="exitInteractiveBtn" style="background:#272036;">返回原版动画</button>
+      </div>
+
+      <div class="cards-layer" id="cardsLayer"></div>
+
+      <div class="subtitle-box" id="subtitleBox">
+        <div class="sub-zh" id="subZh">你会看到一些参考异常值</div>
+        <div class="sub-en" id="subEn">YOU SEE SOME REFERENCE OUTLIER</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-panel">
+    <div class="timeline-row">
+      <span class="time-readout" id="timeReadout">0.0s / 13.2s</span>
+      <input type="range" min="0" max="13.2" step="0.02" value="0" class="scrubber" id="scrubber" aria-label="动画时间轴" />
+    </div>
+
+    <div class="buttons-row">
+      <div class="btn-group">
+        <button class="ctrl-btn primary" id="playPauseBtn">暂停</button>
+        <button class="ctrl-btn" id="replayBtn">重播</button>
+        <button class="ctrl-btn active" id="loopBtn">循环: 开</button>
+        <button class="ctrl-btn active" id="subToggleBtn">字幕: 开</button>
+        <button class="ctrl-btn" id="speedBtn">1.0x</button>
+        <button class="ctrl-btn" id="interactiveBtn">互动选牌模式</button>
+      </div>
+
+      <div class="phase-pills" id="phasePills">
+        <button class="phase-pill current" data-time="0">1. 异常值</button>
+        <button class="phase-pill" data-time="2.2">2. 拆解7张</button>
+        <button class="phase-pill" data-time="4.0">3. 保留与分离</button>
+        <button class="phase-pill" data-time="5.8">4. 洗牌</button>
+        <button class="phase-pill" data-time="8.8">5. 重组新组合</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 工作台嵌入模式：隐藏自带控制条 =====
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+      document.body.classList.add('embed-mode');
+    }
+
+    (function () {
+      const DURATION = 13.2;
+
+      const CARDS_DATA = [
+        { id: 'topic', label: 'TOPIC' },
+        { id: 'angle', label: 'ANGLE' },
+        { id: 'story', label: 'STORY<br>STRUCTURE' },
+        { id: 'key_visuals', label: 'KEY<br>VISUALS' },
+        { id: 'visual_formats', label: 'VISUAL<br>FORMATS' },
+        { id: 'audio', label: 'AUDIO' },
+        { id: 'hook', label: 'HOOK' }
+      ];
+
+      // Final recombined order from 00:08 - 00:12
+      const FINAL_ORDER_IDS = ['story', 'audio', 'angle', 'key_visuals', 'topic', 'visual_formats', 'hook'];
+      const REST_IDS = ['topic', 'angle', 'story', 'key_visuals', 'audio'];
+
+      const SUBTITLES = [
+        { start: 0.0, end: 1.5, zh: '你会看到一些参考异常值', en: 'YOU SEE SOME REFERENCE OUTLIER' },
+        { start: 1.5, end: 2.9, zh: '你把它分成七张牌', en: 'YOU BREAK IT INTO SEVEN CARDS' },
+        { start: 2.9, end: 4.1, zh: '你选择要保留哪些卡片', en: 'YOU PICK WHICH CARDS TO KEEP' },
+        { start: 4.1, end: 5.8, zh: '然后你重新洗牌剩下的', en: 'AND THEN YOU RESHUFFLE THE REST' },
+        { start: 5.8, end: 7.2, zh: '得到一组新的七个', en: 'TO GET A NEW SET OF SEVEN' },
+        { start: 7.2, end: 9.2, zh: '这是一个新的组合', en: 'THIS MAKES A NEW COMBINATION' },
+        { start: 9.2, end: 11.2, zh: '哪个有更高的机会 超越原版', en: 'WHICH HAS A HIGHER CHANCE OF OUTPERFORMING THE ORIGINAL' },
+        { start: 11.2, end: 13.5, zh: '因为你保留了好的部分并修复了坏的部分', en: 'BECAUSE YOU KEPT THE GOOD PARTS AND YOU FIXED THE BAD' }
+      ];
+
+      const stageShell = document.getElementById('stageShell');
+      const stageCanvas = document.getElementById('stageCanvas');
+      const cardsLayer = document.getElementById('cardsLayer');
+      const haloOrb = document.getElementById('haloOrb');
+      const subtitleBox = document.getElementById('subtitleBox');
+      const subZh = document.getElementById('subZh');
+      const subEn = document.getElementById('subEn');
+      const scrubber = document.getElementById('scrubber');
+      const timeReadout = document.getElementById('timeReadout');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      const loopBtn = document.getElementById('loopBtn');
+      const subToggleBtn = document.getElementById('subToggleBtn');
+      const speedBtn = document.getElementById('speedBtn');
+      const interactiveBtn = document.getElementById('interactiveBtn');
+      const interactiveBanner = document.getElementById('interactiveBanner');
+      const keptCountEl = document.getElementById('keptCount');
+      const runCustomShuffleBtn = document.getElementById('runCustomShuffleBtn');
+      const exitInteractiveBtn = document.getElementById('exitInteractiveBtn');
+      const phasePills = Array.from(document.querySelectorAll('.phase-pill'));
+
+      // Responsive 1280x720 scaling
+      function resizeStage() {
+        const w = stageShell.clientWidth;
+        const scale = w / 1280;
+        stageCanvas.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener('resize', resizeStage);
+      resizeStage();
+
+      // Build cards DOM
+      const cardEls = {};
+      let outlierOverlay = null;
+
+      function createCards() {
+        cardsLayer.innerHTML = '';
+        CARDS_DATA.forEach((item, idx) => {
+          const el = document.createElement('div');
+          el.className = 'card';
+          el.dataset.id = item.id;
+          el.style.zIndex = 10 + idx;
+
+          const label = document.createElement('div');
+          label.className = 'card-label';
+          label.innerHTML = item.label;
+          el.appendChild(label);
+
+          const badge = document.createElement('div');
+          badge.className = 'keep-badge';
+          badge.textContent = 'KEEP';
+          el.appendChild(badge);
+
+          if (item.id === 'hook') {
+            outlierOverlay = document.createElement('div');
+            outlierOverlay.className = 'outlier-overlay';
+            outlierOverlay.innerHTML = '<div class="outlier-sub">REFERENCE</div><div class="outlier-main">OUTLIER</div>';
+            el.appendChild(outlierOverlay);
+          }
+
+          el.addEventListener('click', () => {
+            if (!isInteractiveMode) return;
+            toggleKeepCard(item.id);
+          });
+
+          cardsLayer.appendChild(el);
+          cardEls[item.id] = { el, label };
+        });
+      }
+      createCards();
+
+      // Math & Easing Helpers
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const easeInCubic = (t) => t * t * t;
+      const seg = (time, start, end, easeFn = easeInOutCubic) => {
+        if (time <= start) return 0;
+        if (time >= end) return 1;
+        return easeFn((time - start) / (end - start));
+      };
+
+      var WB = { fanSpread: 62, fanAngle: 11.2 };
+
+      function getFanPose(index, total, centerX = 0, centerY = 0, spreadAngle = WB.fanAngle, spreadX = WB.fanSpread, arcDrop = 48) {
+        const mid = (total - 1) / 2;
+        const offset = index - mid;
+        const norm = mid === 0 ? 0 : offset / mid;
+        return {
+          x: centerX + offset * spreadX,
+          y: centerY + norm * norm * arcDrop,
+          rotation: offset * spreadAngle
+        };
+      }
+
+      // Playback State
+      let currentTime = 0;
+      let isPlaying = true;
+      let isLooping = true;
+      let showSubtitles = true;
+      const speedOptions = [1.0, 1.5, 0.5];
+      let speedIdx = 0;
+      let isInteractiveMode = false;
+      const keptSet = new Set(['visual_formats', 'hook']);
+      let rafId = null;
+      let lastTs = null;
+      let customRafId = null;
+
+      function updateSubtitles(t) {
+        const active = SUBTITLES.find(s => t >= s.start && t < s.end) || SUBTITLES[SUBTITLES.length - 1];
+        subZh.textContent = active.zh;
+        subEn.textContent = active.en;
+
+        let activeIdx = 0;
+        if (t >= 8.2) activeIdx = 4;
+        else if (t >= 4.6) activeIdx = 3;
+        else if (t >= 3.0) activeIdx = 2;
+        else if (t >= 1.3) activeIdx = 1;
+        phasePills.forEach((p, i) => p.classList.toggle('current', i === activeIdx));
+      }
+
+      function applyCardTransform(el, props) {
+        el.style.transform = `translate3d(${props.x}px, ${props.y}px, 0) rotate(${props.rotation}deg) scale(${props.scale})`;
+        el.style.opacity = props.opacity;
+        el.style.filter = props.blur > 0.1 ? `blur(${props.blur.toFixed(1)}px)` : 'none';
+        el.style.zIndex = Math.round(props.zIndex);
+      }
+
+      // Deterministic keyframe evaluator for t in [0, 13.2]
+      function renderAtTime(t) {
+        scrubber.value = t;
+        timeReadout.textContent = `${t.toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+        updateSubtitles(t);
+
+        // 1. Outlier overlay & card labels
+        const outlierAlpha = 1 - seg(t, 1.05, 1.45, easeOutCubic);
+        outlierOverlay.style.opacity = outlierAlpha.toFixed(3);
+        const labelAlpha = seg(t, 1.25, 1.65, easeOutCubic);
+
+        // 2. Halo orb
+        let orbX = 295, orbY = -10, orbScale = 0.35, orbOpacity = 0;
+        const pOrbIn = seg(t, 3.55, 4.3, easeOutCubic);
+        const pOrbMove = seg(t, 7.6, 8.65, easeInOutCubic);
+        const breath = t > 9.0 ? Math.sin((t - 9.0) * 1.8) * 0.04 : 0;
+
+        if (t < 7.6) {
+          orbScale = lerp(0.35, 1.0, pOrbIn);
+          orbOpacity = lerp(0, 0.96, pOrbIn);
+        } else {
+          orbX = lerp(295, 0, pOrbMove);
+          orbY = lerp(-10, -18, pOrbMove);
+          orbScale = lerp(1.0, 1.38, pOrbMove) + breath;
+          orbOpacity = 0.94;
+        }
+        haloOrb.style.transform = `translate3d(${orbX}px, ${orbY}px, 0) scale(${orbScale})`;
+        haloOrb.style.opacity = orbOpacity.toFixed(3);
+
+        // 3. Each card's deterministic pose across phases
+        const pFan = seg(t, 1.2, 2.25, easeOutCubic);
+        const pLift = seg(t, 2.9, 3.3, easeOutCubic);
+        const pSplit = seg(t, 3.5, 4.3, easeInOutCubic);
+        const pCollapse = seg(t, 4.55, 5.1, easeInOutCubic);
+        const pRecombine = seg(t, 7.65, 8.65, easeInOutCubic);
+
+        // Shuffle steps for left stack (5.25s -> 7.25s)
+        const shuffleSteps = [
+          { outId: 'audio', inId: 'key_visuals', at: 5.25 },
+          { outId: 'key_visuals', inId: 'story', at: 5.75 },
+          { outId: 'story', inId: 'angle', at: 6.25 },
+          { outId: 'angle', inId: 'topic', at: 6.75 }
+        ];
+
+        CARDS_DATA.forEach((item, idx) => {
+          const id = item.id;
+          const { el, label } = cardEls[id];
+          label.style.opacity = labelAlpha.toFixed(3);
+
+          const fanPose = getFanPose(idx, 7, 0, -6);
+          const finalIdx = FINAL_ORDER_IDS.indexOf(id);
+          const finalPose = getFanPose(finalIdx, 7, 0, -4);
+
+          // Initial -> Fan
+          let x = lerp(0, fanPose.x, pFan);
+          let y = lerp(0, fanPose.y, pFan);
+          let rot = lerp(0, fanPose.rotation, pFan);
+          let scale = lerp(1.05 + Math.sin(clamp01(t / 1.1) * Math.PI) * 0.03, 1.0, pFan);
+          let opacity = 1;
+          let blur = 0;
+          let z = 10 + idx;
+
+          if (id === 'visual_formats' || id === 'hook') {
+            // Lift slightly at 2.9s
+            y -= pLift * 18;
+            // Split to right at 3.5s
+            const targetX = id === 'visual_formats' ? 252 : 332;
+            const targetY = id === 'visual_formats' ? -14 : -4;
+            const targetRot = id === 'visual_formats' ? -7 : 7;
+            if (pSplit > 0) {
+              x = lerp(x, targetX, pSplit);
+              y = lerp(y, targetY, pSplit);
+              rot = lerp(rot, targetRot, pSplit);
+              scale = lerp(scale, 0.98, pSplit);
+              z = id === 'visual_formats' ? 30 : 31;
+            }
+            // Recombine at 7.65s
+            if (pRecombine > 0) {
+              x = lerp(x, finalPose.x, pRecombine);
+              y = lerp(y, finalPose.y, pRecombine);
+              rot = lerp(rot, finalPose.rotation, pRecombine);
+              scale = lerp(scale, 1.0, pRecombine);
+              z = 10 + finalIdx;
+            }
+          } else {
+            // Left 5 cards
+            const restIdx = REST_IDS.indexOf(id);
+            const leftFan = getFanPose(restIdx, 5, -265, 8, 12, 54, 34);
+
+            if (pSplit > 0) {
+              x = lerp(x, leftFan.x, pSplit);
+              y = lerp(y, leftFan.y, pSplit);
+              rot = lerp(rot, leftFan.rotation, pSplit);
+              scale = lerp(scale, 0.94, pSplit);
+            }
+
+            if (pCollapse > 0) {
+              x = lerp(x, -290, pCollapse);
+              y = lerp(y, 0, pCollapse);
+              rot = lerp(rot, -6, pCollapse);
+              scale = lerp(scale, 1.02, pCollapse);
+              z = 10 + restIdx;
+            }
+
+            // Shuffle flicker between 5.25 and 7.35
+            if (t >= 5.2 && t < 7.65) {
+              shuffleSteps.forEach((step, sIdx) => {
+                if (t >= step.at) {
+                  if (id === step.inId) {
+                    z = 25 + sIdx;
+                    const pIn = seg(t, step.at + 0.08, step.at + 0.34, easeOutCubic);
+                    if (pIn < 1) {
+                      x = lerp(-252, -290, pIn);
+                      blur = lerp(5, 0, pIn);
+                      scale = lerp(0.99, 1.02, pIn);
+                    }
+                  }
+                  if (id === step.outId) {
+                    const pOut1 = seg(t, step.at, step.at + 0.18, easeInCubic);
+                    const pOut2 = seg(t, step.at + 0.18, step.at + 0.36, easeOutCubic);
+                    if (t < step.at + 0.18) {
+                      x = lerp(-290, -338, pOut1);
+                      y = lerp(0, -14, pOut1);
+                      rot = lerp(-6, -14, pOut1);
+                      opacity = lerp(1, 0.25, pOut1);
+                      blur = lerp(0, 7, pOut1);
+                    } else if (t < step.at + 0.36) {
+                      x = lerp(-338, -290, pOut2);
+                      y = lerp(-14, 0, pOut2);
+                      rot = lerp(-14, -6, pOut2);
+                      opacity = lerp(0.25, 1, pOut2);
+                      blur = lerp(7, 0, pOut2);
+                      z = 5 + sIdx;
+                    } else {
+                      z = 5 + sIdx;
+                    }
+                  }
+                }
+              });
+            }
+
+            if (pRecombine > 0) {
+              x = lerp(x, finalPose.x, pRecombine);
+              y = lerp(y, finalPose.y, pRecombine);
+              rot = lerp(rot, finalPose.rotation, pRecombine);
+              scale = lerp(scale, 1.0, pRecombine);
+              opacity = 1;
+              blur = 0;
+              z = 10 + finalIdx;
+            }
+          }
+
+          applyCardTransform(el, { x, y, rotation: rot, scale, opacity, blur, zIndex: z });
+        });
+      }
+
+      function tick(ts) {
+        if (!isPlaying || isInteractiveMode) {
+          lastTs = null;
+          return;
+        }
+        if (lastTs === null) lastTs = ts;
+        const dt = Math.min(0.1, (ts - lastTs) / 1000) * speedOptions[speedIdx];
+        lastTs = ts;
+        currentTime += dt;
+
+        if (currentTime >= DURATION) {
+          if (isLooping) {
+            currentTime = 0;
+          } else {
+            currentTime = DURATION;
+            isPlaying = false;
+            playPauseBtn.textContent = '播放';
+          }
+        }
+        renderAtTime(currentTime);
+        if (isPlaying) rafId = requestAnimationFrame(tick);
+      }
+
+      function startMainLoop() {
+        if (rafId) cancelAnimationFrame(rafId);
+        lastTs = null;
+        isPlaying = true;
+        playPauseBtn.textContent = '暂停';
+        rafId = requestAnimationFrame(tick);
+      }
+
+      // Interactive Mode (User picks cards to keep & reshuffle)
+      function enterInteractiveMode() {
+        isInteractiveMode = true;
+        isPlaying = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (customRafId) cancelAnimationFrame(customRafId);
+
+        stageCanvas.classList.add('interactive-pick');
+        interactiveBanner.classList.add('visible');
+        interactiveBtn.classList.add('active');
+        playPauseBtn.disabled = true;
+        scrubber.disabled = true;
+
+        outlierOverlay.style.opacity = '0';
+        haloOrb.style.opacity = '0';
+        haloOrb.style.transform = 'translate3d(290px, 0, 0) scale(0.5)';
+
+        CARDS_DATA.forEach((item, idx) => {
+          const { el, label } = cardEls[item.id];
+          label.style.opacity = '1';
+          const isKept = keptSet.has(item.id);
+          el.classList.toggle('is-kept', isKept);
+          const pose = getFanPose(idx, 7, 0, -4);
+          el.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+          applyCardTransform(el, {
+            x: pose.x,
+            y: isKept ? pose.y - 22 : pose.y,
+            rotation: pose.rotation,
+            scale: 1,
+            opacity: 1,
+            blur: 0,
+            zIndex: 10 + idx
+          });
+        });
+
+        keptCountEl.textContent = keptSet.size;
+        subZh.textContent = '点击任意卡牌选择保留项，再点「洗牌重组」';
+        subEn.textContent = 'PICK CARDS TO KEEP, THEN RESHUFFLE THE REST';
+      }
+
+      function toggleKeepCard(id) {
+        if (keptSet.has(id)) {
+          if (keptSet.size <= 1) return;
+          keptSet.delete(id);
+        } else {
+          if (keptSet.size >= 5) return;
+          keptSet.add(id);
+        }
+        keptCountEl.textContent = keptSet.size;
+        CARDS_DATA.forEach((item, idx) => {
+          const { el } = cardEls[item.id];
+          const isKept = keptSet.has(item.id);
+          el.classList.toggle('is-kept', isKept);
+          const pose = getFanPose(idx, 7, 0, -4);
+          applyCardTransform(el, {
+            x: pose.x,
+            y: isKept ? pose.y - 22 : pose.y,
+            rotation: pose.rotation,
+            scale: 1,
+            opacity: 1,
+            blur: 0,
+            zIndex: 10 + idx
+          });
+        });
+      }
+
+      function runCustomShuffle() {
+        if (customRafId) cancelAnimationFrame(customRafId);
+        const keptIds = CARDS_DATA.filter(c => keptSet.has(c.id)).map(c => c.id);
+        const restIds = CARDS_DATA.filter(c => !keptSet.has(c.id)).map(c => c.id);
+        const shuffledRest = [...restIds].sort(() => Math.random() - 0.5);
+        const newOrder = [...shuffledRest, ...keptIds];
+
+        CARDS_DATA.forEach(c => { cardEls[c.id].el.style.transition = 'none'; });
+
+        const totalCustom = 3.2;
+        const startTs = performance.now();
+
+        function stepCustom(now) {
+          if (!isInteractiveMode) return;
+          const t = Math.min(totalCustom, (now - startTs) / 1000);
+          const pSplit = seg(t, 0, 0.7, easeInOutCubic);
+          const pRecombine = seg(t, 2.1, 3.0, easeInOutCubic);
+
+          // Orb
+          let ox = 290, oy = -10, oScale = lerp(0.5, 1.0, pSplit), oOp = lerp(0, 0.95, pSplit);
+          if (pRecombine > 0) {
+            ox = lerp(290, 0, pRecombine);
+            oy = lerp(-10, -18, pRecombine);
+            oScale = lerp(1.0, 1.38, pRecombine);
+            oOp = 0.94;
+          }
+          haloOrb.style.transform = `translate3d(${ox}px, ${oy}px, 0) scale(${oScale})`;
+          haloOrb.style.opacity = oOp.toFixed(3);
+
+          CARDS_DATA.forEach((item, idx) => {
+            const id = item.id;
+            const { el } = cardEls[id];
+            const startPose = getFanPose(idx, 7, 0, -4);
+            const finalIdx = newOrder.indexOf(id);
+            const finalPose = getFanPose(finalIdx, 7, 0, -4);
+
+            let x = startPose.x, y = startPose.y, rot = startPose.rotation, scale = 1, opacity = 1, blur = 0, z = 10 + idx;
+
+            if (keptSet.has(id)) {
+              const kIdx = keptIds.indexOf(id);
+              const kPose = getFanPose(kIdx, keptIds.length, 290, -10, 10, 56, 18);
+              x = lerp(startPose.x, kPose.x, pSplit);
+              y = lerp(startPose.y - 22, kPose.y, pSplit);
+              rot = lerp(startPose.rotation, kPose.rotation, pSplit);
+              scale = lerp(1, 0.96, pSplit);
+              z = 30 + kIdx;
+            } else {
+              const rIdx = restIds.indexOf(id);
+              x = lerp(startPose.x, -290, pSplit);
+              y = lerp(startPose.y, 0, pSplit);
+              rot = lerp(startPose.rotation, -6, pSplit);
+              scale = lerp(1, 1.02, pSplit);
+              z = 10 + rIdx;
+
+              const sIdx = shuffledRest.indexOf(id);
+              const sAt = 0.75 + sIdx * 0.25;
+              if (t >= sAt && t < 2.1) {
+                z = 25 + sIdx;
+                const pFlip = seg(t, sAt, sAt + 0.22, easeOutCubic);
+                x = lerp(-340, -290, pFlip);
+                rot = lerp(-14, -6, pFlip);
+                blur = lerp(6, 0, pFlip);
+                opacity = lerp(0.4, 1, pFlip);
+              }
+            }
+
+            if (pRecombine > 0) {
+              x = lerp(x, finalPose.x, pRecombine);
+              y = lerp(y, finalPose.y, pRecombine);
+              rot = lerp(rot, finalPose.rotation, pRecombine);
+              scale = lerp(scale, 1, pRecombine);
+              blur = 0;
+              opacity = 1;
+              z = 10 + finalIdx;
+            }
+
+            applyCardTransform(el, { x, y, rotation: rot, scale, opacity, blur, zIndex: z });
+          });
+
+          if (t < totalCustom) {
+            customRafId = requestAnimationFrame(stepCustom);
+          }
+        }
+        customRafId = requestAnimationFrame(stepCustom);
+      }
+
+      function exitInteractiveMode() {
+        isInteractiveMode = false;
+        if (customRafId) cancelAnimationFrame(customRafId);
+        CARDS_DATA.forEach(c => {
+          cardEls[c.id].el.style.transition = 'none';
+          cardEls[c.id].el.classList.remove('is-kept');
+        });
+        stageCanvas.classList.remove('interactive-pick');
+        interactiveBanner.classList.remove('visible');
+        interactiveBtn.classList.remove('active');
+        playPauseBtn.disabled = false;
+        scrubber.disabled = false;
+        currentTime = 0;
+        renderAtTime(0);
+        startMainLoop();
+      }
+
+      // Wire Controls
+      playPauseBtn.addEventListener('click', () => {
+        if (isInteractiveMode) return;
+        if (isPlaying) {
+          isPlaying = false;
+          if (rafId) cancelAnimationFrame(rafId);
+          playPauseBtn.textContent = '播放';
+        } else {
+          if (currentTime >= DURATION - 0.05) currentTime = 0;
+          startMainLoop();
+        }
+      });
+
+      replayBtn.addEventListener('click', () => {
+        if (isInteractiveMode) {
+          exitInteractiveMode();
+        } else {
+          currentTime = 0;
+          renderAtTime(0);
+          startMainLoop();
+        }
+      });
+
+      loopBtn.addEventListener('click', () => {
+        isLooping = !isLooping;
+        loopBtn.textContent = `循环: ${isLooping ? '开' : '关'}`;
+        loopBtn.classList.toggle('active', isLooping);
+      });
+
+      subToggleBtn.addEventListener('click', () => {
+        showSubtitles = !showSubtitles;
+        subToggleBtn.textContent = `字幕: ${showSubtitles ? '开' : '关'}`;
+        subToggleBtn.classList.toggle('active', showSubtitles);
+        subtitleBox.classList.toggle('hidden', !showSubtitles);
+      });
+
+      speedBtn.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % speedOptions.length;
+        speedBtn.textContent = `${speedOptions[speedIdx].toFixed(1)}x`;
+      });
+
+      scrubber.addEventListener('input', () => {
+        if (isInteractiveMode) return;
+        isPlaying = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        playPauseBtn.textContent = '播放';
+        currentTime = parseFloat(scrubber.value);
+        renderAtTime(currentTime);
+      });
+
+      phasePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          if (isInteractiveMode) exitInteractiveMode();
+          currentTime = parseFloat(pill.dataset.time);
+          renderAtTime(currentTime);
+          startMainLoop();
+        });
+      });
+
+      interactiveBtn.addEventListener('click', () => {
+        if (isInteractiveMode) exitInteractiveMode();
+        else enterInteractiveMode();
+      });
+
+      runCustomShuffleBtn.addEventListener('click', runCustomShuffle);
+      exitInteractiveBtn.addEventListener('click', exitInteractiveMode);
+
+      // ===== Workbench API：牌标签 / 保留项 / 重组顺序 / 字幕 =====
+      window.__demo = {
+        setParams: function (p) {
+          if (p.cards != null) {
+            var lines = String(p.cards).split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+            if (lines.length >= 2) {
+              CARDS_DATA.forEach(function (c, i) {
+                if (lines[i] != null) {
+                  c.label = lines[i];
+                  cardEls[c.id].label.innerHTML = lines[i];
+                }
+              });
+            }
+          }
+          if (p.keptCards != null) {
+            var keepLabels = String(p.keptCards).split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+            keptSet.clear();
+            CARDS_DATA.forEach(function (c) {
+              var plain = c.label.replace(/<br\s*\/?>/gi, ' ');
+              if (keepLabels.some(function (k) { return plain.indexOf(k) >= 0 || c.label.indexOf(k) >= 0; })) keptSet.add(c.id);
+            });
+            if (!keptSet.size && CARDS_DATA.length) keptSet.add(CARDS_DATA[CARDS_DATA.length - 1].id);
+          }
+          if (p.finalOrder != null) {
+            var orderLabels = String(p.finalOrder).split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+            orderLabels.forEach(function (lab, i) {
+              var found = CARDS_DATA.find(function (c) {
+                return c.label.indexOf(lab) >= 0 || c.label.replace(/<br\s*\/?>/gi, ' ').indexOf(lab) >= 0;
+              });
+              if (found) FINAL_ORDER_IDS[i] = found.id;
+            });
+          }
+          if (p.subtitles != null) {
+            var subLines = String(p.subtitles).split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+            if (subLines.length) {
+              SUBTITLES.length = 0;
+              subLines.forEach(function (line, i) {
+                var parts = line.split('|');
+                SUBTITLES.push({ start: i * 1.6, end: (i + 1) * 1.6, zh: (parts[0] || '').trim(), en: (parts[1] || '').trim() });
+              });
+            }
+          }
+          if (p.fanSpread != null) WB.fanSpread = Number(p.fanSpread);
+          if (p.fanAngle != null) WB.fanAngle = Number(p.fanAngle);
+          renderAtTime(currentTime);
+        },
+        play: function () { if (!isPlaying) startMainLoop(); },
+        pause: function () { if (isPlaying) { isPlaying = false; if (rafId) cancelAnimationFrame(rafId); playPauseBtn.textContent = '播放'; } },
+        replay: function () { currentTime = 0; renderAtTime(0); startMainLoop(); },
+        setSpeed: function (sp) {
+          if (!sp) return;
+          var i = speedOptions.indexOf(Number(sp));
+          if (i >= 0) { speedIdx = i; speedBtn.textContent = Number(sp).toFixed(1) + 'x'; }
+        },
+        seek: function (t) { isPlaying = false; if (rafId) cancelAnimationFrame(rafId); currentTime = Number(t); renderAtTime(currentTime); playPauseBtn.textContent = '播放'; }
+      };
+
+      // Start playback immediately
+      renderAtTime(0);
+      startMainLoop();
+    })();
+  
+    // ===== Workbench bridge（资产工作台遥控：收参 / 播放控制 / ready）=====
+    (function () {
+      var SLUG = 'card-keep-reshuffle';
+      var api = window.__demo || {};
+      function ready() {
+        try { window.parent.postMessage({ type: 'demo-ready', slug: SLUG }, '*'); } catch (_) {}
+      }
+      window.addEventListener('message', function (e) {
+        var d = e.data || {};
+        if (d.type === 'params' && typeof api.setParams === 'function') api.setParams(d.params || {});
+        else if (d.type === 'play' && typeof api.play === 'function') api.play();
+        else if (d.type === 'pause' && typeof api.pause === 'function') api.pause();
+        else if (d.type === 'replay' && typeof api.replay === 'function') api.replay();
+        else if (d.type === 'speed' && typeof api.setSpeed === 'function') api.setSpeed(d.speed);
+        else if (d.type === 'seek' && typeof api.seek === 'function') api.seek(d.time);
+      });
+      ready();
+    })();
+</script>
+</body>
+</html>
