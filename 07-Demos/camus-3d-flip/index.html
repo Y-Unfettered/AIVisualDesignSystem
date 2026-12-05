@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>加缪 · 痛苦的人 · 西西弗斯神话 3D 翻牌动效</title>
+  <style>
+    :root {
+      --bg-black: #050506;
+      --gold-bright: #f4d378;
+      --gold-mid: #d4a64a;
+      --gold-dim: #8a6725;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #040405;
+      color: #f4f4f5;
+      font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', 'PingFang SC', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 14px;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* 16:9 Stage Shell */
+    .stage-shell {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-black);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 166, 74, 0.22);
+    }
+
+    /* Virtual 1280x720 Canvas */
+    .stage-canvas {
+      width: 1280px;
+      height: 720px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      overflow: hidden;
+      background-color: #050506;
+      /* Dot-matrix grid matching the original video */
+      background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      background-position: 14px 14px;
+      perspective: 1600px;
+    }
+
+    /* Subtle edge vignette */
+    .stage-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.72) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Giant Side Kanji: 加 & 缪 */
+    .side-char {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-52%);
+      font-size: 94px;
+      font-weight: 700;
+      color: #c99e48;
+      text-shadow:
+        0 0 28px rgba(212, 166, 74, 0.35),
+        0 4px 14px rgba(0, 0, 0, 0.9);
+      z-index: 3;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .side-char.left {
+      left: 190px;
+    }
+
+    .side-char.right {
+      right: 190px;
+    }
+
+    /* Card Outer Wrapper (positioned from center 640, 360) */
+    .card-slot {
+      position: absolute;
+      width: 320px;
+      height: 486px;
+      left: 50%;
+      top: 50%;
+      margin-left: -160px;
+      margin-top: -243px;
+      z-index: 5;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    .card-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .card-slot.interactive .card-3d {
+      cursor: pointer;
+    }
+
+    /* Double Glowing Gold Frame */
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: #080809;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      /* Outer thin gold frame + ambient glow */
+      border: 1.5px solid rgba(212, 166, 74, 0.55);
+      box-shadow:
+        0 0 26px rgba(212, 166, 74, 0.25),
+        0 20px 50px rgba(0, 0, 0, 0.9);
+      padding: 8px;
+      display: flex;
+    }
+
+    .card-inner-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      border: 2px solid #e6be6a;
+      box-shadow:
+        0 0 14px rgba(230, 190, 106, 0.45),
+        inset 0 0 14px rgba(230, 190, 106, 0.18);
+      overflow: hidden;
+      position: relative;
+      background: #070708;
+    }
+
+    .card-face.back {
+      transform: rotateY(180deg);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* "痛苦的人 / SUFFERING PERSON" Front Face Typography */
+    .suffering-face {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 50% 45%, #12100d 0%, #060607 80%);
+      padding: 20px;
+    }
+
+    .suffering-zh {
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: 0.12em;
+      color: #c9a151;
+      text-shadow: 0 0 22px rgba(212, 166, 74, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .suffering-en {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #b69148;
+      text-transform: uppercase;
+    }
+
+    /* Controls Bar */
+    .controls-panel {
+      width: 100%;
+      max-width: 1120px;
+      font-family: 'Inter', 'PingFang SC', system-ui, sans-serif;
+      background: #121114;
+      border: 1px solid rgba(212, 166, 74, 0.22);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e6be6a;
+      min-width: 82px;
+    }
+
+    .scrubber {
+      flex: 1;
+      accent-color: #d4a64a;
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: #1b191e;
+      color: #f3e2b8;
+      border: 1px solid rgba(212, 166, 74, 0.3);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #27232b;
+      border-color: rgba(230, 190, 106, 0.7);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, #c7983e, #946c22);
+      border-color: #f4d378;
+      color: #0b0a0c;
+    }
+
+    .ctrl-btn.active {
+      background: rgba(212, 166, 74, 0.22);
+      border-color: #e6be6a;
+      color: #fff;
+    }
+
+    .phase-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .phase-pill {
+      background: transparent;
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .phase-pill:hover,
+    .phase-pill.current {
+      color: #f4d378;
+      border-color: #d4a64a;
+      background: rgba(212, 166, 74, 0.14);
+    }
+  
+    /* 工作台 iframe 嵌入时隐藏自带控制条，只保留工作台的控制条 */
+    body.embed-mode .controls-panel,
+    body.embed-mode .hud-controls { display: none !important; }
+</style>
+</head>
+<body>
+
+  <div class="stage-shell" id="stageShell">
+    <div class="stage-canvas" id="stageCanvas">
+      <div class="stage-vignette"></div>
+
+      <div class="side-char left" id="charLeft">加</div>
+      <div class="side-char right" id="charRight">缪</div>
+
+      <!-- Left Card: Albert Camus Portrait -->
+      <div class="card-slot" id="camusSlot">
+        <div class="card-3d">
+          <div class="card-face front">
+            <div class="card-inner-frame">
+              <img class="card-img" src="assets/camus-portrait.png" alt="加缪肖像" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Card: 痛苦的人 -> 西西弗斯神话 -->
+      <div class="card-slot interactive" id="rightSlot" title="点击可手动翻转卡牌">
+        <div class="card-3d" id="rightCard3d">
+          <div class="card-face front">
+            <div class="card-inner-frame">
+              <div class="suffering-face">
+                <div class="suffering-zh">痛 苦<br />的 人</div>
+                <div class="suffering-en">SUFFERING PERSON</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-face back">
+            <div class="card-inner-frame">
+              <img class="card-img" src="assets/sisyphus.png" alt="西西弗斯神话" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-panel">
+    <div class="timeline-row">
+      <span class="time-readout" id="timeReadout">0.0s / 6.6s</span>
+      <input type="range" min="0" max="6.57" step="0.02" value="0" class="scrubber" id="scrubber" aria-label="动画时间轴" />
+    </div>
+
+    <div class="buttons-row">
+      <div class="btn-group">
+        <button class="ctrl-btn primary" id="playPauseBtn">暂停</button>
+        <button class="ctrl-btn" id="replayBtn">重播</button>
+        <button class="ctrl-btn active" id="loopBtn">循环: 开</button>
+        <button class="ctrl-btn" id="speedBtn">1.0x</button>
+        <button class="ctrl-btn" id="manualFlipBtn">手动翻牌</button>
+      </div>
+
+      <div class="phase-pills" id="phasePills">
+        <button class="phase-pill current" data-time="0">1. 加缪登场</button>
+        <button class="phase-pill" data-time="2.7">2. 卡片左移</button>
+        <button class="phase-pill" data-time="3.9">3. 痛苦的人</button>
+        <button class="phase-pill" data-time="5.2">4. 3D翻牌 · 西西弗斯</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 工作台嵌入模式：隐藏自带控制条 =====
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+      document.body.classList.add('embed-mode');
+    }
+
+    (function () {
+      const DURATION = 6.57;
+
+      const stageShell = document.getElementById('stageShell');
+      const stageCanvas = document.getElementById('stageCanvas');
+      const charLeft = document.getElementById('charLeft');
+      const charRight = document.getElementById('charRight');
+      const camusSlot = document.getElementById('camusSlot');
+      const rightSlot = document.getElementById('rightSlot');
+      const rightCard3d = document.getElementById('rightCard3d');
+      const scrubber = document.getElementById('scrubber');
+      const timeReadout = document.getElementById('timeReadout');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      const loopBtn = document.getElementById('loopBtn');
+      const speedBtn = document.getElementById('speedBtn');
+      const manualFlipBtn = document.getElementById('manualFlipBtn');
+      const phasePills = Array.from(document.querySelectorAll('.phase-pill'));
+
+      function resizeStage() {
+        const w = stageShell.clientWidth;
+        stageCanvas.style.transform = `scale(${w / 1280})`;
+      }
+      window.addEventListener('resize', resizeStage);
+      resizeStage();
+
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const seg = (time, start, end, easeFn = easeInOutCubic) => {
+        if (time <= start) return 0;
+        if (time >= end) return 1;
+        return easeFn((time - start) / (end - start));
+      };
+
+      let currentTime = 0;
+      let isPlaying = true;
+      let isLooping = true;
+      const speedOptions = [1.0, 1.5, 0.5];
+      let speedIdx = 0;
+      let rafId = null;
+      let lastTs = null;
+      let manualFlipState = false;
+      var WB = { moveX: 276, flipAngle: 180 };
+
+      function updatePhasePills(t) {
+        let idx = 0;
+        if (t >= 4.6) idx = 3;
+        else if (t >= 3.4) idx = 2;
+        else if (t >= 2.4) idx = 1;
+        phasePills.forEach((p, i) => p.classList.toggle('current', i === idx));
+      }
+
+      function renderAtTime(t) {
+        scrubber.value = t;
+        timeReadout.textContent = `${t.toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+        updatePhasePills(t);
+
+        // 1. "加" & "缪" fade out as card moves left (2.5s -> 3.2s)
+        const pCharsOut = seg(t, 2.5, 3.15, easeOutCubic);
+        const charOpacity = 1 - pCharsOut;
+        const charShift = pCharsOut * 26;
+        charLeft.style.opacity = charOpacity.toFixed(3);
+        charRight.style.opacity = charOpacity.toFixed(3);
+        charLeft.style.transform = `translate3d(${-charShift}px, -52%, 0)`;
+        charRight.style.transform = `translate3d(${charShift}px, -52%, 0)`;
+
+        // 2. Camus card: center (0) -> left during 2.5s -> 3.55s
+        const pCamusMove = seg(t, 2.5, 3.55, easeInOutCubic);
+        const camusX = lerp(0, -WB.moveX, pCamusMove);
+        const camusScale = lerp(1.02, 0.96, pCamusMove);
+        camusSlot.style.transform = `translate3d(${camusX}px, 0, 0) scale(${camusScale})`;
+
+        // 3. Right card appears at +moveX rotating in from 90deg -> 0deg (2.75s -> 3.65s)
+        const pRightIn = seg(t, 2.75, 3.65, easeOutCubic);
+        rightSlot.style.transform = `translate3d(${WB.moveX}px, 0, 0) scale(0.96)`;
+        rightSlot.style.opacity = pRightIn > 0.01 ? '1' : '0';
+
+        // 4. Right card 3D flip: 0deg -> flipAngle during 4.6s -> 5.75s
+        const pFlip = seg(t, 4.6, 5.75, easeInOutCubic);
+        const enterAngle = lerp(90, 0, pRightIn);
+        const flipAngle = lerp(0, WB.flipAngle, pFlip);
+        const totalRotY = enterAngle + flipAngle;
+        rightCard3d.style.transform = `rotateY(${totalRotY}deg)`;
+        manualFlipState = flipAngle > 90;
+      }
+
+      function tick(ts) {
+        if (!isPlaying) {
+          lastTs = null;
+          return;
+        }
+        if (lastTs === null) lastTs = ts;
+        const dt = Math.min(0.1, (ts - lastTs) / 1000) * speedOptions[speedIdx];
+        lastTs = ts;
+        currentTime += dt;
+
+        if (currentTime >= DURATION) {
+          if (isLooping) {
+            currentTime = 0;
+          } else {
+            currentTime = DURATION;
+            isPlaying = false;
+            playPauseBtn.textContent = '播放';
+          }
+        }
+        renderAtTime(currentTime);
+        if (isPlaying) rafId = requestAnimationFrame(tick);
+      }
+
+      function startLoop() {
+        if (rafId) cancelAnimationFrame(rafId);
+        lastTs = null;
+        isPlaying = true;
+        playPauseBtn.textContent = '暂停';
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function toggleManualFlip() {
+        isPlaying = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        playPauseBtn.textContent = '播放';
+
+        // Ensure two-card layout is visible
+        charLeft.style.opacity = '0';
+        charRight.style.opacity = '0';
+        camusSlot.style.transform = `translate3d(${-WB.moveX}px, 0, 0) scale(0.96)`;
+        rightSlot.style.transform = `translate3d(${WB.moveX}px, 0, 0) scale(0.96)`;
+        rightSlot.style.opacity = '1';
+
+        manualFlipState = !manualFlipState;
+        rightCard3d.style.transition = 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
+        rightCard3d.style.transform = `rotateY(${manualFlipState ? WB.flipAngle : 0}deg)`;
+        setTimeout(() => { rightCard3d.style.transition = 'none'; }, 780);
+      }
+
+      playPauseBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          isPlaying = false;
+          if (rafId) cancelAnimationFrame(rafId);
+          playPauseBtn.textContent = '播放';
+        } else {
+          if (currentTime >= DURATION - 0.05) currentTime = 0;
+          rightCard3d.style.transition = 'none';
+          startLoop();
+        }
+      });
+
+      replayBtn.addEventListener('click', () => {
+        rightCard3d.style.transition = 'none';
+        currentTime = 0;
+        renderAtTime(0);
+        startLoop();
+      });
+
+      loopBtn.addEventListener('click', () => {
+        isLooping = !isLooping;
+        loopBtn.textContent = `循环: ${isLooping ? '开' : '关'}`;
+        loopBtn.classList.toggle('active', isLooping);
+      });
+
+      speedBtn.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % speedOptions.length;
+        speedBtn.textContent = `${speedOptions[speedIdx].toFixed(1)}x`;
+      });
+
+      scrubber.addEventListener('input', () => {
+        isPlaying = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        playPauseBtn.textContent = '播放';
+        rightCard3d.style.transition = 'none';
+        currentTime = parseFloat(scrubber.value);
+        renderAtTime(currentTime);
+      });
+
+      phasePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          rightCard3d.style.transition = 'none';
+          currentTime = parseFloat(pill.dataset.time);
+          renderAtTime(currentTime);
+          startLoop();
+        });
+      });
+
+      manualFlipBtn.addEventListener('click', toggleManualFlip);
+      rightSlot.addEventListener('click', toggleManualFlip);
+
+      // ===== Workbench API：两张卡图片、正反面文字、两侧字符 =====
+      window.__demo = {
+        setParams: function (p) {
+          if (p.leftCardImage) document.querySelector('#camusSlot .card-img').src = p.leftCardImage;
+          if (p.backCardImage) document.querySelector('#rightCard3d .back .card-img').src = p.backCardImage;
+          if (p.frontTitleZh != null) document.querySelector('.suffering-zh').innerHTML = p.frontTitleZh;
+          if (p.frontTitleEn != null) document.querySelector('.suffering-en').textContent = p.frontTitleEn;
+          if (p.sideChars) {
+            var pair = String(p.sideChars).split('|');
+            if (pair[0] != null) charLeft.textContent = pair[0];
+            if (pair[1] != null) charRight.textContent = pair[1];
+          }
+          if (p.moveX != null) WB.moveX = Number(p.moveX);
+          if (p.flipAngle != null) WB.flipAngle = Number(p.flipAngle);
+          renderAtTime(currentTime);
+        },
+        play: function () { if (!isPlaying) { if (currentTime >= DURATION - 0.05) currentTime = 0; startLoop(); } },
+        pause: function () { if (isPlaying) { isPlaying = false; if (rafId) cancelAnimationFrame(rafId); playPauseBtn.textContent = '播放'; } },
+        replay: function () { rightCard3d.style.transition = 'none'; currentTime = 0; renderAtTime(0); startLoop(); },
+        setSpeed: function (sp) {
+          if (!sp) return;
+          var i = speedOptions.indexOf(Number(sp));
+          if (i >= 0) { speedIdx = i; speedBtn.textContent = Number(sp).toFixed(1) + 'x'; }
+        },
+        seek: function (t) {
+          isPlaying = false; if (rafId) cancelAnimationFrame(rafId);
+          rightCard3d.style.transition = 'none';
+          currentTime = Number(t); renderAtTime(currentTime); playPauseBtn.textContent = '播放';
+        }
+      };
+
+      renderAtTime(0);
+      startLoop();
+    })();
+  
+    // ===== Workbench bridge（资产工作台遥控：收参 / 播放控制 / ready）=====
+    (function () {
+      var SLUG = 'camus-3d-flip';
+      var api = window.__demo || {};
+      function ready() {
+        try { window.parent.postMessage({ type: 'demo-ready', slug: SLUG }, '*'); } catch (_) {}
+      }
+      window.addEventListener('message', function (e) {
+        var d = e.data || {};
+        if (d.type === 'params' && typeof api.setParams === 'function') api.setParams(d.params || {});
+        else if (d.type === 'play' && typeof api.play === 'function') api.play();
+        else if (d.type === 'pause' && typeof api.pause === 'function') api.pause();
+        else if (d.type === 'replay' && typeof api.replay === 'function') api.replay();
+        else if (d.type === 'speed' && typeof api.setSpeed === 'function') api.setSpeed(d.speed);
+        else if (d.type === 'seek' && typeof api.seek === 'function') api.seek(d.time);
+      });
+      ready();
+    })();
+</script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 // AI署名: Claude | 2026-12-02 | 为工作台提供演示（demo）只读直连：dev 中间件 + 构建拷贝
+// AI署名: workbuddy | 2026-12-05 | 构建白名单加入 5 个叙事型演示目录
 import type { Plugin } from "vite";
 import fs from "node:fs";
 import path from "node:path";
@@ -84,7 +85,14 @@ export function demoRoutes(): Plugin {
     closeBundle() {
       const outDir = path.resolve(here, "../dist");
       // 只拷被登记过的演示目录，避免把整个 07-Demos（含工作台自身与 dist）拷进去造成递归
-      const demoIds = ["popup-book-stop-motion"];
+      const demoIds = [
+        "popup-book-stop-motion",
+        "molecule-fan-reveal",
+        "camus-3d-flip",
+        "card-keep-reshuffle",
+        "content-workflow",
+        "comic-editor-demo",
+      ];
       const copies: Array<[string, string]> = demoIds.map((id) => [
         path.join(repoRoot, "07-Demos", id),
         path.join(outDir, "demos", id),

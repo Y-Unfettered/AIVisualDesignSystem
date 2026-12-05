@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Workflow — HyperFrames 动效模板</title>
+  <!-- 工作台入库：移除 GSAP CDN 与 Google Fonts 外链，走内置零依赖引擎 + 系统 serif 栈，离线可用 -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #060707;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+      user-select: none;
+    }
+
+    /* 16:9 响应式舞台，保证任意窗口尺寸下比例不变形 */
+    .viewport {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      background: #0d0e0e;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 右下角柔和荧光绿环境光晕 */
+    .ambient-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 45% at 88% 96%, rgba(118, 224, 0, 0.22) 0%, rgba(76, 158, 0, 0.08) 45%, transparent 78%),
+        radial-gradient(ellipse 40% 30% at 15% 12%, rgba(118, 224, 0, 0.04) 0%, transparent 70%);
+      z-index: 1;
+    }
+
+    /* 超长纵向画布（所有坐标基于 1920x1080 设计基准，再随 viewport 缩放） */
+    .stage-scaler {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: top left;
+      z-index: 2;
+    }
+
+    .world {
+      position: relative;
+      width: 1920px;
+      height: 2800px;
+      will-change: transform;
+    }
+
+    .main-title {
+      position: absolute;
+      top: 96px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 86px;
+      letter-spacing: 0.04em;
+      color: #f4f7f2;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .connections-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1920px;
+      height: 2800px;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 2;
+    }
+
+    .conn-path {
+      fill: none;
+      stroke: #76e000;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 8px rgba(118, 224, 0, 0.55));
+    }
+
+    /* 荧光绿内发光胶囊节点 */
+    .pill-node {
+      position: absolute;
+      width: 380px;
+      height: 112px;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      background:
+        radial-gradient(circle at 82% 55%, rgba(138, 245, 0, 0.52) 0%, rgba(72, 165, 0, 0.24) 42%, rgba(12, 16, 10, 0.92) 86%);
+      border: 2.5px solid #7ce600;
+      box-shadow:
+        0 0 22px rgba(118, 224, 0, 0.38),
+        inset 0 0 18px rgba(132, 238, 0, 0.28);
+    }
+
+    .pill-label {
+      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 46px;
+      letter-spacing: 0.03em;
+      color: #f8faf5;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 极简预览控制条（仅用于浏览器预览，HyperFrames 渲染时可隐藏） */
+    .hud-controls {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: rgba(15, 18, 15, 0.78);
+      border: 1px solid rgba(124, 230, 0, 0.28);
+      backdrop-filter: blur(10px);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: #d9e6d0;
+      opacity: 0.88;
+      transition: opacity 0.2s ease;
+    }
+
+    .hud-controls:hover {
+      opacity: 1;
+    }
+
+    .hud-btn {
+      background: rgba(124, 230, 0, 0.16);
+      color: #b7ff66;
+      border: 1px solid rgba(124, 230, 0, 0.4);
+      border-radius: 9999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .hud-btn:hover {
+      background: rgba(124, 230, 0, 0.3);
+    }
+
+    .hud-scrub {
+      width: 120px;
+      accent-color: #7ce600;
+      cursor: pointer;
+    }
+
+    .hud-time {
+      min-width: 68px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: #9cb38e;
+    }
+  
+    /* 工作台 iframe 嵌入时隐藏自带控制条，只保留工作台的控制条 */
+    body.embed-mode .controls-panel,
+    body.embed-mode .hud-controls { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="ambient-glow"></div>
+
+    <div class="stage-scaler" id="stageScaler">
+      <div class="world" id="world">
+        <h1 class="main-title" id="mainTitle">CONTENT WORKFLOW</h1>
+        <svg class="connections-svg" id="connectionsSvg" viewBox="0 0 1920 2800"></svg>
+      </div>
+    </div>
+
+    <div class="hud-controls" id="hudControls">
+      <button type="button" class="hud-btn" id="playPauseBtn">暂停</button>
+      <button type="button" class="hud-btn" id="replayBtn">重播</button>
+      <input type="range" class="hud-scrub" id="scrubber" min="0" max="7.5" step="0.02" value="0" aria-label="时间轴进度" />
+      <span class="hud-time" id="timeLabel">0.0s / 7.5s</span>
+    </div>
+  </div>
+
+  <script>
+    // ===== 工作台嵌入模式：隐藏自带控制条 =====
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+      document.body.classList.add('embed-mode');
+    }
+
+    // =========================================================
+    // 1. 可自定义节点配置（只需改这里的文字和坐标即可复用模板）
+    // =========================================================
+    const DURATION = 7.5;
+    const CAMERA_END_Y = -1720;
+    const NODES = [
+      { label: 'Aroll', x: 640,  y: 420 },
+      { label: 'Broll', x: 1180, y: 740 },
+      { label: '动效',  x: 1360, y: 1060 },
+      { label: '花字',  x: 840,  y: 1380 },
+      { label: '音乐',  x: 480,  y: 1700 },
+      { label: '音效',  x: 920,  y: 2020 },
+      { label: '调色',  x: 1120, y: 2340 },
+      { label: '输出',  x: 680,  y: 2580 }
+    ];
+
+    const world = document.getElementById('world');
+    const svg = document.getElementById('connectionsSvg');
+    const viewport = document.getElementById('viewport');
+    const scaler = document.getElementById('stageScaler');
+
+    // 先执行响应式缩放，确保任何环境下画布比例准确
+    function resizeStage() {
+      const scale = (viewport.clientWidth || window.innerWidth) / 1920;
+      scaler.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', resizeStage);
+    resizeStage();
+
+    // 2 + 3. 生成胶囊节点与相邻节点间的三次贝塞尔连线（可重建）
+    let paths = [];
+    function rebuildWorld(nodes) {
+      world.querySelectorAll('.pill-node').forEach(function (el) { el.remove(); });
+      svg.innerHTML = '';
+      paths = [];
+      nodes.forEach((node, idx) => {
+        const el = document.createElement('div');
+        el.className = 'pill-node';
+        el.id = `node-${idx}`;
+        el.style.left = `${node.x}px`;
+        el.style.top = `${node.y}px`;
+        const span = document.createElement('span');
+        span.className = 'pill-label';
+        span.textContent = node.label;
+        el.appendChild(span);
+        world.appendChild(el);
+      });
+      for (let i = 0; i < nodes.length - 1; i++) {
+        const a = nodes[i];
+        const b = nodes[i + 1];
+        const startY = a.y + 56;
+        const endY = b.y - 56;
+        const midY = (startY + endY) / 2;
+        const d = `M ${a.x} ${startY} C ${a.x} ${midY + 40}, ${b.x} ${midY - 40}, ${b.x} ${endY}`;
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', 'conn-path');
+        svg.appendChild(path);
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = `${length}`;
+        path.style.strokeDashoffset = `${length}`;
+        paths.push({ el: path, length, start: 0.55 + i * 0.78, dur: 0.72 });
+      }
+    }
+    rebuildWorld(NODES);
+
+    // 4. 预览控制条引用
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const scrubber = document.getElementById('scrubber');
+    const timeLabel = document.getElementById('timeLabel');
+
+    function syncHud(t, prog) {
+      scrubber.value = t.toFixed(2);
+      timeLabel.textContent = `${t.toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+      if (prog >= 1) {
+        playPauseBtn.textContent = '播放';
+      }
+    }
+
+    // 5. 构建确定性时间轴（优先使用 GSAP，离线无 CDN 时自动降级到内置缓动引擎）
+    function createController() {
+      if (typeof window.gsap !== 'undefined') {
+        const tl = window.gsap.timeline({
+          paused: true,
+          onUpdate: () => syncHud(tl.time(), tl.progress())
+        });
+        tl.to(world, { y: CAMERA_END_Y, duration: 6.4, ease: 'power1.inOut' }, 0.3);
+        paths.forEach((p) => {
+          tl.to(p.el, { strokeDashoffset: 0, duration: p.dur, ease: 'power2.inOut' }, p.start);
+        });
+        tl.to({}, { duration: 0.6 }, DURATION - 0.6);
+        return tl;
+      }
+
+      // 内置零依赖时间轴降级引擎
+      const easeInOutQuad = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+      const easeInOutSine = (x) => -(Math.cos(Math.PI * x) - 1) / 2;
+      let currentTime = 0;
+      let isPaused = true;
+      let lastTs = null;
+      let rafId = null;
+
+      function renderAt(t) {
+        currentTime = Math.max(0, Math.min(DURATION, t));
+        const camP = Math.max(0, Math.min(1, (currentTime - 0.3) / 6.4));
+        const y = CAMERA_END_Y * easeInOutSine(camP);
+        world.style.transform = `translate3d(0, ${y}px, 0)`;
+
+        paths.forEach((p) => {
+          const pp = Math.max(0, Math.min(1, (currentTime - p.start) / p.dur));
+          p.el.style.strokeDashoffset = `${p.length * (1 - easeInOutQuad(pp))}`;
+        });
+        syncHud(currentTime, currentTime / DURATION);
+      }
+
+      function tick(ts) {
+        if (isPaused) return;
+        if (lastTs === null) lastTs = ts;
+        const dt = (ts - lastTs) / 1000;
+        lastTs = ts;
+        renderAt(currentTime + dt);
+        if (currentTime >= DURATION) {
+          isPaused = true;
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      return {
+        play() {
+          if (!isPaused) return;
+          isPaused = false;
+          lastTs = null;
+          rafId = requestAnimationFrame(tick);
+        },
+        pause() {
+          isPaused = true;
+          if (rafId) cancelAnimationFrame(rafId);
+        },
+        restart() {
+          this.pause();
+          renderAt(0);
+          this.play();
+        },
+        paused() { return isPaused; },
+        progress() { return currentTime / DURATION; },
+        time(val) {
+          if (typeof val === 'number') {
+            renderAt(val);
+            return this;
+          }
+          return currentTime;
+        }
+      };
+    }
+
+    const tl = createController();
+    window.__hfTimeline = tl;
+
+    playPauseBtn.addEventListener('click', () => {
+      if (tl.progress() >= 1) {
+        tl.restart();
+        playPauseBtn.textContent = '暂停';
+        return;
+      }
+      if (tl.paused()) {
+        tl.play();
+        playPauseBtn.textContent = '暂停';
+      } else {
+        tl.pause();
+        playPauseBtn.textContent = '播放';
+      }
+    });
+
+    replayBtn.addEventListener('click', () => {
+      tl.restart();
+      playPauseBtn.textContent = '暂停';
+    });
+
+    scrubber.addEventListener('input', () => {
+      tl.pause();
+      tl.time(parseFloat(scrubber.value));
+      playPauseBtn.textContent = '播放';
+    });
+
+    // ===== Workbench API：节点列表 / 主标题 / 荧光色 / 相机终点 =====
+    window.__demo = {
+      setParams: function (p) {
+        if (p.nodes != null) {
+          var lines = String(p.nodes).split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+          var nodes = [];
+          lines.forEach(function (line, i) {
+            var parts = line.split('|').map(function (x) { return x.trim(); });
+            nodes.push({
+              label: parts[0] || ('节点' + (i + 1)),
+              x: parts[1] != null && !isNaN(Number(parts[1])) ? Number(parts[1]) : (640 + (i % 2) * 400),
+              y: parts[2] != null && !isNaN(Number(parts[2])) ? Number(parts[2]) : (420 + i * 300)
+            });
+          });
+          if (nodes.length >= 2) {
+            rebuildWorld(nodes);
+            tl.time(tl.time());
+          }
+        }
+        if (p.title != null) document.getElementById('mainTitle').textContent = p.title;
+        if (p.accentColor != null) {
+          document.documentElement.style.setProperty('--wb-accent', p.accentColor);
+          var rule = document.createElement('style');
+          rule.textContent = '.conn-path{stroke:' + p.accentColor + ';} .pill-node{border-color:' + p.accentColor + ';}';
+          document.head.appendChild(rule);
+        }
+      },
+      play: function () { if (tl.paused()) { tl.play(); playPauseBtn.textContent = '暂停'; } },
+      pause: function () { if (!tl.paused()) { tl.pause(); playPauseBtn.textContent = '播放'; } },
+      replay: function () { tl.restart(); playPauseBtn.textContent = '暂停'; },
+      setSpeed: function () { /* 原演示无倍速，忽略 */ },
+      seek: function (t) { tl.pause(); tl.time(Number(t)); playPauseBtn.textContent = '播放'; }
+    };
+
+    // 页面加载后自动播放演示
+    tl.play();
+  
+    // ===== Workbench bridge（资产工作台遥控：收参 / 播放控制 / ready）=====
+    (function () {
+      var SLUG = 'content-workflow';
+      var api = window.__demo || {};
+      function ready() {
+        try { window.parent.postMessage({ type: 'demo-ready', slug: SLUG }, '*'); } catch (_) {}
+      }
+      window.addEventListener('message', function (e) {
+        var d = e.data || {};
+        if (d.type === 'params' && typeof api.setParams === 'function') api.setParams(d.params || {});
+        else if (d.type === 'play' && typeof api.play === 'function') api.play();
+        else if (d.type === 'pause' && typeof api.pause === 'function') api.pause();
+        else if (d.type === 'replay' && typeof api.replay === 'function') api.replay();
+        else if (d.type === 'speed' && typeof api.setSpeed === 'function') api.setSpeed(d.speed);
+        else if (d.type === 'seek' && typeof api.seek === 'function') api.seek(d.time);
+      });
+      ready();
+    })();
+</script>
+</body>
+</html>

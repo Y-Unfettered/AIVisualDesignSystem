@@ -1,0 +1,199 @@
+{
+  "id": "motion.card-keep-reshuffle",
+  "legacyId": "card-keep-reshuffle",
+  "name": "选择性换牌",
+  "type": "motion",
+  "group": "卡片与按钮",
+  "description": "参考异常值被拆成七张牌，保留其中两张后洗牌其余，再重组成新组合；牌标签、保留项、重组顺序与字幕可换。",
+  "tags": [
+    "卡片与按钮",
+    "翻转轮换",
+    "聚散飞行",
+    "可换文案"
+  ],
+  "status": "internal",
+  "preview": {
+    "kind": "motion",
+    "aspect": "16:9",
+    "stage": "1280x720"
+  },
+  "implementation": {
+    "kind": "internal-demo-frame",
+    "path": "07-Demos/asset-workbench/src/assets/timeline-demos/TimelineDemoStage.tsx",
+    "entry": "07-Demos/asset-workbench/src/lib/motion.ts",
+    "demo": "07-Demos/card-keep-reshuffle/index.html"
+  },
+  "documentation": {
+    "path": "03-Motion-Design/card-keep-reshuffle.md",
+    "title": "选择性换牌 · 动效条目",
+    "thirdParty": false
+  },
+  "parameters": {
+    "version": "0.1.0",
+    "params": [
+      {
+        "key": "cards",
+        "label": "牌面标签",
+        "type": "textarea",
+        "default": "TOPIC\nANGLE\nSTORY<br>STRUCTURE\nKEY<br>VISUALS\nVISUAL<br>FORMATS\nAUDIO\nHOOK",
+        "description": "按行替换七张牌的标签，支持 <br> 换行；本动效固定七张结构，建议填足七行。",
+        "group": "内容",
+        "editable": true,
+        "required": false,
+        "rows": 8,
+        "constraints": "建议 7 行；不足时其余牌保留默认标签",
+        "help": "每行一张牌的标签，建议填足 7 行；<br> 可换行。改标签即换牌面内容"
+      },
+      {
+        "key": "keptCards",
+        "label": "初始保留项",
+        "type": "text",
+        "default": "VISUAL FORMATS, HOOK",
+        "description": "初始标记为保留的牌标签，逗号分隔；按标签包含关系匹配。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "finalOrder",
+        "label": "重组顺序",
+        "type": "text",
+        "default": "STORY, AUDIO, ANGLE, KEY VISUALS, TOPIC, VISUAL FORMATS, HOOK",
+        "description": "重组后的牌顺序，逗号分隔；按标签包含关系匹配。",
+        "group": "内容",
+        "editable": true,
+        "required": false
+      },
+      {
+        "key": "subtitles",
+        "label": "字幕文案",
+        "type": "textarea",
+        "default": "",
+        "description": "每行一段「中文 | EN」，按时间顺序平均分配；留空沿用内置 8 段。",
+        "group": "内容",
+        "editable": true,
+        "required": false,
+        "rows": 8,
+        "constraints": "每行「中文 | EN」；留空恢复内置"
+      },
+      {
+        "key": "fanSpread",
+        "label": "扇形横向间距",
+        "type": "range",
+        "default": 62,
+        "description": "扇形相邻牌的水平间距。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "unit": "px",
+        "min": 30,
+        "max": 110,
+        "step": 2,
+        "constraints": "取值 30–110 px"
+      },
+      {
+        "key": "fanAngle",
+        "label": "扇形角度",
+        "type": "range",
+        "default": 11.2,
+        "description": "相邻牌的旋转角增量。",
+        "group": "运动",
+        "editable": true,
+        "required": false,
+        "unit": "°",
+        "min": 4,
+        "max": 20,
+        "step": 0.4,
+        "constraints": "取值 4–20 °"
+      }
+    ],
+    "defaults": {
+      "cards": "TOPIC\nANGLE\nSTORY<br>STRUCTURE\nKEY<br>VISUALS\nVISUAL<br>FORMATS\nAUDIO\nHOOK",
+      "keptCards": "VISUAL FORMATS, HOOK",
+      "finalOrder": "STORY, AUDIO, ANGLE, KEY VISUALS, TOPIC, VISUAL FORMATS, HOOK",
+      "subtitles": "",
+      "fanSpread": 62,
+      "fanAngle": 11.2
+    }
+  },
+  "states": [
+    {
+      "key": "playing",
+      "label": "播放中",
+      "description": "演示时间轴按自身节奏推进或循环"
+    },
+    {
+      "key": "paused",
+      "label": "暂停",
+      "description": "iframe 内停在当前帧"
+    },
+    {
+      "key": "replay",
+      "label": "重播",
+      "description": "回到首帧重新播放"
+    }
+  ],
+  "timeline": {
+    "kind": "scripted-scene",
+    "duration": 13.2,
+    "steps": [
+      {
+        "key": "outlier",
+        "label": "异常值",
+        "at": 0,
+        "description": "中心卡显示 REFERENCE OUTLIER"
+      },
+      {
+        "key": "fan",
+        "label": "拆解七张",
+        "at": 2.2,
+        "description": "卡片扇形展开为七张"
+      },
+      {
+        "key": "split",
+        "label": "保留与分离",
+        "at": 4.0,
+        "description": "保留项移到右侧，其余堆到左侧"
+      },
+      {
+        "key": "shuffle",
+        "label": "洗牌",
+        "at": 5.8,
+        "description": "左侧牌堆逐张闪烁交换"
+      },
+      {
+        "key": "recombine",
+        "label": "重组新组合",
+        "at": 8.8,
+        "description": "全部牌重组成新扇形"
+      }
+    ]
+  },
+  "dependencies": [
+    "react",
+    "iframe 直连 07-Demos/card-keep-reshuffle"
+  ],
+  "license": {
+    "status": "self",
+    "label": "项目本地登记 · 来源见 source 字段"
+  },
+  "source": {
+    "project": "AIVisualDesignSystem",
+    "version": "0.1.0",
+    "path": "07-Demos/card-keep-reshuffle/",
+    "site": "AIVisualDesignSystem",
+    "originalName": "选择性换牌",
+    "pageUrl": "",
+    "verified": true,
+    "checkedAt": "2026-12-05",
+    "note": "用户提供，原由其他 Agent 制作；2026-12-05 按项目自有资产登记，牌面为纯 CSS 渐变卡，无外部图片素材。"
+  },
+  "variantsDir": "data/variants/motion.card-keep-reshuffle",
+  "recommendedUse": "适合方法论、组合创新、内容拆解类讲解；把七张牌换成自有维度后可作为通用「拆解—保留—重组」模板。",
+  "knownIssues": [
+    "换牌标签按「包含关系」匹配保留项与重组顺序：若两张牌标签有共同子串，可能同时命中，建议标签保持可区分。",
+    "卡片张数按 cards 行数决定，但洗牌阶段的交换次数与时序基于内置七张设计；张数变化后洗牌节奏仍按原时间点推进，可能出现个别牌不参与交换。",
+    "互动选牌模式里的保留上限为 5 张、下限 1 张，与参数面板的初始保留项互不影响。",
+    "本动效固定七张牌结构，洗牌阶段基于内置七张的 id 与时序；cards 参数只换标签，不改张数。不足七行时其余牌保留默认标签。"
+  ]
+}

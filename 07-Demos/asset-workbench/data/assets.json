@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.1.0",
-  "generatedAt": "2026-12-03T16:53:06.801Z",
+  "generatedAt": "2026-12-05T15:08:01.437Z",
   "description": "资产总索引：动效与组件由脚本生成；图片素材索引在 data/library/images.json",
   "assets": [
     {
@@ -391,6 +391,20 @@
       "manifest": "data/manifests/internal/blur-text.json"
     },
     {
+      "id": "motion.camus-3d-flip",
+      "type": "motion",
+      "name": "加缪 3D 翻牌",
+      "group": "卡片与按钮",
+      "status": "internal",
+      "tags": [
+        "卡片与按钮",
+        "翻转轮换",
+        "对撞并置",
+        "可换文案"
+      ],
+      "manifest": "data/manifests/internal/camus-3d-flip.json"
+    },
+    {
       "id": "motion.ui-card-hover-group",
       "type": "motion",
       "name": "悬停卡片组",
@@ -403,6 +417,20 @@
         "逐条落位"
       ],
       "manifest": "data/manifests/internal/card-hover-group.json"
+    },
+    {
+      "id": "motion.card-keep-reshuffle",
+      "type": "motion",
+      "name": "选择性换牌",
+      "group": "卡片与按钮",
+      "status": "internal",
+      "tags": [
+        "卡片与按钮",
+        "翻转轮换",
+        "聚散飞行",
+        "可换文案"
+      ],
+      "manifest": "data/manifests/internal/card-keep-reshuffle.json"
     },
     {
       "id": "motion.ui-card-swap",
@@ -433,6 +461,33 @@
         "可换文案"
       ],
       "manifest": "data/manifests/internal/card-wall-drift.json"
+    },
+    {
+      "id": "motion.comic-editor-demo",
+      "type": "motion",
+      "name": "小克剪辑分镜",
+      "group": "叙事演示",
+      "status": "internal",
+      "tags": [
+        "叙事演示",
+        "逐条落位",
+        "对撞并置"
+      ],
+      "manifest": "data/manifests/internal/comic-editor-demo.json"
+    },
+    {
+      "id": "motion.content-workflow",
+      "type": "motion",
+      "name": "内容工作流",
+      "group": "文字 / 背景",
+      "status": "internal",
+      "tags": [
+        "文字 / 背景",
+        "生长描画",
+        "逐条落位",
+        "可换文案"
+      ],
+      "manifest": "data/manifests/internal/content-workflow.json"
     },
     {
       "id": "motion.ui-data-rain",
@@ -612,6 +667,20 @@
         "扫过点亮"
       ],
       "manifest": "data/manifests/internal/meteors.json"
+    },
+    {
+      "id": "motion.molecule-fan-reveal",
+      "type": "motion",
+      "name": "化学小分子扇形卡",
+      "group": "卡片与按钮",
+      "status": "internal",
+      "tags": [
+        "卡片与按钮",
+        "聚散飞行",
+        "3D 浮屏",
+        "可换文案"
+      ],
+      "manifest": "data/manifests/internal/molecule-fan-reveal.json"
     },
     {
       "id": "motion.ui-moving-border",
