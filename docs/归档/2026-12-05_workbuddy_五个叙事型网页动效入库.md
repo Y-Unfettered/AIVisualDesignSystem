@@ -165,3 +165,7 @@ workbuddy（当前产品/环境名，小写英文；与看板、git 分支、署
 - 原因：`TimelineDemoStage` 的 iframe 按演示原始尺寸设成 1280×720，被放进工作台固定的 1920×1080 舞台，未铺满。
 - 修法：宿主 iframe 固定 1920×1080、移除分演示尺寸参数；前 3 个 1280×720 演示在 `?embed=1` 下去掉 body padding/gap 与 stage-shell 的 max-width，靠原有 `resizeStage()` 按 clientWidth/1280 等比放大 1.5 倍铺满，16:9 不变形。
 - 验收：5 个演示填充率均 1.0（1920×1080 铺满），参数联动回归 4/4 通过，typecheck 通过，控制台零报错。截图在 `.qa/workbench-fill-motion.*.png`。
+
+### 正式验收
+
+- 用户正式验收通过（2026-12-05 23:28）：5 个资产状态统一由 internal 改为 approved，三处一致。

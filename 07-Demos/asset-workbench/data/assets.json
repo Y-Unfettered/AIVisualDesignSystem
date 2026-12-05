@@ -395,7 +395,7 @@
       "type": "motion",
       "name": "加缪 3D 翻牌",
       "group": "卡片与按钮",
-      "status": "internal",
+      "status": "approved",
       "tags": [
         "卡片与按钮",
         "翻转轮换",
@@ -423,7 +423,7 @@
       "type": "motion",
       "name": "选择性换牌",
       "group": "卡片与按钮",
-      "status": "internal",
+      "status": "approved",
       "tags": [
         "卡片与按钮",
         "翻转轮换",
@@ -467,7 +467,7 @@
       "type": "motion",
       "name": "小克剪辑分镜",
       "group": "叙事演示",
-      "status": "internal",
+      "status": "approved",
       "tags": [
         "叙事演示",
         "逐条落位",
@@ -480,7 +480,7 @@
       "type": "motion",
       "name": "内容工作流",
       "group": "文字 / 背景",
-      "status": "internal",
+      "status": "approved",
       "tags": [
         "文字 / 背景",
         "生长描画",
@@ -673,7 +673,7 @@
       "type": "motion",
       "name": "化学小分子扇形卡",
       "group": "卡片与按钮",
-      "status": "internal",
+      "status": "approved",
       "tags": [
         "卡片与按钮",
         "聚散飞行",

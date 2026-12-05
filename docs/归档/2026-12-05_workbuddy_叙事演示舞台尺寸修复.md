@@ -51,3 +51,7 @@
 - 截图：`07-Demos/asset-workbench/.qa/workbench-fill-motion.*.png` 5 张；扇形卡与加缪翻牌目视铺满、比例正常。
 - 放大后参数联动回归 4/4 通过（标题、正面英文、牌面标签、主标题）。
 - 修法：宿主 iframe 固定 1920×1080，移除分演示尺寸参数；前 3 个 1280×720 演示在 embed 模式下去掉 body padding/gap、stage-shell 去掉 max-width 并 width 100%，靠原有 `resizeStage()` 按 clientWidth/1280 等比放大 1.5 倍。
+
+### 正式验收
+
+- 用户正式验收通过（2026-12-05 23:28），状态改 approved，分支合入 main。

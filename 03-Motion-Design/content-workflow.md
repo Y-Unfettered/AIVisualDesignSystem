@@ -4,7 +4,7 @@
 
 ## 状态与来源
 
-- 状态：internal（项目自有，2026-12-05 入库；未经用户逐项复核观感，不标 Approved）
+- 状态：Approved（2026-12-05 用户正式验收通过）
 - 版本：0.1.0
 - 日期：2026-12-05
 - 来源：用户提供，原由其他 Agent 制作的 HyperFrames 动效模板（`content_workflow_hyperframes.html`）。按项目自有资产登记。
